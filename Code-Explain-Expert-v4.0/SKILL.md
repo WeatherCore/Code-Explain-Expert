@@ -27,7 +27,7 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
 - 先输出给用户确认，再进入注释环节。
 
 ### Step 2b：README 生成（可选，用户要求时做）
-- 基于 skeleton.json + ZHIDAO.md（若已生成），按 `readme-guide.md`（黄金门面模板：居中头部+徽章、mermaid 架构图、emoji 章节头、编号快速开始、折叠收纳长内容，150-400 行）生成或更新 `README.md`，输出到**目标项目根目录**；风格把握不准时对照 `samples/README/README1.md`（产品型）与 `samples/README/README2.md`（学习型）。
+- 基于 skeleton.json + ZHIDAO.md（若已生成），按 `readme-guide.md`（黄金门面模板：居中头部+徽章、mermaid 架构图、emoji 章节头、编号快速开始、折叠收纳长内容，篇幅不设硬限制）生成或更新 `README.md`，输出到**目标项目根目录**；风格把握不准时对照 `samples/README/README1.md`（产品型）与 `samples/README/README2.md`（学习型）。
 - **已有 README 时绝不覆盖**（除非用户明确要求重写）；"更新/补全"模式保留原文，只补缺失章节，新增内容用 `<!-- CC: 新增 -->` 标记。
 - 用户没提 README 就不动——README 是用户的地盘，不请自来就是越权。
 
@@ -61,7 +61,7 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
   - 全量填充（场景 A）→ Step 0→1→2→（2b 可选）→3 全跑，按模块分批
   - 定向攻坚（场景 B）→ `extract_skeleton.py --root <项目根> --path <目标目录>`，跳过全仓导航，直接 Step 3
   - 链路追踪（场景 C）→ 先 `extract_skeleton.py`，从 skeleton.json 的 `dependency_links` 沿调用链追踪，仅注释链路节点文件
-  - README 生成（场景 D）→ 先 `extract_skeleton.py`，基于 skeleton.json 按 `readme-guide.md` 生成/更新 README.md（黄金门面模板：徽章+mermaid+emoji 章节+折叠，150-400 行；已有 README 绝不覆盖，除非用户要求重写）
+  - README 生成（场景 D）→ 先 `extract_skeleton.py`，基于 skeleton.json 按 `readme-guide.md` 生成/更新 README.md（黄金门面模板：徽章+mermaid+emoji 章节+折叠，篇幅不设硬限制；已有 README 绝不覆盖，除非用户要求重写）
   - Description 生成（场景 E）→ 先 `extract_skeleton.py`，基于 skeleton.json + ZHIDAO.md（若已生成）按 `description-guide.md` 生成 Description.md（中文版 ≤ 350 字符不设下限、英文版不设限 + **含金量段必填**：先列 5-8 个候选机制再挑选，每个机制附带解决的问题或增效，已有绝不覆盖）
 - **优先级决策**（用 skeleton.json 字段）：
   - 出度高的文件（Controller/入口）→ 先注释，读者先看到入口
@@ -102,7 +102,7 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
 - **Step 0 后**：已向用户告知待写入文件清单与"请自行备份"提醒，用户已确认（**不验证任何备份产物**——备份是用户的事，skill 不创建也不依赖）
 - **Step 1 后**：`extract_skeleton.py` 退出码 0，skeleton.json 可解析，`total_files > 0`，`files[]` 不含测试/构建产物路径
 - **Step 2 后**：ZHIDAO.md 含核心章节（第 1/3/4/5/9 章不可省），且按 `navigation-guide.md` 的 10 章黄金模板与风格特征生成；第 5 章"阅读顺序建议"引用了 skeleton.json 的 `quick_start_files` 字段（入口→中间→核心顺序，对照 `navigation-guide.md` §1.3）
-- **Step 2b 后**（若执行）：README.md 居中头部齐备（emoji 项目名 + 一句话定位 + 徽章行），至少 1 张可渲染的 mermaid 架构图，快速开始命令可复制即用，长内容已用 `<details>` 折叠，篇幅 150-400 行，项目结构章节指向 ZHIDAO.md，已有 README 未被覆盖（对照 `readme-guide.md` §8 验收清单）
+- **Step 2b 后**（若执行）：README.md 居中头部齐备（emoji 项目名 + 一句话定位 + 徽章行），至少 1 张可渲染的 mermaid 架构图，快速开始命令可复制即用，长内容已用 `<details>` 折叠，项目结构章节指向 ZHIDAO.md，已有 README 未被覆盖（对照 `readme-guide.md` §8 验收清单）
 - **Step 2c 后**（若执行）：Description.md 含中英双版，中文版 ≤ 350 字符（不设下限）、英文版不设限但保持名片定位，**含金量段存在**（具体技术机制非标签，每个机制附带它解决的问题或增效），机制经过"先列 5-8 个候选再挑选"的提取流程，4 个维度齐备（是什么 / 含金量 / 技术栈+工程构成 / 目标场景，可融合到 3-4 句），描述正文纯文本无 markdown 语法（对照 `description-guide.md` §9 验收清单）
 - **Step 3 后**：抽查 2-3 个已注释文件，确认
   ①注释为意图级非流水账（对照 `comment-style-guide.md` §5 正反例速查）
