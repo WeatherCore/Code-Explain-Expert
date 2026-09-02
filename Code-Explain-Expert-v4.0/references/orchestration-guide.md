@@ -38,32 +38,43 @@
 4. 推荐阅读路径：从低依赖到高依赖（先工具/领域模型，后 Service，最后 Controller/入口），标出"快速上手 3 文件"
 5. 输出 `ZHIDAO.md` 到项目根目录，交付用户确认后再进入阶段 3
 
-## 阶段 3：精准注释（核心循环）
+## 阶段 3：精准注释（核心循环，v4.1 逐行密度）
 
 **批处理协议（上下文预算红线）**：
-- 每轮处理 3-5 个文件（大文件 > 500 行只处理 1 个）
+- 每轮处理 **1-2 个文件**（大文件 > 500 行**单文件单轮**）——逐行密度下单文件的注释量约为代码量的 0.8-1 倍，旧版"每轮 3-5 文件"预算不再适用
+- **一遍到位**：类/方法/行级注释在同一遍写全（逻辑单元全覆盖，判据见 `comment-style-guide.md` §1/§3.1）。**不存在"第二遍补行内"**——旧版两遍策略在轮次预算下第二遍几乎从不发生，逐行必须一次完成
 - 每轮流程：
   1. 从优先级队列取下一批文件（从 `.work/skeleton.json` 的 `files` 数组提取路径）
   2. `python scripts/fetch_sources.py --root <项目根> --files <逗号分隔路径> --max-bytes 60000`（**自动落盘到 `.work/batch.txt`**，LLM 用 Read 工具读取；也可用 `--from-skeleton` + `--ids`/`--top` 按骨架索引捞取）
-  3. 读取 `.work/batch.txt` 的源码批次，按 `references/comment-style-guide.md` + `references/language-adaptation.md` 生成注释
+  3. 读取 `.work/batch.txt` 的源码批次，按 `references/comment-style-guide.md`（v4.1 逐行密度）+ `references/language-adaptation.md` 生成注释
   4. 用编辑工具逐文件写入（只新增注释行，不触碰逻辑行）
-  5. 记录该文件已注释，更新进度
+  5. **单文件立即验收**（见下方"密度验收循环"），PASS 才记录该文件已完成
 - 每完成 5 个文件自查：git 仓库用 `git diff --stat` 确认只有注释行新增、无逻辑变更；非 git 仓库用 `fetch_sources.py` 重新捞原文件比对
 
 **大文件切块**（单文件 > 500 行）：
 - 先跑 `python scripts/bigfile_split.py --file <file> --max-lines 800 --overlap 40`（**自动落盘到 `.work/chunks.json`**，不污染客户项目）
 - **v4.0：切块清单 JSON 只含行号区间，`chunk_file` 字段始终为 None，不再落盘切块文件到客户项目**（v3 的 `.cc_split/` 已移除）
-- 逐块注释：用 Read 工具按 `start_line`/`end_line` 的 offset/limit 读取源文件对应行区间，先类/方法注释（高价值），行内注释第二遍补充；相邻块共享 overlap 行保证连续性
+- 逐块注释：用 Read 工具按 `start_line`/`end_line` 的 offset/limit 读取源文件对应行区间，**逐块一遍到位（类/方法/行级注释同遍写全）**；相邻块共享 overlap 行保证连续性
 - 写回时按原始行号区间映射，避免错位
 
 **优先级队列维护**：骨架 JSON `files` 数组的索引即 ID。LLM 决策后可用 `--ids` 精确捞取，或将整个数组按重要性重排后 `--top N` 顺序捞取。
 
+**密度验收循环（v4.1，每个文件的必经关卡）**：
+
+1. 每写完一个文件立即跑：
+   - 单文件：`python scripts/verify_annotations.py --density <文件>`（仅密度）或 `--original <原文件> --annotated <注释后文件>`（逻辑比对 + 密度）
+   - git 仓库批量：`python scripts/verify_annotations.py --git-root <项目根>`（逻辑比对 + 密度一起出）
+2. 三门槛（**单文件判定**，不做项目平均——项目平均会把个别注释真空文件稀释掉）：函数级注释 **100%**、关键逻辑行 **≥90%**、注释/代码比 **≥0.8**
+3. FAIL → 脚本会列出未覆盖的函数与关键行行号 → 对照 `comment-style-guide.md` §3.1 补注 → 复检直到 PASS，**才允许进入下一个文件**
+4. **豁免复核**：启发式统计宁严勿松，若某 FAIL 行实际属于豁免清单（getter/setter、日志行、纯转发、纯语法行等），LLM 复核后可豁免放行，但必须在进度报告中说明豁免理由
+5. 全部完成后，最终报告附**密度汇总表**（每文件的 代码行/注释行/比值/函数覆盖/关键行覆盖）
+
 ## 超大项目策略（骨架 > 50 文件 或 源码 > 1MB）
 
-- 分批全量：每轮处理 3-5 个文件，完成一轮向用户报告进度（如"已完成 3/42 个核心文件"）
+- 分批全量：每轮处理 1-2 个文件，完成一轮向用户报告进度（如"已完成 2/42 个核心文件"）
 - 分阶段：先核心模块（依赖边入度/出度 Top 20），后边缘模块；边缘模块可在用户确认后跳过
 - 每轮开始前重读骨架 JSON 的 `modules` 概览（上下文可丢弃已处理文件的源码，保留骨架）
-- 单文件 > 500 行：跑 `bigfile_split.py` 切块（默认 800 行/块、40 行重叠），先类注释+方法注释（高价值），行内注释第二遍补充
+- 单文件 > 500 行：跑 `bigfile_split.py` 切块（默认 800 行/块、40 行重叠），逐块一遍到位（类/方法/行级同遍写全）
 
 ## 进度报告标准格式
 
@@ -79,7 +90,8 @@
 - **风险点**：
   - `// 待确认` 标记 N 处（待核实清单见末尾汇总）
   - <其他风险：大文件切块 / 依赖边缺失 / existing_Explain_ratio 异常等>
-- **自检结果**：`verify_annotations.py` PASS（逻辑零改动）/ FAIL（已停止并提示回滚）
+- **自检结果**：`verify_annotations.py` PASS（逻辑零改动 + 密度三门槛达标）/ FAIL（已停止并提示回滚或补注）
+- **密度汇总**（完成时）：文件级 代码行/注释行/比值/函数覆盖/关键行覆盖
 ```
 
 **报告要点**：
@@ -140,6 +152,7 @@ git restore <file1> <file2> <file3>
 | bigfile_split 输出 chunk_file 为 None | v4.0 正常行为：切块清单自动落盘到 `.work/chunks.json`，`chunk_file` 字段为 None（不再落盘到客户项目），用 Read 工具读 `.work/chunks.json` 拿行号区间，再按 offset/limit 读源文件 |
 | 注释写入后 git diff 显示逻辑变更 | 立即停止，**提示用户**执行 `git checkout -- <file>` 或 `git restore <file>`（由用户自己执行，skill 不代为执行），重新只加注释 |
 | `verify_annotations.py` FAIL | 自检检测到逻辑改动，立即停止写入；按上方"回滚指引"分场景提示用户回滚（skill 绝不执行 git 写命令）；回滚后重新只加注释 |
+| `verify_annotations.py` 密度 FAIL（比值/函数/关键行不达标） | 不算完成：按脚本列出的未覆盖行号与函数，对照 `comment-style-guide.md` §3.1 补注后复检；豁免清单内的行由 LLM 复核放行并在进度报告说明理由 |
 | 用户要求回滚 | **只提示命令，不执行**：git 仓库提示 `git checkout -- <files>` 或 `git restore <files>`（由用户执行）；非 git 仓库提示用户从自己的备份恢复。本 skill 绝不执行任何 git 写命令 |
 
 ## 完成后清理
