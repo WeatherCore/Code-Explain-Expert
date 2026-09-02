@@ -89,3 +89,15 @@ skeleton.json 的 `quick_start_files` 字段基于 dependency_links 自动算出
 - **依赖 dependency_links 的准确性**：§2 列出的依赖边限制（多态/接口/wildcard import/动态分发）都会影响 quick_start_files 的质量
 
 算法是数据驱动的近似，不保证完美——但比 LLM 凭感觉写阅读路径更可靠。LLM 拿到 quick_start_files 后应结合项目语义在 ZHIDAO 里组织叙述，而非机械照搬。
+
+## 9. 密度统计（verify_annotations.py v4.1 启发式）
+
+密度三门槛（函数级 100% / 关键逻辑行 ≥90% / 注释-代码比 ≥0.8，单文件判定）用**启发式**统计，非编译级精确：
+
+- **函数头识别靠正则**：Java/C# 依赖可见性修饰词（public/private/protected…）识别方法与构造器；JS/TS 依赖 function/箭头函数/方法形态；Python/Go/Rust/Swift/Ruby/PHP 有专属模式。无修饰词的 C 风格函数、宏生成的方法可能漏识别——漏识别 = 少要求，不会误伤
+- **关键逻辑行靠特征匹配**：控制流关键字（if/for/while/switch/case/try/catch/except/throw/raise）、方法调用形态 `\w+(`、自增自减、赋值/字段声明都算关键行。豁免：日志行（log/logger/console/print…）、import/package/include、纯转发（`this.x = x` / `return this.name`）、以 `.` 开头的链式调用中间行、跨行调用参数片段（括号深度 > 0 且无 `{`）、简单 break/continue、注解行
+- **比值口径**：注释行只数"纯注释行"（行尾注释计入覆盖、不计入比值——宁严勿松）；代码行含 import/注解行，纯标点行（`}`、`});`）不计；docstring/字符串不算注释行
+- **覆盖判定**：注释必须"贴着"关键行（本行行尾，或上方连续的非代码区），隔着代码行的注释不算覆盖
+- **宁严勿松**：启发式的误差方向是"多报未覆盖"而不是"漏报"——误报的 FAIL 由 LLM 对照 comment-style-guide.md §3.1 豁免清单复核放行（进度报告说明理由），漏报才是事故
+- **接口/枚举文件**：接口方法声明与带参枚举常量也会被当作关键行/函数头要求注释，这与 v4.1 逐行密度要求一致（Mall-Order 的 OrderService/OrderStatus 样例均达标）
+- **字符串内 `//` `#` 不误判**：注释掩码用"剥离字符串的保留注释版 vs 全剥离版"逐行差分得出，URL（`https://...`）等字符串内容不会被当成注释
