@@ -32,6 +32,9 @@ import java.time.LocalDateTime;
 //  → 到点仍未支付 → 自动取消 + 回补库存
 // 亮点：防超卖三道防线（CAS 扣减 SQL、取消回补、每日对账）；防重复支付两道防线（幂等挡板 + 状态机 CAS）。
 // 与接口的分工：契约见 OrderService（岗位说明书），本文件只讲"怎么做、为什么这么做"
+// [v4.1 逐行密度标杆] 本文件是 comment-style-guide.md §1"逻辑单元全覆盖"的密度示范：
+//  每个字段/分支/外部调用/业务赋值都有注释（复述+意图混合短注走行尾，机制展开走行上），
+//  verify_annotations.py --density 三门槛（函数 100% / 关键行 ≥90% / 比 ≥0.8）全过。
 // ====================
 @Service
 public class OrderServiceImpl implements OrderService {
@@ -39,11 +42,11 @@ public class OrderServiceImpl implements OrderService {
     // 支付超时 15 分钟：订单上的支付截止时间、延迟消息时长、兜底扫描周期三处共用，要改只改这里
     private static final long PAY_TIMEOUT_MINUTES = 15;
 
-    private final OrderMapper orderMapper;
-    private final SkuClient skuClient;
-    private final RefundService refundService;
-    private final DelayMessageProducer delayMessageProducer;
-    private final SignVerifier signVerifier;
+    private final OrderMapper orderMapper;              // 订单表读写：本类的数据总入口，落单/查单/状态机全走它
+    private final SkuClient skuClient;                  // SKU 远程服务：服务端"真价格"的唯一来源，不信前端
+    private final RefundService refundService;          // 退款服务：回调与超时取消赛跑输掉后的钱款善后
+    private final DelayMessageProducer delayMessageProducer;  // 延迟消息生产者：发 15 分钟支付超时"闹钟"
+    private final SignVerifier signVerifier;            // 回调验签：网关身份的第一道门禁，伪造回调挡在这
 
     // 五个协作者全部构造器注入（团队规范，原因见 OrderController）
     public OrderServiceImpl(OrderMapper orderMapper,
@@ -72,8 +75,8 @@ public class OrderServiceImpl implements OrderService {
         // ── ① 幂等挡板 ──
         // outRequestNo 是前端每次「点击提交」生成的唯一号。网络超时时前端会自动重试，
         // 没有这块挡板，用户手滑点一次"提交"可能收到两个订单、被扣两份钱
-        OrderDO existing = orderMapper.selectByOutRequestNo(dto.getOutRequestNo());
-        if (existing != null) {
+        OrderDO existing = orderMapper.selectByOutRequestNo(dto.getOutRequestNo());   // 挡板查询：按幂等键找"上一次的下单"
+        if (existing != null) {  // 命中挡板：说明是重试进来的，不是新单
             // 命中挡板不算错误：把"上一次的结果"原样还回去，对前端来说就像第一次就成功了
             return OrderVO.from(existing);
         }
@@ -81,29 +84,31 @@ public class OrderServiceImpl implements OrderService {
         // ── ② 价格防篡改 ──
         // dto.displayPrice 只用于页面回显，一分钱都不能参与计算——抓包改包 10 秒就能学会。
         // 服务端拿着 skuId 反查 SKU 表重算，"真价格"只此一处来源
-        BigDecimal realPrice = skuClient.getSku(dto.getSkuId()).getPrice();
+        BigDecimal realPrice = skuClient.getSku(dto.getSkuId()).getPrice();   // 外部调用 SKU 服务：真价格唯一来源，前端传的金额一分不信
         // 金额一律 BigDecimal：double 的 0.1 + 0.2 = 0.30000000000000004，月底对账能把财务逼疯
-        BigDecimal totalAmount = realPrice.multiply(BigDecimal.valueOf(dto.getQuantity()));
+        BigDecimal totalAmount = realPrice.multiply(BigDecimal.valueOf(dto.getQuantity()));  // 单价×数量：金额全程 BigDecimal，永不走 double
 
         // ── ③ 生成订单号 + 落订单 ──
         // 订单号 = 时间戳 + userId 后 4 位 + 随机位：同毫秒并发不撞号，且客服肉眼能读出下单时间
         String orderNo = OrderNoGenerator.next(userId);
+        // 组装订单行：所有字段一次性快照落库，后续流程只认订单行，不再回查上游
         OrderDO order = OrderDO.builder()
                 .orderNo(orderNo)
-                .outRequestNo(dto.getOutRequestNo())
-                .userId(userId)
+                .outRequestNo(dto.getOutRequestNo())   // 幂等键落库：下一次同号重试就靠它命中挡板
+                .userId(userId)                        // 归属快照：归属校验、客服工单、"我的订单"都靠它
                 .skuId(dto.getSkuId())
                 .quantity(dto.getQuantity())
                 .totalAmount(totalAmount)
-                .status(OrderStatus.PENDING)
+                .status(OrderStatus.PENDING)           // 初始态 PENDING：状态机起点，见 OrderStatus 状态图
                 // 支付截止 = 当前 + 15 分钟。与延迟消息的时长必须同源（共用上面同一个常量），两边各写 15 迟早不一致
                 .payExpireAt(LocalDateTime.now().plusMinutes(PAY_TIMEOUT_MINUTES))
                 .build();
+        // 落订单：此刻事务还没提交，与下面的扣库存同生共死，任一失败整体回滚
         orderMapper.insert(order);
 
         // ── ④ 扣库存（防超卖主战场，SQL 的秘密见 OrderMapper#deductStock）──
         int affected = orderMapper.deductStock(dto.getSkuId(), dto.getQuantity());
-        if (affected == 0) {
+        if (affected == 0) {  // 0 行 = 库存不足或恰被并发抢光，CAS 没抢到
             // 扣不动 = 库存不足或恰被并发抢光。抛业务异常触发整个事务回滚，上面的落单随之作废
             throw new BusinessException("库存不足，手慢了");
         }
@@ -114,7 +119,7 @@ public class OrderServiceImpl implements OrderService {
         // 正确姿势是 afterCommit 回调或事务消息；按红线只标注不修复，待订单组排期
         delayMessageProducer.send(OrderTimeoutTopic.CANCEL, orderNo, Duration.ofMinutes(PAY_TIMEOUT_MINUTES));
 
-        return OrderVO.from(order);
+        return OrderVO.from(order);   // 返回创建成功的订单视图，前端据此跳支付/详情页
     }
 
     // handlePayCallback（支付回调）：全系统最不能出错的方法——网关机器打来的"钱到账了"电话。
@@ -129,12 +134,12 @@ public class OrderServiceImpl implements OrderService {
             throw new BusinessException("回调验签失败");
         }
 
-        OrderDO order = orderMapper.selectByOrderNo(orderNo);
+        OrderDO order = orderMapper.selectByOrderNo(orderNo);   // 主键查订单：后面所有判断都基于这份快照
         // 订单不存在
         // [补充] 原注释只复述了代码（抛异常），补上意图：单号不存在多半是消息串台或恶意扫描，
         // 抛异常让网关收到非 200，按退避策略重试后最终进死信队列，避免对幽灵单号无限轰炸
         if (order == null) {
-            throw new BusinessException("订单不存在: " + orderNo);
+            throw new BusinessException("订单不存在: " + orderNo);   // 拒绝语义见上方[补充]：非 200 → 网关退避重试 → 死信
         }
 
         // 幂等闸门：已 PAID 的单再次收到回调，直接当成功。
@@ -147,8 +152,8 @@ public class OrderServiceImpl implements OrderService {
         // 影响 0 行 = 超时取消抢先一步把单改成了 CANCELED——用户在最后一秒付的钱进了已取消的单。
         // 此时绝不就地"复活"订单（库存可能已回补被别人买走），走全额退款，钱不能吞
         int affected = orderMapper.casUpdateStatus(orderNo, OrderStatus.PENDING, OrderStatus.PAID);
-        if (affected == 0) {
-            refundService.refund(orderNo, order.getTotalAmount(), "PAID_AFTER_CANCELED");
+        if (affected == 0) {  // CAS 失败 = 超时取消抢先一步，单已是 CANCELED
+            refundService.refund(orderNo, order.getTotalAmount(), "PAID_AFTER_CANCELED");   // 全额退款：钱不能吞，reason 供对账区分场景
             return;
         }
         // 状态: PENDING -> PAID；触发条件: 网关回调 SUCCESS；下一可能状态: SHIPPED（仓库发货）
@@ -163,7 +168,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void cancelOrder(String orderNo, Long userId, String source) {
-        OrderDO order = orderMapper.selectByOrderNo(orderNo);
+        OrderDO order = orderMapper.selectByOrderNo(orderNo);   // 主键查订单：取消路径的快照，回补数量取自它
         // 单不存在直接当取消成功：延迟消息和用户点击赛跑时，用户可能已抢先取消，
         // 消息晚到按"已完成"处理（幂等），绝不能抛异常让消息队列无限重试
         if (order == null) {
@@ -173,12 +178,12 @@ public class OrderServiceImpl implements OrderService {
         // [注意] 潜在越权：归属校验只对 USER_CANCEL 生效（TIMEOUT/CS_CANCEL 传的是系统账号）。
         // 新增来源若漏配这里的判断，就能借新入口取消别人的订单；新增来源必须同步评审此行
         if ("USER_CANCEL".equals(source) && !order.getUserId().equals(userId)) {
-            throw new BusinessException("只能取消自己的订单");
+            throw new BusinessException("只能取消自己的订单");   // 越权即拒：文案与"订单不存在"同款，不给探测空间
         }
 
         // 只有 PENDING 可取消：PAID 的走退款流程（钱已收），SHIPPED 的走拒收流程（货已出），各回各家
         int affected = orderMapper.casUpdateStatus(orderNo, OrderStatus.PENDING, OrderStatus.CANCELED);
-        if (affected == 0) {
+        if (affected == 0) {  // CAS 失败：状态已被并发修改（多半支付回调抢先），取消作罢
             // CAS 失败 = 状态已被并发修改（多半支付回调抢先一步），取消作罢，不算错误不打扰用户
             return;
         }
@@ -198,12 +203,12 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public OrderVO getOrderDetail(String orderNo, Long userId) {
-        OrderDO order = orderMapper.selectByOrderNo(orderNo);
-        if (order == null || !order.getUserId().equals(userId)) {
+        OrderDO order = orderMapper.selectByOrderNo(orderNo);   // 只读快照：详情页无需锁行，读到的是事务一致性读
+        if (order == null || !order.getUserId().equals(userId)) {   // 不存在与越权合并判定，见下方注释
             // "不存在"与"不是你的单"返回同一句话：分开提示会让越权者借报错差异探测别人的单号是否存在
             throw new BusinessException("订单不存在");
         }
-        return OrderVO.from(order);
+        return OrderVO.from(order);   // 组装视图返回：DO→VO 在这里收口，实体不出 Service 层
     }
 
     // listUserOrders（我的订单分页）：只读，给「我的订单」页签。Controller 放进来的宽松分页参数
@@ -211,8 +216,8 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public PageVO<OrderVO> listUserOrders(Long userId, OrderStatus status, int page, int size) {
-        int safePage = Math.max(page, 1);
-        int safeSize = Math.min(Math.max(size, 1), 50);
+        int safePage = Math.max(page, 1);           // page 下限 1：前端传 0/负数时防 SQL offset 为负
+        int safeSize = Math.min(Math.max(size, 1), 50);   // size 夹到 1~50：防一次拉全表拖垮列表页与连接池
         // readOnly = true 的两个便宜：连接池可把读流量路由到从库；驱动走一致性快照读，读不到别的事务中间态
         return PageVO.of(orderMapper.selectPageByUser(userId, status, (safePage - 1) * safeSize, safeSize));
     }
