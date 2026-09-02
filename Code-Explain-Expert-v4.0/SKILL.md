@@ -1,12 +1,12 @@
 ---
-name: code-Explain-expert
-description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）、README、Description（中英双版），再批量添加高质量"意图级"代码注释，让新人阅读陌生/自有项目像看带批注和地图的书。Use when the user asks to add intent-level Explains across a whole project. 触发场景：①"帮我通读这个项目，给所有核心业务模块加上中文业务注释"；②"帮我把 XX 包/模块下所有类深度注释一遍"；③"追踪 XX 接口从 Controller 到数据库的完整调用链并加注释"；④"帮我给这个项目写个 README"；⑤"帮我写个项目简介 / Description"。适用于存在标准项目结构（pom.xml / build.gradle / package.json / go.mod / pyproject.toml 等）的多文件工程，兼容 Java/Python/JS/TS 等主流语言。不触发：单段代码讲解、代码重构、运行故障修复、无项目结构的单文件脚本。
+name: code-explain-expert
+description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）、README、Description（中英双版），再逐文件批量添加"逐行密度"的意图级代码注释（逻辑单元全覆盖：每个分支/外部调用/关键赋值/字段必注；函数级注释 100%，单文件密度门槛机器验收），让新人阅读陌生/自有项目像看带批注和地图的书。Use when the user asks to add intent-level line-by-line comments across a whole project. 触发场景：①"帮我通读这个项目，给所有核心业务模块加上中文业务注释"；②"帮我把 XX 包/模块下所有类深度注释一遍"；③"追踪 XX 接口从 Controller 到数据库的完整调用链并加注释"；④"帮我给这个项目写个 README"；⑤"帮我写个项目简介 / Description"。适用于存在标准项目结构（pom.xml / build.gradle / package.json / go.mod / pyproject.toml 等）的多文件工程，兼容 Java/Python/JS/TS 等主流语言。不触发：单段代码讲解、代码重构、运行故障修复、无项目结构的单文件脚本。
 ---
 
 # Code Explain Expert
 
 ## Goal
-用「先宏观后微观」的方式让大模型完整理解项目后，产出①结构化导航文档 ZHIDAO.md（项目地图）、②可选的 README.md（项目门面）与 Description.md（中英双版项目名片）、③逐文件意图级注释（代码批注），把陌生项目变成可通读的"带批注实体书"。核心承诺：**只加注释，绝不改逻辑；写入前必先告知用户待改清单并等确认**。
+用「先宏观后微观」的方式让大模型完整理解项目后，产出①结构化导航文档 ZHIDAO.md（项目地图）、②可选的 README.md（项目门面）与 Description.md（中英双版项目名片）、③逐文件"逐行密度"意图级注释（代码批注：逻辑单元全覆盖——每个分支/外部调用/关键赋值/字段必注），把陌生项目变成可通读的"带批注实体书"。核心承诺：**只加注释，绝不改逻辑；注释密度有机器验收门槛（函数 100% / 关键逻辑行 ≥90% / 注释-代码比 ≥0.8，单文件判定），不达标不算完成；写入前必先告知用户待改清单并等确认**。
 
 ## Workflow
 五阶段流水线，**Step 0 是写入前确认护栏，每次必做，先于一切写入**：
@@ -37,10 +37,13 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
 - **已有 Description.md 时绝不覆盖**（除非用户明确要求重写）。
 - 用户没提 Description 就不动。
 
-### Step 3：精准注释（核心循环）
-- 用 skeleton.json（`.work/skeleton.json`）作全局上下文决策优先级 → `scripts/fetch_sources.py --root <项目根> --files <逗号分隔路径>` 按优先级分批捞取完整源码。**自动落盘到 `.work/batch.txt`**，LLM 用 Read 工具读取 → 逐文件生成意图级注释并写回。
+### Step 3：精准注释（核心循环，v4.1 逐行密度）
+- 用 skeleton.json（`.work/skeleton.json`）作全局上下文决策优先级 → `scripts/fetch_sources.py --root <项目根> --files <逗号分隔路径>` 按优先级分批捞取完整源码。**自动落盘到 `.work/batch.txt`**，LLM 用 Read 工具读取 → 逐文件生成注释并写回。
+- **逐行密度，一遍到位**：类/方法/行级注释同一遍写全——逻辑单元全覆盖（每个分支/外部调用/关键赋值/字段必注，豁免清单见 `comment-style-guide.md` §3.1），**不存在"第二遍补行内"**。
+- **每轮 1-2 个文件**（大文件 > 500 行单文件单轮）：逐行密度下单文件注释量约为代码量的 0.8-1 倍，批处理预算相应收窄。
+- **单文件写完立即验收**：`scripts/verify_annotations.py`（逻辑零改动 + 密度三门槛），FAIL 按脚本列出的未覆盖行号补注复检，**PASS 才进入下一个文件**。
 - 也可用 `--from-skeleton`（不传路径默认读 `.work/skeleton.json`）+ `--ids` 或 `--top` 按骨架索引捞取。
-- **超大文件**（> 500 行）：先跑 `scripts/bigfile_split.py --file <file> --max-lines 800 --overlap 40` 切块。**自动落盘到 `.work/chunks.json`**（仅含行号区间），LLM 用 Read 工具读取，再按 offset/limit 逐块读源文件注释。
+- **超大文件**（> 500 行）：先跑 `scripts/bigfile_split.py --file <file> --max-lines 800 --overlap 40` 切块。**自动落盘到 `.work/chunks.json`**（仅含行号区间），LLM 用 Read 工具读取，再按 offset/limit 逐块读源文件、**逐块一遍到位注释**。
 
 ### 完成后清理
 - 所有注释完成后，**建议**清理 skill 目录下 `.work/` 目录（中间产物是一次性的，不保留）。三个脚本默认覆盖写入，`.work/` 残留不会积累垃圾，也不影响客户项目安全。
@@ -58,7 +61,7 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
 
 ## Decision Tree
 - **模式选择**（先分类再行动）：
-  - 全量填充（场景 A）→ Step 0→1→2→（2b 可选）→3 全跑，按模块分批
+  - 全量填充（场景 A）→ Step 0→1→2→（2b 可选）→3 全跑，按模块分批（每轮 1-2 文件）
   - 定向攻坚（场景 B）→ `extract_skeleton.py --root <项目根> --path <目标目录>`，跳过全仓导航，直接 Step 3
   - 链路追踪（场景 C）→ 先 `extract_skeleton.py`，从 skeleton.json 的 `dependency_links` 沿调用链追踪，仅注释链路节点文件
   - README 生成（场景 D）→ 先 `extract_skeleton.py`，基于 skeleton.json 按 `readme-guide.md` 生成/更新 README.md（黄金门面模板：徽章+mermaid+emoji 章节+折叠，篇幅不设硬限制；已有 README 绝不覆盖，除非用户要求重写）
@@ -72,11 +75,11 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
 - **导航文档**：生成 ZHIDAO.md 前读 `navigation-guide.md`（唯一权威：10 章黄金模板 + 风格特征 + 快速上手 3 文件 + 验收清单）；第 5 章"阅读顺序建议"与第 9 章学习路线起点**直接引用 skeleton.json 的 `quick_start_files` 字段**（入口→中间→核心，数据驱动，不凭感觉）
 - **README**：生成 README.md 前读 `readme-guide.md`（黄金门面模板 + 两类场景 + 三产物定位区别 + 已有 README 绝不覆盖策略），风格对照 `samples/README/`
 - **Description**：生成 Description.md 前读 `description-guide.md`（中文版 ≤ 350 字符不设下限、英文版不设限 + **含金量段必填**：先列 5-8 个候选机制再挑选，每个机制附带解决的问题或增效 + 3-4 句灵活结构 + 描述正文纯文本无 markdown），风格按项目类型对照四套样例 `samples/Description/`：`Description1.md`（12306：高并发业务型，含金量在机制清单密度）、`Description2.md`（格物：Agent 编排型，含金量在编排与稳定性）、`Description3.md`（Code Explain Expert：工程约束型，含金量在工程承诺）、`Description4.md`（Code-Probe：小而美工具型，含金量在机制自带效果尾巴）
-- **注释风格**：生成注释前读 `comment-style-guide.md`（唯一权威：用户黄金风格 + 意图级底线 + 正反例速查 + 防编造规则）；风格把握不准时对照三套黄金样例 `samples/Gewu-Deep-Research/`（Agent 编排型）、`samples/Code-Probe/`（业务服务型）与 `samples/Mall-Order/`（Java Spring Boot 业务服务型：Controller/Service/Mapper 分层、幂等/防超卖/状态机 CAS、接口与实现注释分工），导航文档对照 `samples/ZHIDAO.md`
-- **超大项目**（skeleton.json `total_files > 50` 或源码总量 > 1MB）→ 读 `orchestration-guide.md` 的批处理策略，分阶段执行，每轮只处理 3-5 个文件
-- **大文件**（单文件 > 500 行）→ 跑 `scripts/bigfile_split.py` 切块，逐块注释（先类/方法注释，行内注释第二遍补）
+- **注释风格**：生成注释前读 `comment-style-guide.md`（唯一权威：v4.1 逐行密度 + 逻辑单元全覆盖判据 + 豁免清单 + 正反例速查 + 防编造规则）；密度标杆对照 `samples/Mall-Order/service/impl/OrderServiceImpl.java`（Java 业务型，三门槛全过的示范），风格对照 `samples/Gewu-Deep-Research/`（Agent 编排型）、`samples/Code-Probe/`（Python 业务型）与 `samples/Mall-Order/` 其余文件（接口与实现注释分工），导航文档对照 `samples/ZHIDAO.md`
+- **超大项目**（skeleton.json `total_files > 50` 或源码总量 > 1MB）→ 读 `orchestration-guide.md` 的批处理策略，分阶段执行，每轮只处理 1-2 个文件
+- **大文件**（单文件 > 500 行）→ 跑 `scripts/bigfile_split.py` 切块，逐块一遍到位注释（类/方法/行级同遍写全）
 - **流水线失败** → 查 `orchestration-guide.md` 末尾"失败排查表"
-- **注释自检**（Step 3 后必跑）：`scripts/verify_annotations.py --git-root <项目根>`（git 仓库）或 `--original <原文件> --annotated <注释后文件>`（非 git 仓库），验证只加注释未改逻辑；FAIL 立即停止并提示用户回滚（只提示 `git checkout -- <files>` / `git restore <files>`，skill 绝不执行 git 写命令）
+- **注释自检**（每个文件写完立即跑，Step 3 必经关卡）：`scripts/verify_annotations.py --git-root <项目根>`（git 仓库）或 `--original <原文件> --annotated <注释后文件>`（非 git 仓库）或 `--density <文件>`（仅密度）——验证①只加注释未改逻辑，②密度三门槛（函数级 100%、关键逻辑行 ≥90%、注释/代码比 ≥0.8，单文件判定）。逻辑改动 FAIL 立即停止并提示用户回滚（只提示 `git checkout -- <files>` / `git restore <files>`，skill 绝不执行 git 写命令）；密度 FAIL 按未覆盖行号补注复检，PASS 才进入下一个文件
 
 ## Constraints
 红线规则（不可违反）：
@@ -92,10 +95,11 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
 - **只加注释，永不修改业务逻辑代码**；发现疑似 bug 只写注释标注（如 `// [注意] 潜在NPE：...`），禁止顺手修复。
 - **不覆盖已有有效注释**：原文件已存在的注释（含 TODO、说明性注释、英文 docstring）一律保留；`extract_skeleton.py` 输出的 `existing_Explain_ratio` 用于判断是否需要补充。已有注释质量差时保留原文，下方追加意图级注释并用 `[补充]` 前缀标注。
 - **不编造**：遇到读不懂的代码，注释写 `// 待确认：此处逻辑疑似 X，但未找到对应业务文档，需与负责人核实`，而非臆测业务意图。
-- **业务意图优先**：注释解释"为什么这么做、业务上是什么、隐藏约束是什么"，拒绝流水账式复述代码。
+- **业务意图优先 + 逻辑单元全覆盖（v4.1 逐行密度）**：每个 if/循环分支、每次外部调用（RPC/HTTP/DB/MQ）、每个有业务含义的赋值、每个字段必须有注释；行级注释解释"为什么存在、扮演什么角色、隐藏约束或后果"，允许"复述+意图"混合，**禁止纯复述**（如 `// 调用 pay`）。豁免清单（不注不算偷工）：getter/setter 与 Lombok 生成物、纯转发赋值/return、日志行、纯语法行（import/单独右括号/链式中间行）；DTO 字段用一行短注。
 - **先宏观后微观**：必须先生成/确认 ZHIDAO.md，再开始逐文件注释；未生成导航文档不得直接进入注释环节（定向攻坚模式除外，但需先说明目标模块在项目中的位置）。
 - **跳过非源码文件**：配置文件、文档、静态资源、测试代码、构建产物一律不加注释（识别逻辑内置在 `extract_skeleton.py`）。
-- **上下文预算**：每轮注释最多 3-5 个文件，防止信息过载；超大项目分阶段执行并报告进度。
+- **上下文预算**：每轮注释最多 1-2 个文件（大文件单文件单轮），防止信息过载导致注释质量与密度双降；超大项目分阶段执行并报告进度。
+- **密度不达标不算完成**：`verify_annotations.py` 密度三门槛（函数级 100%、关键逻辑行 ≥90%、注释/代码比 ≥0.8）单文件判定，FAIL 必须补注复检；豁免清单内的误报由 LLM 复核放行并说明理由。
 - **回滚由用户主导**：若用户要求回滚，**只提示**命令（git 仓库：`git checkout -- <files>` 或 `git restore <files>`，由用户自己执行），本 skill **绝不执行**任何 git 回滚命令；非 git 仓库提示用户从自己的备份恢复。
 
 ## Validation
@@ -104,15 +108,16 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
 - **Step 2 后**：ZHIDAO.md 含核心章节（第 1/3/4/5/9 章不可省），且按 `navigation-guide.md` 的 10 章黄金模板与风格特征生成；第 5 章"阅读顺序建议"引用了 skeleton.json 的 `quick_start_files` 字段（入口→中间→核心顺序，对照 `navigation-guide.md` §1.3）
 - **Step 2b 后**（若执行）：README.md 居中头部齐备（emoji 项目名 + 一句话定位 + 徽章行），至少 1 张可渲染的 mermaid 架构图，快速开始命令可复制即用，长内容已用 `<details>` 折叠，项目结构章节指向 ZHIDAO.md，已有 README 未被覆盖（对照 `readme-guide.md` §8 验收清单）
 - **Step 2c 后**（若执行）：Description.md 含中英双版，中文版 ≤ 350 字符（不设下限）、英文版不设限但保持名片定位，**含金量段存在**（具体技术机制非标签，每个机制附带它解决的问题或增效），机制经过"先列 5-8 个候选再挑选"的提取流程，4 个维度齐备（是什么 / 含金量 / 技术栈+工程构成 / 目标场景，可融合到 3-4 句），描述正文纯文本无 markdown 语法（对照 `description-guide.md` §9 验收清单）
-- **Step 3 后**：抽查 2-3 个已注释文件，确认
-  ①注释为意图级非流水账（对照 `comment-style-guide.md` §5 正反例速查）
+- **Step 3 后**：逐文件密度自检通过 + 抽查 2-3 个已注释文件，确认
+  ①注释为逐行密度（逻辑单元全覆盖，对照 `comment-style-guide.md` §5.4 示范段与密度标杆），无纯复述
   ②原逻辑代码零改动（**跑 `scripts/verify_annotations.py --git-root <项目根>` 自动检测**：PASS = 只加注释；FAIL = 有逻辑改动，立即停止并提示用户回滚。非 git 仓库用 `--original <原文件> --annotated <注释后文件>` 单文件比对；该脚本只调 git 只读命令，不修改 git 状态）
-  ③已有注释（含英文 docstring）未被覆盖
-  ④无 `// 待确认` 之外的臆测性业务描述（防编造自检）
-  ⑤注释里的实现机制描述能追溯到 skeleton.json 的行号/类名/方法（证据可追溯，对照 `comment-style-guide.md` §3.5）
-- **完成标准**：所有目标文件注释完成，ZHIDAO.md（与 README.md / Description.md，如用户需要）已生成，`.work/` 目录已清理，向用户报告修改文件清单与遗留风险（含 `// 待确认` 标记的待核实点）
+  ③**密度三门槛全过（单文件判定）**：函数级注释 100%、关键逻辑行覆盖率 ≥90%、注释/代码比 ≥0.8；豁免清单内的未覆盖行已由 LLM 复核放行并在进度报告说明理由
+  ④已有注释（含英文 docstring）未被覆盖
+  ⑤无 `// 待确认` 之外的臆测性业务描述（防编造自检）
+  ⑥注释里的实现机制描述能追溯到 skeleton.json 的行号/类名/方法（证据可追溯，对照 `comment-style-guide.md` §3.5；行级短注豁免行号标注）
+- **完成标准**：所有目标文件注释完成且**逐文件密度自检 PASS**（最终报告附密度汇总表），ZHIDAO.md（与 README.md / Description.md，如用户需要）已生成，`.work/` 目录已清理，向用户报告修改文件清单与遗留风险（含 `// 待确认` 标记的待核实点）
 
 ## Resources
-- **scripts/**：`extract_skeleton.py`（Step 1）/ `fetch_sources.py`（Step 3）/ `bigfile_split.py`（大文件）/ `verify_annotations.py`（Step 3 后自检：验证只加注释未改逻辑）。前三个脚本默认自动落盘到 skill `.work/` 目录，不污染客户项目；`verify_annotations.py` 不落盘，只读比对（支持 `--git-root` 批量模式与 `--original/--annotated` 单文件模式）；完成后清理 `.work/`。
-- **references/**：`navigation-guide.md`（Step 2 必读）、`readme-guide.md`（Step 2b 必读）、`description-guide.md`（Step 2c 必读）、`comment-style-guide.md`（Step 3 必读）、`language-adaptation.md`（语言分支）、`orchestration-guide.md`（流水线细节 + 失败排查）、`limitations.md`（已知限制）
-- **samples/**：用户认可的黄金样例，风格把握不准时对照——注释三套：`references/samples/Gewu-Deep-Research/`（Agent 编排型）、`references/samples/Code-Probe/`（业务服务型）与 `references/samples/Mall-Order/`（Java Spring Boot 业务服务型）；README 两套：`references/samples/README/README1.md`（产品型）与 `README2.md`（学习型）；Description 四套（按项目类型对号入座）：`references/samples/Description/Description1.md`（12306：高并发业务型）、`Description2.md`（格物：Agent 编排型）、`Description3.md`（Code Explain Expert：工程约束型）与 `Description4.md`（Code-Probe：小而美工具型）；导航：`references/samples/ZHIDAO.md`
+- **scripts/**：`extract_skeleton.py`（Step 1）/ `fetch_sources.py`（Step 3）/ `bigfile_split.py`（大文件）/ `verify_annotations.py`（Step 3 自检：验证只加注释未改逻辑 + 密度三门槛验收，支持 `--git-root` 批量、`--original/--annotated` 单文件与 `--density` 仅密度三种模式）。前三个脚本默认自动落盘到 skill `.work/` 目录，不污染客户项目；`verify_annotations.py` 不落盘，只读比对；完成后清理 `.work/`。
+- **references/**：`navigation-guide.md`（Step 2 必读）、`readme-guide.md`（Step 2b 必读）、`description-guide.md`（Step 2c 必读）、`comment-style-guide.md`（Step 3 必读）、`language-adaptation.md`（语言分支）、`orchestration-guide.md`（流水线细节 + 密度验收循环 + 失败排查）、`limitations.md`（已知限制，含密度启发式统计的口径）
+- **samples/**：用户认可的黄金样例——**逐行密度标杆**：`references/samples/Mall-Order/service/impl/OrderServiceImpl.java`（v4.1 逻辑单元全覆盖示范，密度把握不准时对齐它）；**风格参考（非密度标杆）**：`references/samples/Gewu-Deep-Research/`（Agent 编排型）、`references/samples/Code-Probe/`（Python 业务型）、`references/samples/Mall-Order/` 其余文件（Java 分层与接口/实现注释分工）；README 两套：`references/samples/README/README1.md`（产品型）与 `README2.md`（学习型）；Description 四套（按项目类型对号入座）：`references/samples/Description/Description1.md`（12306：高并发业务型）、`Description2.md`（格物：Agent 编排型）、`Description3.md`（Code Explain Expert：工程约束型）与 `Description4.md`（Code-Probe：小而美工具型）；导航：`references/samples/ZHIDAO.md`
