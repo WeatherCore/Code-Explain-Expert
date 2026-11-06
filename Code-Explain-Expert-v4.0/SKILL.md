@@ -1,5 +1,5 @@
 ---
-name: code-Explain-expert
+name: code-explain-expert
 description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）、README、Description（中英双版），再逐文件批量添加"逐行密度"的意图级代码注释（逻辑单元全覆盖：每个分支/外部调用/关键赋值/字段必注；函数级注释 100%，单文件密度门槛机器验收），让新人阅读陌生/自有项目像看带批注和地图的书。Use when the user asks to add intent-level line-by-line comments across a whole project. 触发场景：①"帮我通读这个项目，给所有核心业务模块加上中文业务注释"；②"帮我把 XX 包/模块下所有类深度注释一遍"；③"追踪 XX 接口从 Controller 到数据库的完整调用链并加注释"；④"帮我给这个项目写个 README"；⑤"帮我写个项目简介 / Description"；⑥"帮我列个逐文件精读清单 / 全量阅读顺序 / 项目太大不知道从哪开始读 / 不想跳过任何文件"。适用于存在标准项目结构（pom.xml / build.gradle / package.json / go.mod / pyproject.toml 等）的多文件工程，兼容 Java/Python/JS/TS 等主流语言。不触发：单段代码讲解、代码重构、运行故障修复、无项目结构的单文件脚本。
 ---
 
