@@ -28,6 +28,9 @@ PYTHON = sys.executable
 SCRIPTS = SKILL_ROOT / "scripts"
 FIXTURES = SKILL_ROOT / "tests" / "fixtures"
 WORK_DIR = SKILL_ROOT / ".work"
+# 并发隔离机制（v4.0）：三个脚本要求必填 --task-id，产物落 .work/<task-id>/
+TASK_ID = "task-test-smoke"
+TASK_DIR = WORK_DIR / TASK_ID
 
 SAMPLE_PY = FIXTURES / "sample-py"
 SAMPLE_JAVA = FIXTURES / "sample-java"
@@ -58,11 +61,18 @@ def _safe_rmtree(path: Path, retries: int = 5, delay: float = 0.5) -> bool:
 
 
 def _run(script: str, *args: str) -> subprocess.CompletedProcess:
-    """跑脚本，返回 CompletedProcess。失败时 stdout/stderr 仍可读。"""
+    """跑脚本，返回 CompletedProcess。失败时 stdout/stderr 仍可读。
+
+    子进程强制 UTF-8 输出 + 父进程按 UTF-8 解码：Windows 控制台默认 GBK 时，
+    中文 stderr 若走 locale 编码会让 subprocess 解码线程崩溃（stderr 变 None）。
+    """
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     return subprocess.run(
         [PYTHON, str(SCRIPTS / f"{script}.py"), *args],
         capture_output=True,
         text=True,
+        encoding="utf-8", errors="replace",
+        env=env,
         cwd=str(SKILL_ROOT),
     )
 
@@ -85,7 +95,7 @@ def snapshot_files(root: Path) -> set[str]:
 def test_extract_skeleton_py():
     print("\n[1] extract_skeleton.py — sample-py")
     before = snapshot_files(SAMPLE_PY)
-    r = _run("extract_skeleton", "--root", str(SAMPLE_PY), "--out", "-")
+    r = _run("extract_skeleton", "--root", str(SAMPLE_PY), "--task-id", TASK_ID, "--out", "-")
     check("exit 0", r.returncode == 0, r.stderr)
     try:
         sk = json.loads(r.stdout)
@@ -104,7 +114,7 @@ def test_extract_skeleton_py():
 
 def test_extract_skeleton_java():
     print("\n[2] extract_skeleton.py — sample-java")
-    r = _run("extract_skeleton", "--root", str(SAMPLE_JAVA), "--out", "-")
+    r = _run("extract_skeleton", "--root", str(SAMPLE_JAVA), "--task-id", TASK_ID, "--out", "-")
     check("exit 0", r.returncode == 0, r.stderr)
     sk = json.loads(r.stdout)
     check("language_hint == java", sk.get("language_hint") == "java", sk.get("language_hint"))
@@ -119,7 +129,7 @@ def test_extract_skeleton_java():
 def test_fetch_sources():
     print("\n[3] fetch_sources.py — --files 模式")
     before = snapshot_files(SAMPLE_PY)
-    r = _run("fetch_sources", "--root", str(SAMPLE_PY),
+    r = _run("fetch_sources", "--root", str(SAMPLE_PY), "--task-id", TASK_ID,
              "--files", "app/payment.py,app/order_service.py", "--out", "-")
     check("exit 0", r.returncode == 0, r.stderr)
     check("输出含 PaymentClient 类名", "PaymentClient" in r.stdout)
@@ -130,7 +140,8 @@ def test_fetch_sources():
 
 def test_bigfile_split():
     print("\n[4] bigfile_split.py — 小文件（不切块）")
-    r = _run("bigfile_split", "--file", str(SAMPLE_PY / "app" / "payment.py"), "--out", "-")
+    r = _run("bigfile_split", "--file", str(SAMPLE_PY / "app" / "payment.py"),
+             "--task-id", TASK_ID, "--out", "-")
     check("exit 0", r.returncode == 0, r.stderr)
     chunks = json.loads(r.stdout)
     check("返回 1 个切块（未超阈值）", len(chunks) == 1, str(len(chunks)))
@@ -141,22 +152,24 @@ def test_bigfile_split():
 
 
 def test_work_dir_lifecycle():
-    print("\n[5] .work/ 默认落盘 + 清理生命周期")
-    _safe_rmtree(WORK_DIR)
-    r = _run("extract_skeleton", "--root", str(SAMPLE_PY))
+    print("\n[5] .work/<task-id>/ 默认落盘 + 清理生命周期")
+    _safe_rmtree(TASK_DIR)
+    r = _run("extract_skeleton", "--root", str(SAMPLE_PY), "--task-id", TASK_ID)
     check("exit 0", r.returncode == 0, r.stderr)
-    check("默认落盘到 .work/skeleton.json", (WORK_DIR / "skeleton.json").is_file())
-    check("stdout 提示落盘路径", str(WORK_DIR / "skeleton.json") in r.stdout, r.stdout)
+    check("默认落盘到 .work/<task-id>/skeleton.json", (TASK_DIR / "skeleton.json").is_file())
+    check("stdout 提示落盘路径", str(TASK_DIR / "skeleton.json") in r.stdout, r.stdout)
 
-    # fetch_sources --from-skeleton 不传路径默认读 .work/skeleton.json
-    r2 = _run("fetch_sources", "--root", str(SAMPLE_PY), "--from-skeleton", "--top", "1", "--out", "-")
-    check("--from-skeleton 默认读 .work/skeleton.json", r2.returncode == 0, r2.stderr)
+    # fetch_sources --from-skeleton 不传路径默认读 .work/<task-id>/skeleton.json
+    r2 = _run("fetch_sources", "--root", str(SAMPLE_PY), "--task-id", TASK_ID,
+              "--from-skeleton", "--top", "1", "--out", "-")
+    check("--from-skeleton 默认读 .work/<task-id>/skeleton.json", r2.returncode == 0, r2.stderr)
 
     # 清理（软断言：WorkBuddy sandbox 下 shutil.rmtree 会被 safe-delete 拦截，
-    # 这是环境限制非 skill bug；脚本默认覆盖写入，.work/ 残留不积累垃圾）
-    ok = _safe_rmtree(WORK_DIR)
-    if ok and not WORK_DIR.exists():
-        check("清理后 .work/ 不存在", True)
+    # 这是环境限制非 skill bug；只删本任务的 task 目录，不删整个 .work/——
+    # 整删会端掉并行会话的目录，这正是并发隔离机制要防的）
+    ok = _safe_rmtree(TASK_DIR)
+    if ok and not TASK_DIR.exists():
+        check("清理后 .work/<task-id>/ 不存在", True)
     else:
         print("  [SKIP] 清理被 safe-delete 拦截（sandbox 环境限制，非 skill bug）")
 
