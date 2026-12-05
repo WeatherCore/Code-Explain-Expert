@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -19,6 +20,16 @@ import extract_skeleton as es
 PYTHON = sys.executable
 FIXTURES = SKILL_ROOT / "tests" / "fixtures"
 SAMPLE_JAVA = FIXTURES / "sample-java"
+
+# 子进程强制 UTF-8 输出 + 父进程按 UTF-8 解码（Windows GBK 控制台防解码崩溃）
+_ENV = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+
+
+def _run_script(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [PYTHON, str(SKILL_ROOT / "scripts" / "extract_skeleton.py"), *args],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", env=_ENV,
+    )
 
 _passed = 0
 _failed = 0
@@ -128,11 +139,7 @@ def test_extract_file_java():
 
 def test_end_to_end_java_dependency():
     print("\n[6] 端到端 — sample-java 依赖边（Controller→Service→Mapper）")
-    r = subprocess.run(
-        [PYTHON, str(SKILL_ROOT / "scripts" / "extract_skeleton.py"),
-         "--root", str(SAMPLE_JAVA), "--out", "-"],
-        capture_output=True, text=True,
-    )
+    r = _run_script("--root", str(SAMPLE_JAVA), "--task-id", "task-test-unit", "--out", "-")
     check("exit 0", r.returncode == 0, r.stderr)
     sk = json.loads(r.stdout)
     links = sk.get("dependency_links", [])
@@ -148,11 +155,7 @@ def test_end_to_end_java_dependency():
 def test_quick_start_files():
     print("\n[7] quick_start_files — 自动推荐快速上手 3 文件")
     MALL = SKILL_ROOT / "references" / "samples" / "Mall-Order"
-    r = subprocess.run(
-        [PYTHON, str(SKILL_ROOT / "scripts" / "extract_skeleton.py"),
-         "--root", str(MALL), "--out", "-"],
-        capture_output=True, text=True,
-    )
+    r = _run_script("--root", str(MALL), "--task-id", "task-test-unit", "--out", "-")
     check("Mall-Order exit 0", r.returncode == 0, r.stderr)
     sk = json.loads(r.stdout)
     qs = sk.get("quick_start_files", [])
@@ -171,11 +174,7 @@ def test_quick_start_files():
     check("入口 role == '入口'", entry.get("role") == "入口", f"got {entry.get('role')}")
 
     # sample-java 文件数 ≤3，应全部纳入
-    r2 = subprocess.run(
-        [PYTHON, str(SKILL_ROOT / "scripts" / "extract_skeleton.py"),
-         "--root", str(SAMPLE_JAVA), "--out", "-"],
-        capture_output=True, text=True,
-    )
+    r2 = _run_script("--root", str(SAMPLE_JAVA), "--task-id", "task-test-unit", "--out", "-")
     sk2 = json.loads(r2.stdout)
     qs2 = sk2.get("quick_start_files", [])
     check("sample-java（≤3 文件）全部纳入", len(qs2) == sk2["total_files"],
