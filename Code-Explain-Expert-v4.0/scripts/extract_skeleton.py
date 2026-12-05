@@ -5,8 +5,9 @@
 输出结构化 JSON 作为 LLM 的"全局上下文"，供其决策注释优先级。
 
 用法:
-    python extract_skeleton.py --root <项目根目录> [--path <目标子目录>]
-    # 默认自动落盘到 skill 目录下 .work/skeleton.json（不污染客户项目）；--out - 输出到 stdout；--out <路径> 自定义
+    python extract_skeleton.py --root <项目根目录> --task-id <task-id> [--path <目标子目录>]
+    # --task-id 必填：产物落盘到 skill 目录下 .work/<task-id>/skeleton.json（任务级隔离，
+    # 并行会话互不覆盖，不污染客户项目）；--out - 输出到 stdout；--out <路径> 自定义
 """
 
 from __future__ import annotations
@@ -14,18 +15,116 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import os
 import re
+import shutil
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # 常量配置
 # ---------------------------------------------------------------------------
 
-# skill 工作目录：中间产物（skeleton.json / batch.txt / chunks.json）自动落盘到这里，
-# 不污染客户项目。完成后由 LLM 统一清理。
+# skill 工作目录：中间产物（skeleton.json / batch.txt / chunks.json）自动落盘到
+# .work/<task-id>/ 子目录（任务级隔离），不污染客户项目。收尾只删自己的 task 目录。
 SKILL_ROOT = Path(__file__).resolve().parent.parent
-WORK_DIR = SKILL_ROOT / ".work"
+WORK_ROOT = SKILL_ROOT / ".work"
+
+# 陈旧清扫阈值：活跃任务不可能活 14 天，超龄的 task-* 目录 / 旧版散文件视为残留，
+# extract_skeleton.py 每次任务启动时顺手删除（不误删并行会话正在写的目录）。
+STALE_TASK_DAYS = 14
+
+# ---------------------------------------------------------------------------
+# 并发隔离：task-id 校验 / 原子写 / 陈旧清扫
+# ---------------------------------------------------------------------------
+
+# task-id 要拼进路径，白名单字符防路径逃逸（拒绝 . / \ / .. / 空格等）
+_TASK_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+
+
+def resolve_task_dir(task_id: str | None) -> Path:
+    """校验 --task-id 并解析任务工作目录 `.work/<task-id>/`。
+
+    task-id 必填：多个并行会话（哪怕是分析不同项目的）共享同一 skill 目录，
+    固定文件名会互相覆盖——task-id 是隔离边界。生成规则见 SKILL.md Step 1。
+    """
+    if not task_id:
+        print(
+            "[ERROR] 缺少必填参数 --task-id。每次任务开始时生成唯一 task-id"
+            "（格式 task-<YYYYMMDDTHHMM>-<4位随机>），产物隔离在 .work/<task-id>/ 下，"
+            "详见 SKILL.md Step 1。",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    if not _TASK_ID_RE.match(task_id):
+        print(
+            f"[ERROR] 非法 --task-id: {task_id!r}。只允许字母/数字/下划线/连字符，"
+            "以字母或数字开头，长度 ≤ 64（它要拼进路径，防止路径逃逸）。",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    return WORK_ROOT / task_id
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    """原子写盘：同目录临时文件 + os.replace，防止并行会话读到半截文件。
+
+    临时文件与目标同目录（同卷），os.replace 在 Windows 上对文件也是原子替换；
+    失败时清理临时文件不留 .tmp 残骸；目标被杀软/读者短暂锁定时小重试。
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        last_err: OSError | None = None
+        for _ in range(3):
+            try:
+                os.replace(tmp_path, path)
+                return
+            except PermissionError as exc:
+                last_err = exc
+                time.sleep(0.3)
+        raise last_err  # type: ignore[misc]
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def sweep_stale_tasks(work_root: Path, days: int = STALE_TASK_DAYS) -> list[str]:
+    """启动清场：删除 .work/ 下 mtime 超过 days 天的 task-* 目录与旧版散文件。
+
+    活跃任务不可能活 14 天，按 mtime 清扫天然不会误删并行会话正在写的目录；
+    同时回收 v4.0 旧版直接堆在 .work/ 根下的散文件（skeleton.json 等）。
+    """
+    removed: list[str] = []
+    if not work_root.is_dir():
+        return removed
+    cutoff = time.time() - days * 86400
+    legacy = {"skeleton.json", "batch.txt", "chunks.json"}
+    try:
+        entries = list(work_root.iterdir())
+    except OSError:
+        return removed
+    for entry in entries:
+        try:
+            if entry.stat().st_mtime > cutoff:
+                continue
+        except OSError:
+            continue
+        if entry.is_dir() and entry.name.startswith("task-"):
+            shutil.rmtree(entry, ignore_errors=True)
+            removed.append(entry.name + "/")
+        elif entry.is_file() and entry.name in legacy:
+            try:
+                entry.unlink()
+                removed.append(entry.name)
+            except OSError:
+                pass
+    return removed
 
 # 源码扩展名 -> 语言
 SOURCE_EXT = {
@@ -613,7 +712,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="提取项目骨架 JSON（类/方法/import/依赖关系，不含实现代码）")
     parser.add_argument("--root", required=True, help="项目根目录")
     parser.add_argument("--path", default=None, help="只扫描目标子目录（定向攻坚模式）")
-    parser.add_argument("--out", default=None, help="输出路径（默认自动落盘到 skill .work/skeleton.json；- = stdout；<路径> = 自定义）")
+    parser.add_argument("--out", default=None, help="输出路径（默认自动落盘到 skill .work/<task-id>/skeleton.json；- = stdout；<路径> = 自定义）")
+    parser.add_argument("--task-id", default=None, help="任务隔离 ID（必填，格式 task-<YYYYMMDDTHHMM>-<4位随机>），产物落盘 .work/<task-id>/，并行会话互不覆盖")
     parser.add_argument("--include-tests", action="store_true", help="包含测试文件（默认跳过）")
     args = parser.parse_args()
 
@@ -625,6 +725,28 @@ def main() -> int:
     if target and not target.is_dir():
         print(f"[ERROR] 目标目录不存在: {target}", file=sys.stderr)
         return 1
+
+    task_dir = resolve_task_dir(args.task_id)
+    swept = sweep_stale_tasks(WORK_ROOT)
+    if swept:
+        print(f"[INFO] 陈旧清扫: 已删除超过 {STALE_TASK_DAYS} 天的残留产物: {', '.join(swept)}")
+    # 交叉污染保险丝（写入侧）：task 目录里已有别的项目的 skeleton 时拒绝，
+    # 防止手滑复用其他会话的 task-id 把别人的骨架覆盖掉
+    sk_path = task_dir / "skeleton.json"
+    if sk_path.is_file():
+        try:
+            recorded = json.loads(sk_path.read_text(encoding="utf-8")).get("project_root")
+        except (OSError, ValueError):
+            recorded = None
+            print(f"[WARN] {sk_path} 无法解析（疑似旧版残留），将原子覆盖重写", file=sys.stderr)
+        if recorded and Path(str(recorded)).resolve().as_posix() != root.as_posix():
+            print(
+                f"[ERROR] task-id 疑似跨项目复用：{sk_path} 记录的项目是 {recorded}，"
+                f"本次 --root 是 {root.as_posix()}。并行会话各自持有 task-id，"
+                "请生成新的 task-id 再开始本任务。",
+                file=sys.stderr,
+            )
+            return 1
 
     language = detect_language(root)
     files = walk_sources(root, target)
@@ -679,9 +801,8 @@ def main() -> int:
         print(skeleton_json)
         print(f"[OK] 骨架已输出到 stdout | {summary}", file=sys.stderr)
     else:
-        out_path = Path(args.out) if args.out else WORK_DIR / "skeleton.json"
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(skeleton_json, encoding="utf-8")
+        out_path = Path(args.out) if args.out else task_dir / "skeleton.json"
+        atomic_write_text(out_path, skeleton_json)
         print(f"[OK] 骨架已写入 {out_path} | {summary}")
     return 0
 
