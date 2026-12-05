@@ -38,9 +38,9 @@
 
 ## 3. 大文件切块（bigfile_split.py）
 
+- **v4.0：切块文件不落盘到客户项目**（v3 的 `<file_dir>/.cc_split/<base>.NNN.txt` 已移除）。脚本默认自动落盘到 skill `.work/<task-id>/chunks.json`，切块清单 JSON 只含行号区间（`start_line`/`end_line`，`chunk_file` 始终为 None），LLM 用 Read 工具读 `.work/<task-id>/chunks.json` 拿行号区间，再按 offset/limit 读源文件对应行区间
 - 按行数机械切块，**不感知语法边界**：可能在一个方法中间切断
 - 相邻块通过 `--overlap` 行重叠保证连续性，默认 40 行
-- **v4.0：切块文件不落盘到客户项目**（v3 的 `<file_dir>/.cc_split/<base>.NNN.txt` 已移除）。脚本默认自动落盘到 skill `.work/chunks.json`，切块清单 JSON 只含行号区间（`start_line`/`end_line`，`chunk_file` 始终为 None），LLM 用 Read 工具读 `.work/chunks.json` 拿行号区间，再按 offset/limit 读源文件对应行区间
 
 ## 4. 语言覆盖
 
@@ -66,18 +66,29 @@
 以下行为 v4.0 起一律禁止，违反即事故：
 
 - **不执行任何 git 写操作**（commit / push / stash / branch / checkout / tag / reset / add / merge / rebase 等），只允许 git 只读操作（status / diff / log / show / reflog / branch -a / cat-file）
-- **不在客户项目目录内造任何缓存/备份/中间文件**（.bak / .bak-<timestamp> / .cc_hash.json / .cc_split/ / skeleton.json / batch.txt / chunks.json 等）。所有中间产物**自动落盘到 skill 目录下 `.work/` 子目录**，不写到客户项目；完成后清理 `.work/`
+- **不在客户项目目录内造任何缓存/备份/中间文件**（.bak / .bak-<timestamp> / .cc_hash.json / .cc_split/ / skeleton.json / batch.txt / chunks.json 等）。所有中间产物**自动落盘到 skill 目录下 `.work/<task-id>/` 子目录**（任务级隔离，并行会话互不覆盖），不写到客户项目；完成后只清理自己的 `.work/<task-id>/`
 - **不把客户项目代码上传到任何远端**（GitHub / GitLab / Gitee / 内部 Git 服务器 / 网盘 / 对象存储 / paste 服务）
 - **不替用户做备份决策**：备份与版本控制完全由用户自己负责，skill 只告知待改清单并提醒"请自行备份"，不执行任何备份动作
 - **回滚由用户主导**：只提示回滚命令，不代为执行任何 git 写命令
 
-## 7. WorkBuddy 沙箱下的 .work/ 清理限制
+## 7. WorkBuddy 沙箱下的 .work/ 清理限制 与 并发行为
 
-- **现象**：在 WorkBuddy sandbox 内执行 `shutil.rmtree('.work/')` 会被 safe-delete 拦截，报错 `windows-sandbox-recycle-bin-unavailable`（沙箱内回收站不可用，safe-delete fail-closed 拒绝删除）
+### 7.1 沙箱清理限制
+
+- **现象**：在 WorkBuddy sandbox 内执行 `shutil.rmtree('.work/<task-id>')` 会被 safe-delete 拦截，报错 `windows-sandbox-recycle-bin-unavailable`（沙箱内回收站不可用，safe-delete fail-closed 拒绝删除）
 - **影响范围**：仅影响 `.work/` 清理步骤，**不影响客户项目安全**（`.work/` 在 skill 目录下，不在客户项目内）
-- **为什么不阻塞**：三个脚本默认覆盖写入（`write_text` 覆盖同名文件），`.work/` 里的 skeleton.json / batch.txt / chunks.json 不会积累垃圾，下次运行自动覆盖
-- **如需彻底清理**：① 在 Bash 工具中授权命令（escalation）后执行清理命令；② 或提示用户手动删除 `.work/` 目录
-- **设计决策**：v4.0 选择"覆盖写入 + 尽力清理"策略，而非"强制清理"——因为 safe-delete 是平台行为，skill 无法绕过；覆盖写入保证了即使 .work/ 残留也不会造成实际问题
+- **为什么不阻塞**：产物只在各自 `.work/<task-id>/` 内且写盘为原子替换，残留不会污染任何会话；`extract_skeleton.py` 启动时自动删除 mtime 超过 **14 天**的 `task-*` 目录与旧版散文件，垃圾不积累
+- **如需立即清理**：① 在 Bash 工具中授权命令（escalation）后执行清理命令；② 或提示用户手动删除该 `.work/<task-id>/` 目录
+
+### 7.2 并发行为（v4.0 起任务级隔离）
+
+- **历史 bug**：v4.0 早期版本中间产物固定写在 `.work/skeleton.json` 等共享路径且裸覆盖写，多个并行会话（哪怕分析不同项目）互相覆盖对方的 skeleton.json / batch.txt / chunks.json——因为 `.work` 锚定 skill 自身目录，所有会话解析出同一条绝对路径。
+- **现机制**：
+  - **任务级隔离**：三个脚本均要求必填参数 `--task-id`，产物落盘 `.work/<task-id>/`，缺参或非法（只允许 `[A-Za-z0-9_-]`，≤64 字符，防路径逃逸）直接报错退出。
+  - **原子写**：写盘一律"同目录临时文件 + `os.replace`"，并行读者不会读到半截文件。
+  - **交叉污染保险丝**：skeleton.json 记录 `project_root`，`extract_skeleton.py` 写入前与 `fetch_sources.py --from-skeleton` 读取时校验其与 `--root` 一致，不一致拒绝执行（防 task-id 被跨项目复用导致拿 A 项目清单注释 B 项目）。
+  - **陈旧清扫**：`extract_skeleton.py` 启动时删除 `.work/` 下 mtime 超 14 天的 `task-*` 目录与旧版散文件（活跃任务不可能活 14 天，不会误删并行会话）。
+- **仍需遵守的纪律**：收尾清理**只删自己的 `.work/<task-id>/`**，绝不删整个 `.work/`（整删会端掉并行会话正在使用的任务目录）；task-id 在同一次任务全程保持一致，绝不复用其他会话的 task-id。
 
 ## 8. quick_start_files 启发式限制
 
