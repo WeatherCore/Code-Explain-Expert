@@ -6,14 +6,20 @@
 
 用法:
     python extract_skeleton.py --root <项目根目录> --task-id <task-id> [--path <目标子目录>]
+    python extract_skeleton.py --root <项目根> --task-id <t> --include backend,server
+    python extract_skeleton.py --root <项目根> --task-id <t> --exclude frontend,admin-ui
     # --task-id 必填：产物落盘到 skill 目录下 .work/<task-id>/skeleton.json（任务级隔离，
     # 并行会话互不覆盖，不污染客户项目）；--out - 输出到 stdout；--out <路径> 自定义
+    # --include/--exclude：范围过滤（前后端分离项目只取后端时用）。语义与
+    # verify_checklist.py 的同名参数**完全一致**，且会记入 skeleton.json 的 scope 字段，
+    # 供清单验收自动继承——否则清单按后端写、基准按全仓算，C2 会把后端清单判成漏文件。
 """
 
 from __future__ import annotations
 
 import argparse
 import ast
+import fnmatch
 import json
 import os
 import re
@@ -135,6 +141,7 @@ SOURCE_EXT = {
     ".go": "go", ".rs": "rust",
     ".c": "c", ".h": "c", ".cpp": "cpp", ".hpp": "cpp", ".cc": "cpp", ".cxx": "cpp",
     ".cs": "csharp", ".php": "php", ".rb": "ruby", ".swift": "swift",
+    ".lua": "lua",
 }
 
 # 跳过目录（任意层级命中即跳过）
@@ -234,6 +241,10 @@ def _strip_Explains(source: str, ext: str) -> str:
                 continue
             if ext == "python" and ch == "#":
                 break
+            if ext == "lua" and ch == "-" and nxt == "-":
+                # Lua 行注释 `--`；块注释 `--[[ ... ]]`（Redis 脚本里常见，按行注释近似处理即可，
+                # 骨架提取只用它做行号定位，不需要完美覆盖多行块注释）
+                break
             if ch == "/" and nxt == "/":
                 break
             if ch == "/" and nxt == "*":
@@ -297,6 +308,18 @@ _FUNC_RE_TS = re.compile(
 _FUNC_RE_GO = re.compile(
     r"^func\s+(?:\((?P<recv>[^)]*)\)\s*)?(?P<name>[A-Za-z_]\w*)\s*\((?P<params>[^)]*)\)"
     r"(?:\s*(?P<ret>[^{]+))?\s*\{",
+    re.MULTILINE,
+)
+
+# Lua：function name(args) / local function name(args) / function M.name(args)
+# / M.name = function(args)。Redis 脚本与业务脚本都遵守这套形态。
+_FUNC_RE_LUA = re.compile(
+    r"^[ \t]*(?:local[ \t]+)?function[ \t]+(?P<name>[A-Za-z_][\w.:]*)[ \t]*\((?P<params>[^)]*)\)",
+    re.MULTILINE,
+)
+_ASSIGN_FUNC_RE_LUA = re.compile(
+    r"^[ \t]*(?:local[ \t]+)?(?P<name>[A-Za-z_][\w.:]*)[ \t]*=[ \t]*function[ \t]*"
+    r"\((?P<params>[^)]*)\)",
     re.MULTILINE,
 )
 
@@ -513,10 +536,43 @@ def _parse_go(source: str) -> tuple[list[dict], list[str], list[str], list[dict]
     return classes, imports, referenced, funcs
 
 
+def _parse_lua(source: str) -> tuple[list[dict], list[str], list[str], list[dict]]:
+    """Lua（含 Redis 脚本）：只提函数，Lua 无类与 import 概念。
+
+    Redis 脚本（.lua）在本类技能里的重要性不亚于 Java 业务类——它常是并发正确性的
+    唯一裁判（库存扣减/一人一单/锁释放）。骨架若不识别它，"全量覆盖"的基准就会漏掉
+    这些文件，清单的覆盖承诺随之失真（见 limitations.md §11）。
+    """
+    funcs: list[dict] = []
+    seen: set[str] = set()
+    for fm in _FUNC_RE_LUA.finditer(source):
+        name = fm.group("name")
+        funcs.append({
+            "name": name,
+            "signature": f"{name}({fm.group('params').strip()})"[:200],
+            "line": _line_of(source, fm.start()),
+        })
+        seen.add(name)
+    for fm in _ASSIGN_FUNC_RE_LUA.finditer(source):
+        name = fm.group("name")
+        if name in seen:
+            continue
+        funcs.append({
+            "name": name,
+            "signature": f"{name}({fm.group('params').strip()})"[:200],
+            "line": _line_of(source, fm.start()),
+        })
+        seen.add(name)
+    funcs.sort(key=lambda f: f["line"])
+    return [], [], [], funcs
+
+
 def _count_Explain_ratio(source: str, ext: str) -> float:
     total = max(1, source.count("\n"))
     if ext == "python":
         Explain_lines = sum(1 for ln in source.split("\n") if ln.strip().startswith("#"))
+    elif ext == "lua":
+        Explain_lines = sum(1 for ln in source.split("\n") if ln.strip().startswith("--"))
     else:
         Explain_lines = sum(1 for ln in source.split("\n") if ln.strip().startswith(("//", "/*", "*")))
     return round(min(1.0, Explain_lines / total), 3)
@@ -555,6 +611,45 @@ def walk_sources(root: Path, target: Path | None = None) -> list[Path]:
     return files
 
 
+# ---------------------------------------------------------------------------
+# 范围过滤（前后端分离项目：清单只覆盖后端）
+#
+# 语义与 verify_checklist.py 的 in_scope() 保持一致——两处必须同步修改，
+# 否则骨架基准与清单验收会用不同口径，C2 必然误报。
+#   include: 空=不限；否则路径的任一目录段或文件名需匹配（段内支持 * 通配）
+#   exclude: 任一段命中即排除（优先于 include）
+# 匹配对象是相对项目根的 POSIX 路径，不是绝对路径。
+# ---------------------------------------------------------------------------
+
+
+def _scope_segments(patterns: str | None) -> list[str]:
+    if not patterns:
+        return []
+    return [s.strip().strip("/") for s in patterns.replace(";", ",").split(",") if s.strip()]
+
+
+def _segment_hit(rel_parts: list[str], pattern: str) -> bool:
+    """路径任一目录段或文件名命中 pattern。"""
+    if "/" in pattern:
+        # 带斜杠的模式按路径前缀匹配（如 "src/main/java/com/foo"）
+        joined = "/".join(rel_parts)
+        return joined == pattern or joined.startswith(pattern + "/")
+    return any(fnmatch.fnmatchcase(part, pattern) for part in rel_parts)
+
+
+def in_scope(rel: str, include: str | None, exclude: str | None) -> bool:
+    """判断相对路径是否在本次清单/骨架的覆盖范围内。"""
+    parts = rel.replace("\\", "/").split("/")
+    ex = _scope_segments(exclude)
+    for pat in ex:
+        if _segment_hit(parts, pat):
+            return False
+    inc = _scope_segments(include)
+    if inc and not any(_segment_hit(parts, pat) for pat in inc):
+        return False
+    return True
+
+
 def extract_file(p: Path, root: Path, project_type_names: set[str] | None = None) -> dict | None:
     ext = p.suffix.lower()
     lang = SOURCE_EXT[ext]
@@ -580,6 +675,9 @@ def extract_file(p: Path, root: Path, project_type_names: set[str] | None = None
         package = ""
     elif lang == "go":
         classes, imports, referenced, funcs = _parse_go(clean)
+        package = ""
+    elif lang == "lua":
+        classes, imports, referenced, funcs = _parse_lua(clean)
         package = ""
     else:
         classes, imports, package, referenced = [], [], "", []
@@ -715,6 +813,10 @@ def main() -> int:
     parser.add_argument("--out", default=None, help="输出路径（默认自动落盘到 skill .work/<task-id>/skeleton.json；- = stdout；<路径> = 自定义）")
     parser.add_argument("--task-id", default=None, help="任务隔离 ID（必填，格式 task-<YYYYMMDDTHHMM>-<4位随机>），产物落盘 .work/<task-id>/，并行会话互不覆盖")
     parser.add_argument("--include-tests", action="store_true", help="包含测试文件（默认跳过）")
+    parser.add_argument("--include", default=None,
+                        help="只覆盖匹配的目录段/文件名，逗号分隔（如 backend,server）；空=不限")
+    parser.add_argument("--exclude", default=None,
+                        help="排除匹配的目录段/文件名，逗号分隔（如 frontend,web,admin）；优先于 --include")
     args = parser.parse_args()
 
     root = Path(args.root).resolve()
@@ -752,10 +854,14 @@ def main() -> int:
     files = walk_sources(root, target)
     file_list: list[Path] = []
     skipped_tests = 0
+    skipped_scope = 0
     for p in files:
         rel = p.relative_to(root).as_posix()
         if not args.include_tests and is_test_file(rel):
             skipped_tests += 1
+            continue
+        if not in_scope(rel, args.include, args.exclude):
+            skipped_scope += 1
             continue
         file_list.append(p)
 
@@ -787,8 +893,13 @@ def main() -> int:
         "project_root": root.as_posix(),
         "language_hint": language,
         "scan_scope": target.as_posix() if target else root.as_posix(),
+        # 范围过滤记录：verify_checklist.py 读取此字段自动继承同一范围，
+        # 避免"清单按后端写、基准算全仓"导致 C2 误报漏文件
+        "scope": {"include": _scope_segments(args.include),
+                  "exclude": _scope_segments(args.exclude)},
         "total_files": len(scanned),
         "skipped_test_files": skipped_tests,
+        "skipped_out_of_scope": skipped_scope,
         "modules": {m: sorted(fl) for m, fl in sorted(modules.items())},
         "files": scanned,
         "dependency_links": links,
@@ -796,7 +907,11 @@ def main() -> int:
     }
 
     skeleton_json = json.dumps(skeleton, ensure_ascii=False, indent=2)
-    summary = f"语言: {language} | 文件数: {len(scanned)} | 跳过测试: {skipped_tests} | 依赖边: {len(links)}"
+    scope_note = ""
+    if args.include or args.exclude:
+        scope_note = f" | 范围: include={args.include or '-'} exclude={args.exclude or '-'}（排除 {skipped_scope} 个）"
+    summary = (f"语言: {language} | 文件数: {len(scanned)} | 跳过测试: {skipped_tests} | "
+               f"依赖边: {len(links)}{scope_note}")
     if args.out == "-":
         print(skeleton_json)
         print(f"[OK] 骨架已输出到 stdout | {summary}", file=sys.stderr)
