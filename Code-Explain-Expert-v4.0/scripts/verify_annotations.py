@@ -77,6 +77,7 @@ EXT_TO_LANG = {
     ".go": "go", ".rs": "rust",
     ".c": "c", ".h": "c", ".cpp": "cpp", ".hpp": "cpp", ".cc": "cpp", ".cxx": "cpp",
     ".cs": "csharp", ".php": "php", ".rb": "ruby", ".swift": "swift",
+    ".lua": "lua",
 }
 
 # 行注释起始符（按语言分组）
@@ -182,6 +183,10 @@ FUNC_PATTERNS: dict[str, list[re.Pattern]] = {
     "swift": [
         re.compile(r"^\s*(?:@\w+\s+)*(?:public|private|internal|fileprivate|open|static|class|override|\s)*func\s+\w+\s*\("),
     ],
+    "lua": [
+        re.compile(r"^\s*(?:local\s+)?function\s+[\w.:]+\s*\("),
+        re.compile(r"^\s*(?:local\s+)?[\w.:]+\s*=\s*function\s*\("),
+    ],
     "ruby": [
         re.compile(r"^\s*def\s+\w+"),
     ],
@@ -272,6 +277,17 @@ def strip_comments(source: str, lang: str, keep_comments: bool = False) -> str:
             continue
         # 非字符串非注释状态
         if lang in ("python", "ruby", "php") and ch == "#":
+            while i < n and source[i] != "\n":
+                if keep_comments:
+                    out.append(source[i])
+                i += 1
+            continue
+        if lang == "lua" and ch == "-" and nxt == "-":
+            # Lua 行注释 `--`；块注释 `--[[ ... ]]` / `--[=[ ... ]=]` 按到行尾处理
+            # （Redis 脚本里的块注释极少跨行声明业务语义，不影响密度判定的准确方向）
+            if keep_comments:
+                out.append("--")
+            i += 2
             while i < n and source[i] != "\n":
                 if keep_comments:
                     out.append(source[i])
