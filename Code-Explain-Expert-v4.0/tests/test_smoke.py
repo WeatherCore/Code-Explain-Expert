@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""test_smoke.py — 三个脚本的轻量冒烟测试（纯标准库，不依赖 pytest）。
+"""test_smoke.py — 四个脚本的轻量冒烟测试（纯标准库，不依赖 pytest）。
 
 验证目标（上线前回归保障）：
-1. extract_skeleton / fetch_sources / bigfile_split 三个脚本能跑通
+1. extract_skeleton / fetch_sources / bigfile_split / verify_checklist 四个脚本能跑通
 2. 输出 JSON 合法、字段符合 SKILL.md 约定
 3. 客户项目零污染：跑完脚本后 fixtures 目录无新增 .json/.txt/.bak 文件
 4. .work/ 默认落盘 + 清理生命周期正常
+5. Lua 支持：骨架识别 .lua 并进 files[]；密度统计能吃 .lua
+6. verify_checklist 端到端：黄金样例在 fixtures 骨架上 FAIL 清零
 
 跑法：
     python tests/test_smoke.py
     # 或从项目根：python -m tests.test_smoke
 
-不验证注释质量（那是 LLM 行为，非脚本行为）；只验证脚本的确定性输出。
+不验证注释质量与清单文笔（那是 LLM 行为，非脚本行为）；只验证脚本的确定性输出。
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +37,8 @@ TASK_DIR = WORK_DIR / TASK_ID
 
 SAMPLE_PY = FIXTURES / "sample-py"
 SAMPLE_JAVA = FIXTURES / "sample-java"
+SAMPLE_LUA = FIXTURES / "sample-lua"
+SAMPLE_CHECKLIST = SKILL_ROOT / "references" / "samples" / "STUDY_CHECKLIST.md"
 
 _passed = 0
 _failed = 0
@@ -126,8 +131,28 @@ def test_extract_skeleton_java():
           class_names)
 
 
+def test_extract_skeleton_lua():
+    print("\n[3] extract_skeleton.py — sample-lua（.lua 语言支持）")
+    r = _run("extract_skeleton", "--root", str(SAMPLE_LUA), "--task-id", TASK_ID, "--out", "-")
+    check("exit 0", r.returncode == 0, r.stderr)
+    try:
+        sk = json.loads(r.stdout)
+    except json.JSONDecodeError as e:
+        check("stdout 是合法 JSON", False, str(e))
+        return
+    check("total_files == 2（.lua 进 files[]）", sk.get("total_files") == 2, sk.get("total_files"))
+    langs = {f["language"] for f in sk.get("files", [])}
+    check("language == lua", langs == {"lua"}, str(langs))
+    funcs = {fn["name"] for f in sk.get("files", []) for fn in f.get("top_level_functions", [])}
+    check("识别 local function compareAndDel", "compareAndDel" in funcs, str(funcs))
+    # -- 行注释应计入已有注释率（一份注释充分的 Lua 不应是 0）
+    ratios = {f["path"]: f["existing_Explain_ratio"] for f in sk.get("files", [])}
+    check("已有注释率 > 0（-- 行注释被识别）",
+          all(v > 0 for v in ratios.values()), str(ratios))
+
+
 def test_fetch_sources():
-    print("\n[3] fetch_sources.py — --files 模式")
+    print("\n[4] fetch_sources.py — --files 模式")
     before = snapshot_files(SAMPLE_PY)
     r = _run("fetch_sources", "--root", str(SAMPLE_PY), "--task-id", TASK_ID,
              "--files", "app/payment.py,app/order_service.py", "--out", "-")
@@ -139,7 +164,7 @@ def test_fetch_sources():
 
 
 def test_bigfile_split():
-    print("\n[4] bigfile_split.py — 小文件（不切块）")
+    print("\n[5] bigfile_split.py — 小文件（不切块）")
     r = _run("bigfile_split", "--file", str(SAMPLE_PY / "app" / "payment.py"),
              "--task-id", TASK_ID, "--out", "-")
     check("exit 0", r.returncode == 0, r.stderr)
@@ -151,8 +176,90 @@ def test_bigfile_split():
           "start_line" in chunks[0] and "end_line" in chunks[0])
 
 
+def test_verify_checklist():
+    print("\n[6] verify_checklist.py — 黄金清单 + fixtures 骨架（FAIL 清零）")
+    if not SAMPLE_CHECKLIST.is_file():
+        check("黄金样例存在", False, str(SAMPLE_CHECKLIST))
+        return
+
+    # 用样例清单里的路径集合造一份等价骨架（写临时目录，不污染仓库），避免依赖外部真实项目
+    text = SAMPLE_CHECKLIST.read_text(encoding="utf-8")
+    sys.path.insert(0, str(SCRIPTS))
+    import verify_checklist as vc
+    _steps, items, _meta = vc.parse_checklist(text)
+    paths = sorted(i.path for i in items if i.is_source)
+    check("样例解析出 75 个源文件条目", len(paths) == 75, str(len(paths)))
+
+    tmp = Path(tempfile.mkdtemp(prefix="smoke_checklist_"))
+    try:
+        sk_path = tmp / "skeleton.json"
+        sk_path.write_text(json.dumps({
+            "project_root": "(fixture) PeakPoint 样例骨架",
+            "total_files": len(paths),
+            "files": [{"path": p} for p in paths],
+        }, ensure_ascii=False), encoding="utf-8")
+
+        r = _run("verify_checklist", "--checklist", str(SAMPLE_CHECKLIST), "--skeleton", str(sk_path))
+        check("exit 0", r.returncode == 0, (r.stdout or "")[-800:] + (r.stderr or "")[-300:])
+        # 断言"零 FAIL"而非写死 PASS 项数（检查项随版本增加，写死会误报）
+        check("全部检查项无 FAIL",
+              "0 FAIL" in r.stdout and "[FAIL]" not in r.stdout, (r.stdout or "")[-300:])
+        check("C1-C11 十一项都跑到",
+              all(f"[PASS] C{i}" in r.stdout for i in range(1, 12)),
+              (r.stdout or "")[-500:])
+
+        # 变异：把步标题数字改坏，必须 FAIL（证明验收不是永远 PASS）
+        broken = tmp / "broken.md"
+        broken.write_text(text.replace("## 第 7 步：支撑功能（6 文件", "## 第 7 步：支撑功能（9 文件"),
+                          encoding="utf-8")
+        r2 = _run("verify_checklist", "--checklist", str(broken), "--skeleton", str(sk_path))
+        check("数字被改坏 → 退出码 1", r2.returncode == 1, str(r2.returncode))
+        check("报 C4 FAIL", "[FAIL] C4" in r2.stdout, (r2.stdout or "")[-400:])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_scope_filter_smoke():
+    print("\n[7] 范围过滤 — 骨架 --exclude 只收后端，scope 记入 skeleton.json")
+    tmp = Path(tempfile.mkdtemp(prefix="smoke_scope_"))
+    try:
+        root = tmp / "proj"
+        backend = ["backend/src/main/java/com/demo/A.java",
+                   "backend/src/main/java/com/demo/B.java"]
+        frontend = ["frontend/src/api/order.ts", "frontend/src/utils/fmt.js"]
+        for rel in backend + frontend:
+            f = root / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text("class X {}\n", encoding="utf-8")
+
+        task = "task-smoke-scope"
+        r = _run("extract_skeleton", "--root", str(root), "--task-id", task,
+                 "--exclude", "frontend")
+        check("exit 0", r.returncode == 0, r.stderr)
+        sk_path = WORK_DIR / task / "skeleton.json"
+        check("骨架落盘", sk_path.is_file(), str(sk_path))
+        sk = json.loads(sk_path.read_text(encoding="utf-8"))
+        check("只收 2 个后端文件", sk["total_files"] == 2, str(sk["total_files"]))
+        check("无前端文件", not any("frontend" in f["path"] for f in sk["files"]))
+        check("scope.exclude 已记录", sk["scope"]["exclude"] == ["frontend"], str(sk.get("scope")))
+        check("skipped_out_of_scope == 2", sk.get("skipped_out_of_scope") == 2,
+              str(sk.get("skipped_out_of_scope")))
+        _safe_rmtree(WORK_DIR / task)
+
+        # 无过滤时应收到 4 个
+        task2 = "task-smoke-scope-all"
+        _run("extract_skeleton", "--root", str(root), "--task-id", task2)
+        sk2 = json.loads((WORK_DIR / task2 / "skeleton.json").read_text(encoding="utf-8"))
+        check("无过滤收到全部 4 个", sk2["total_files"] == 4, str(sk2["total_files"]))
+        check("无过滤时 scope 为空", sk2["scope"] == {"include": [], "exclude": []},
+              str(sk2.get("scope")))
+        _safe_rmtree(WORK_DIR / task2)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def test_work_dir_lifecycle():
-    print("\n[5] .work/<task-id>/ 默认落盘 + 清理生命周期")
+    print("\n[8] .work/<task-id>/ 默认落盘 + 清理生命周期")
     _safe_rmtree(TASK_DIR)
     r = _run("extract_skeleton", "--root", str(SAMPLE_PY), "--task-id", TASK_ID)
     check("exit 0", r.returncode == 0, r.stderr)
@@ -175,13 +282,16 @@ def test_work_dir_lifecycle():
 
 
 def main() -> int:
-    print(f"=== Code-Explain-Expert v4.0 smoke test ===")
+    print(f"=== Code-Explain-Expert v4.1 smoke test ===")
     print(f"skill root : {SKILL_ROOT}")
     print(f"python     : {PYTHON}")
     test_extract_skeleton_py()
     test_extract_skeleton_java()
+    test_extract_skeleton_lua()
     test_fetch_sources()
     test_bigfile_split()
+    test_verify_checklist()
+    test_scope_filter_smoke()
     test_work_dir_lifecycle()
     print(f"\n=== 结果: {_passed} passed, {_failed} failed ===")
     return 1 if _failed else 0
