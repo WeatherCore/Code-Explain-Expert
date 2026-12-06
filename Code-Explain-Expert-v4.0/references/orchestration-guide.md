@@ -17,9 +17,10 @@
 
 执行步骤：
 0. **生成任务隔离 ID**（每次任务开始，先于一切脚本调用）：格式 `task-<YYYYMMDDTHHMM>-<4位随机>`（如 `task-20261107T0545-a3f2`）。生成后告知用户"本次任务的中间产物在 skill 目录 `.work/<task-id>/` 下"。多个并行会话共享同一 skill 目录，task-id 是产物隔离边界；后续所有脚本调用都带同一个 `--task-id`。
-1. `python scripts/extract_skeleton.py --root <项目根> --task-id <task-id>`
+1. `python scripts/extract_skeleton.py --root <项目根> --task-id <task-id> [--include ...] [--exclude ...]`
    - **自动落盘到 skill 目录下 `.work/<task-id>/skeleton.json`**（不污染客户项目），LLM 用 Read 工具读取
    - 产出：模块分布、文件清单、每个文件的类/方法签名/imports/引用类型/依赖边/已有注释率
+   - **范围过滤**：前后端分离且只要后端时加 `--exclude frontend,web,admin-ui`（或 `--include backend,server`）。范围会记进骨架的 `scope` 字段，清单验收自动继承——范围没进骨架，后端清单会被 C2 判成漏文件（guide §1.5）
 2. 读项目 README（若存在）与 `.work/<task-id>/skeleton.json` 的 `modules`、`dependency_links`
 3. 识别：语言（`language_hint`）、总文件数、核心模块（依赖边入度最高的文件 = 被依赖最多 = 越底层越重要；出度高的 = 编排者）
 
@@ -33,11 +34,29 @@
 
 ## 阶段 2：生成 ZHIDAO.md（全量模式必需）
 
+> **独立模式跳过本阶段**：用户只要精读清单（"清单就够了，不用写导航文档"）时，不生成 ZHIDAO.md，直接进阶段 2d；导航职责由清单第 0 步的自足版全局认知承担（见 `study-checklist-guide.md` §5.2）。
+
 1. 按 `references/navigation-guide.md`（唯一权威：10 章黄金模板 + 风格特征 + 验收清单）生成；风格把握不准时对照 `references/samples/ZHIDAO.md`（用户认可的黄金样例）
 2. 五个通用板块缺一不可：技术栈识别 / 目录树 / 模块职责 / 依赖流向 / 推荐阅读路径（在 10 章模板中的落点见 navigation-guide.md §1.2）
 3. 依赖流向数据来源：`dependency_links` + 模块推断，可手绘 ASCII 图或 Mermaid
 4. 推荐阅读路径：从低依赖到高依赖（先工具/领域模型，后 Service，最后 Controller/入口），标出"快速上手 3 文件"
 5. 输出 `ZHIDAO.md` 到项目根目录，交付用户确认后再进入阶段 3
+
+## 阶段 2d：生成 STUDY_CHECKLIST.md（学习者模式，可选）
+
+**目的**：给"要全量精读"的用户一份可打勾、可估算时间、可自测的路线图。与阶段 2 的地图互补（地图讲机制，清单管进度），也可独立交付。
+
+执行步骤：
+1. 读 `references/study-checklist-guide.md`（唯一权威）+ 本任务 `.work/<task-id>/skeleton.json`
+2. 先定模式：并存（阶段 2 已生成 ZHIDAO，第 0 步引用其章节）还是独立（不生成 ZHIDAO，第 0 步内联全局认知四节）
+3. **再定范围**：用户只要后端时，骨架必须用 `--exclude frontend,web`（或 `--include backend`）重跑——范围没进骨架，C2 会把后端清单判成漏文件；清单头部同步加一行范围声明（guide §1.5）
+4. 按七板块骨架写：头部三行声明（+ 范围声明）→ 使用说明 → 第 0 步 → 第 1…N 步 → 附录 A/B/C
+5. 逐文件条目按四层分级；说明密度按层递减；⭐⭐/⭐ 必须带机制链/坑/契约之一
+6. 每步末尾写 2–5 道可判分自检题（禁送分题）
+7. **交付前必跑 `python scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md --skeleton .work/<task-id>/skeleton.json --project-root <项目根>`**：11 项检查（含 C11 范围守卫），FAIL 清零才交付；有增删条目或改范围必须重跑（数字分布在 4 个板块，改一处要同步 4 处）
+8. 大项目（`total_files > 200`）先做单模块完整样板给用户验收，再铺全量
+
+**与注释阶段的关系**：清单可先于注释产出（读者按清单读未注释代码），也可在注释之后产出（读者读带注释代码）。若注释已完成，清单条目说明可引用注释里的机制描述，一致性更好。
 
 ## 阶段 3：精准注释（核心循环，v4.1 逐行密度）
 
@@ -156,11 +175,19 @@ git restore <file1> <file2> <file3>
 | 注释写入后 git diff 显示逻辑变更 | 立即停止，**提示用户**执行 `git checkout -- <file>` 或 `git restore <file>`（由用户自己执行，skill 不代为执行），重新只加注释 |
 | `verify_annotations.py` FAIL | 自检检测到逻辑改动，立即停止写入；按上方"回滚指引"分场景提示用户回滚（skill 绝不执行 git 写命令）；回滚后重新只加注释 |
 | `verify_annotations.py` 密度 FAIL（比值/函数/关键行不达标） | 不算完成：按脚本列出的未覆盖行号与函数，对照 `comment-style-guide.md` §3.1 补注后复检；豁免清单内的行由 LLM 复核放行并在进度报告说明理由 |
+| `verify_checklist.py` C2 FAIL（全量覆盖缺失） | 有文件没列进清单：从 skeleton.json `files[]` 差集里逐个补条目到对应步，并同步该步标题数字、时间表该行、附录 B —— 四处一起改，改完重跑 |
+| `verify_checklist.py` C4/C5/C6/C7/C8 FAIL（数字不自洽） | 数字分布在 4 个板块（步标题 / 时间表 / 附录 B / 头部总数），任何增删都要四处同步：以脚本打印的"实测值"为准改，不要凭记忆改 |
+| `verify_checklist.py` W1（清单条目不在骨架基准中） | 多为骨架不支持的扩展名（如早期 `.lua`）或手动跳过的文件：确认该文件确实该精读就保留条目并在报告说明；若是脚本覆盖缺口，补齐骨架扩展名后重跑 |
+| `verify_checklist.py` W2（路径不存在） | 路径拼错或文件已删除：用骨架的 `path` 字段校正（相对项目根、正斜杠），别用绝对路径 |
+| `verify_checklist.py` W4（路径大小写不一致，FAIL） | 清单写 `unLock.lua`、磁盘是 `unlock.lua`：Windows/macOS 能打开但 Linux 部署会 ClassPathResource 找不到。照 W4 打印的「磁盘实际是 …」改正大小写，并同步附录 B 与说明文字 |
+| `verify_checklist.py` 报"需提供 --skeleton 或 --project-root" | 覆盖判定必须有基准：给 `--skeleton .work/<task-id>/skeleton.json`（推荐，与清单同源）或 `--project-root <项目根>`（无骨架时扫源码） |
+| `verify_checklist.py` C11 FAIL（条目越出声明范围） | 说好只写后端却混进了前端条目：删掉该条目并同步步标题数字/时间表/附录 B；或本次本来就该覆盖前端——那就去掉 `--exclude` 重跑骨架 |
+| 后端清单被 C2 判"漏 N 个文件"（N 多为前端文件） | 骨架没带范围：用 `--exclude frontend,web` 重跑 `extract_skeleton.py`，再跑验收（scope 会自动继承）。不要靠删清单条目去"凑"基准 |
 | 用户要求回滚 | **只提示命令，不执行**：git 仓库提示 `git checkout -- <files>` 或 `git restore <files>`（由用户执行）；非 git 仓库提示用户从自己的备份恢复。本 skill 绝不执行任何 git 写命令 |
 
 ## 完成后清理
 
-所有注释 / ZHIDAO.md / README.md / Description.md 生成完成后，**只删除本任务的 `.work/<task-id>/` 目录**（中间产物是一次性的，不保留）。**绝不删整个 `.work/`**——里面可能有其他并行会话正在使用的 task 目录：
+所有注释 / ZHIDAO.md / STUDY_CHECKLIST.md / README.md / Description.md 生成完成后，**只删除本任务的 `.work/<task-id>/` 目录**（中间产物是一次性的，不保留）。**绝不删整个 `.work/`**——里面可能有其他并行会话正在使用的 task 目录：
 
 ```bash
 python -c "import shutil, os
@@ -174,7 +201,7 @@ except Exception as e:
 
 **⚠️ WorkBuddy 沙箱限制**：`shutil.rmtree` 在 sandbox 下可能被 safe-delete 拦截（报错 `windows-sandbox-recycle-bin-unavailable`），需授权 Bash 命令（escalation）后才能执行。这不影响客户项目安全（`.work/` 在 skill 目录下，不在客户项目内），也不影响并行会话（各任务产物在各自 `.work/<task-id>/` 内，写盘为原子替换）；清理被拦截时可容忍——`extract_skeleton.py` 每次启动会顺手删除 mtime 超过 14 天的 `task-*` 残留，垃圾不积累。如需立即清理：① 在 Bash 工具中授权命令后重试；② 或提示用户手动删除该 `.work/<task-id>/` 目录。
 
-中间产物（skeleton.json / batch.txt / chunks.json）是一次性的，不保留。`.work/<task-id>/` 里没有任何需要持久化的内容——所有最终产物（ZHIDAO.md / README.md / Description.md / 注释）都已写到客户项目根目录或源文件里。
+中间产物（skeleton.json / batch.txt / chunks.json）是一次性的，不保留。`.work/<task-id>/` 里没有任何需要持久化的内容——所有最终产物（ZHIDAO.md / STUDY_CHECKLIST.md / README.md / Description.md / 注释）都已写到客户项目根目录或源文件里。
 
 ## 并发行为（多会话并行跑本 skill）
 
