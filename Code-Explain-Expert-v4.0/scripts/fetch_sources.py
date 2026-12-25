@@ -11,6 +11,7 @@ LLM 基于 skeleton.json 决策出注释优先级后，用本脚本分批捞取�
     # --task-id 必填：与 extract_skeleton.py 生成时保持一致（产物隔离在 .work/<task-id>/）
     # --from-skeleton 不传路径时默认读 skill .work/<task-id>/skeleton.json
     # --out 不传时默认落盘到 skill .work/<task-id>/batch.txt；- = stdout；<路径> = 自定义
+    # 安全约束：解析出的源码路径必须落在 --root 内；--out 不能指向客户项目目录内
 """
 
 from __future__ import annotations
@@ -57,6 +58,15 @@ def resolve_task_dir(task_id: str | None) -> Path:
         )
         sys.exit(2)
     return WORK_ROOT / task_id
+
+
+def _is_within_root(path: Path, root: Path) -> bool:
+    """路径是否落在 root 内（已 resolve 的绝对路径比较）。"""
+    try:
+        path.relative_to(root)
+        return True
+    except ValueError:
+        return False
 
 
 def atomic_write_text(path: Path, text: str) -> None:
@@ -112,7 +122,18 @@ def resolve_paths(root: Path, args) -> list[str]:
         sk = json.loads(sk_path.read_text(encoding="utf-8"))
         files = sk.get("files", [])
         if args.ids:
-            return [files[int(i)]["path"] for i in args.ids.split(",") if i.strip()]
+            raw_ids = [i.strip() for i in args.ids.split(",") if i.strip()]
+            try:
+                nums = [int(i) for i in raw_ids]
+            except ValueError:
+                print("[ERROR] --ids 必须是逗号分隔的整数", file=sys.stderr)
+                sys.exit(2)
+            bad = [n for n in nums if n < 0 or n >= len(files)]
+            if bad:
+                print(f"[ERROR] --ids 越界: {bad}（skeleton 共 {len(files)} 个文件，"
+                      f"索引 0..{len(files) - 1}）", file=sys.stderr)
+                sys.exit(2)
+            return [files[n]["path"] for n in nums]
         if args.top:
             return [f["path"] for f in files[: args.top]]
         print("[ERROR] 需提供 --ids 或 --top", file=sys.stderr)
@@ -149,12 +170,27 @@ def main() -> int:
         print("[ERROR] 未解析到任何文件", file=sys.stderr)
         return 1
 
+    if args.out and args.out != "-":
+        out_path = Path(args.out).resolve()
+        if _is_within_root(out_path, root):
+            print("[ERROR] --out 不能指向客户项目目录内；请用默认 "
+                  ".work/<task-id>/batch.txt 或 stdout", file=sys.stderr)
+            return 2
+
+    resolved_paths: list[tuple[str, Path]] = []
+    for rel in paths:
+        candidate = Path(rel)
+        resolved = candidate.resolve() if candidate.is_absolute() else (root / candidate).resolve()
+        if not _is_within_root(resolved, root):
+            print(f"[ERROR] 路径越出项目根: {rel}（只允许读取 --root 下的文件）", file=sys.stderr)
+            return 2
+        resolved_paths.append((resolved.relative_to(root).as_posix(), resolved))
+
     chunks: list[str] = []
     chunk_files: list[str] = []  # 与 chunks 一一对应的相对路径，用于打印
     current = 0
     skipped_due_to_size: list[str] = []
-    for rel in paths:
-        p = root / rel
+    for rel, p in resolved_paths:
         if not p.is_file():
             print(f"[WARN] 跳过不存在的文件: {rel}", file=sys.stderr)
             continue
