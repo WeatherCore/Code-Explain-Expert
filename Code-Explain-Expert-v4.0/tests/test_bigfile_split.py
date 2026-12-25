@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import sys
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -108,6 +109,36 @@ def test_index_sequential():
         path.unlink(missing_ok=True)
 
 
+def test_invalid_params():
+    print("\n[6] 非法参数 — overlap >= max_lines / max_lines <= 0 必须报错而不是死循环")
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".py", delete=False, encoding="utf-8") as f:
+        for i in range(50):
+            f.write(f"line{i}\n")
+        path = Path(f.name)
+    try:
+        for kwargs, label in [
+            ({"max_lines": 10, "overlap": 10}, "overlap == max_lines"),
+            ({"max_lines": 10, "overlap": 20}, "overlap > max_lines"),
+            ({"max_lines": 0, "overlap": 0}, "max_lines <= 0"),
+            ({"max_lines": 10, "overlap": -1}, "overlap < 0"),
+        ]:
+            try:
+                bs.split_file(path, **kwargs)
+                check(f"{label} 抛 ValueError", False)
+            except ValueError:
+                check(f"{label} 抛 ValueError", True)
+        env = {**__import__("os").environ, "PYTHONIOENCODING": "utf-8"}
+        r = subprocess.run(
+            [sys.executable, str(SKILL_ROOT / "scripts" / "bigfile_split.py"),
+             "--file", str(path), "--task-id", "task-test-invalid",
+             "--max-lines", "10", "--overlap", "10"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
+        )
+        check("CLI 非法 overlap 返回 2", r.returncode == 2 and "--overlap" in r.stderr, r.stderr)
+    finally:
+        path.unlink(missing_ok=True)
+
+
 def main() -> int:
     print("=== bigfile_split.py 单元测试 ===")
     test_small_file_no_split()
@@ -115,6 +146,7 @@ def main() -> int:
     test_over_threshold_with_overlap()
     test_empty_file()
     test_index_sequential()
+    test_invalid_params()
     print(f"\n=== 结果: {_passed} passed, {_failed} failed ===")
     return 1 if _failed else 0
 
