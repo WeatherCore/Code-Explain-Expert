@@ -3,18 +3,17 @@
 
 算法
 ----
-A. 逻辑零改动比对（v4.0，不变）
-对原文件与注释后文件分别剥离【注释 + 字符串字面量】（保留换行、保留列对齐），
+A. 逻辑零改动比对（v4.1 起）
+对原文件与注释后文件分别剥离【注释】、保留【字符串字面量】（保留换行），
 再各自提取【纯代码行序列】（去首尾空白、丢弃空行）。用 difflib 比对两个序列：
 
 - 序列一致 → 只加了注释（PASS）
 - 序列不一致 → 改动了逻辑行（FAIL，逐行报告差异）
 
-为什么剥离字符串：字符串字面量里的 `//` `#` `/*` 不是注释，必须跳过；同时
-docstring/字符串内容变化也属于"改了文件"，但本脚本聚焦【代码逻辑行】——字符串
-内容改动若发生在业务逻辑里（如改了报错文案、改了 SQL 拼接），会被 difflib 在
-"该行消失/新增"层面捕捉到；纯 docstring 文案改动不在本脚本检测范围（由红线
-"已有注释一律保留"约束，自检脚本不重复管这件事）。
+为什么保留字符串：字符串字面量里的 `//` `#` `/*` 不是注释，必须跳过；同时字符串
+内容属于代码行为的一部分（SQL、URL、报错文案、常量），比对时保留字符串，因此
+同长度字符串内容改动也会被检出。Python 的 docstring（模块/类/函数首条字符串表达式）
+视为注释，比对时忽略其文案变化；其他语言的 docstring/Javadoc 是注释，按注释剥离。
 
 B. 密度验收（v4.1 新增，逐行/逻辑单元全覆盖三门槛）
 在注释后的目标文件上独立统计（不需要原文件），判据见 comment-style-guide.md §1/§3.1：
@@ -53,12 +52,13 @@ comment-style-guide.md §3.1 豁免清单复核豁免（在进度报告中说明
 ----------
 Java / Kotlin / Python / JS / TS / Go / C / C++ / C# / PHP / Ruby / Swift 等。
 从扩展名推断语言；可用 --lang 覆盖。函数头识别对 Java/Kotlin/Python/JS/TS/Go 精度较高，
-C/C++ 等用宽匹配（详见 limitations.md §9）。
+C/C++ 等用宽匹配（详见 limitations.md §10.2）。
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import difflib
 import re
 import subprocess
@@ -80,22 +80,12 @@ EXT_TO_LANG = {
     ".lua": "lua",
 }
 
-# 行注释起始符（按语言分组）
-LINE_COMMENT_PREFIXES: dict[str, tuple[str, ...]] = {
-    "python": ("#",),
-    "java": ("//",),
-    "kotlin": ("//",),
-    "javascript": ("//",),
-    "typescript": ("//",),
-    "go": ("//",),
-    "rust": ("//",),
-    "c": ("//",),
-    "cpp": ("//",),
-    "csharp": ("//",),
-    "php": ("//", "#"),
-    "ruby": ("#",),
-    "swift": ("//",),
+# C 系/类 C 语言的 // 与 /* */ 注释；Python/Lua/Ruby 的 // 是整除运算符，不能当注释。
+C_STYLE_COMMENT_LANGS = {
+    "java", "kotlin", "javascript", "typescript", "go", "rust",
+    "c", "cpp", "csharp", "php", "swift",
 }
+HASH_COMMENT_LANGS = {"python", "ruby", "php"}
 
 # ---------------------------------------------------------------------------
 # 密度门槛常量（v4.1 三门槛，可用 CLI 覆盖）
@@ -146,7 +136,7 @@ FIELD_DECL = re.compile(
     r"[\w<>\[\],.\s]+?\s+\w+\s*[;=]"
 )
 
-# 函数头识别（启发式，按语言；详见 limitations.md §9）
+# 函数头识别（启发式，按语言；详见 limitations.md §10.2）
 FUNC_PATTERNS: dict[str, list[re.Pattern]] = {
     "python": [
         re.compile(r"^\s*(?:async\s+)?def\s+\w+\s*\("),
@@ -213,21 +203,23 @@ FUNC_PATTERNS["cpp"].extend(FUNC_PATTERNS["c"])
 # ---------------------------------------------------------------------------
 
 
-def strip_comments(source: str, lang: str, keep_comments: bool = False) -> str:
+def strip_comments(source: str, lang: str, keep_comments: bool = False,
+                   keep_strings: bool = False) -> str:
     """剥离注释与字符串字面量，保留换行与列对齐。
 
     全局状态机（状态跨行保持），正确处理：
     - `#` 行注释（Python/Ruby/PHP）
-    - `//` 行注释（C 系/Java 系/Go/Rust/Swift/JS/TS）
-    - `/* ... */` 块注释（跨行）
+    - `//` 行注释（仅 C 系/类 C 语言：Java/Kotlin/JS/TS/Go/Rust/C/C++/C#/PHP/Swift）
+    - `/* ... */` 块注释（仅上述 C 系语言）
     - 单/双/反引号字符串 `'...'` `"..."` `` `...` ``（含跨行模板串）
     - Python 三引号字符串 `\"\"\"...\"\"\"` `'''...'''`（跨行 docstring）
 
-    字符串/注释内容替换为等长空格，换行符保留，使输出与原文行号一一对应。
+    默认将字符串/注释内容替换为等长空格，换行符保留，使输出与原文行号一一对应；
+    keep_strings=True 时保留字符串字面量内容（注释仍按 keep_comments 决定）。
 
-    keep_comments=True 时不剥离注释（只剥字符串）：密度统计用它生成"保留注释"
-    的对照版，与默认版逐行 != 即"该行有注释"。注意行注释在默认版被整体移除
-    （非等长空格替换），块注释与字符串为等长替换——因此只依赖逐行差异，不依赖总长相等。
+    keep_comments=True 时保留注释（用于密度统计的"保留注释"对照版）；
+    keep_strings=True 时保留字符串字面量内容（用于逻辑比对，检测字符串改动）。
+    注意：Python/Lua/Ruby 的 `//` 是运算符（整除），不是注释。
     """
     out: list[str] = []
     i = 0
@@ -255,28 +247,28 @@ def strip_comments(source: str, lang: str, keep_comments: bool = False) -> str:
             # 三引号字符串的结束判定
             if in_str in ('"""', "'''"):
                 if source[i:i + 3] == in_str:
-                    out.append("   ")
+                    out.append(in_str if keep_strings else "   ")
                     i += 3
                     in_str = None
                     continue
-                out.append("\n" if ch == "\n" else " ")
+                out.append(ch if keep_strings else ("\n" if ch == "\n" else " "))
                 i += 1
                 continue
             # 普通字符串：转义符整体跳过
             if ch == "\\":
-                out.append("  ")
+                out.append(source[i:i + 2] if keep_strings else "  ")
                 i += 2
                 continue
             if ch == in_str:
                 in_str = None
-                out.append(" ")
+                out.append(ch if keep_strings else " ")
                 i += 1
                 continue
-            out.append("\n" if ch == "\n" else " ")
+            out.append(ch if keep_strings else ("\n" if ch == "\n" else " "))
             i += 1
             continue
         # 非字符串非注释状态
-        if lang in ("python", "ruby", "php") and ch == "#":
+        if lang in HASH_COMMENT_LANGS and ch == "#":
             while i < n and source[i] != "\n":
                 if keep_comments:
                     out.append(source[i])
@@ -293,7 +285,7 @@ def strip_comments(source: str, lang: str, keep_comments: bool = False) -> str:
                     out.append(source[i])
                 i += 1
             continue
-        if ch == "/" and nxt == "/":
+        if lang in C_STYLE_COMMENT_LANGS and ch == "/" and nxt == "/":
             if keep_comments:
                 out.append("//")
             i += 2
@@ -302,7 +294,7 @@ def strip_comments(source: str, lang: str, keep_comments: bool = False) -> str:
                     out.append(source[i])
                 i += 1
             continue
-        if ch == "/" and nxt == "*":
+        if lang in C_STYLE_COMMENT_LANGS and ch == "/" and nxt == "*":
             in_block = True
             out.append("/*" if keep_comments else "  ")
             i += 2
@@ -310,18 +302,64 @@ def strip_comments(source: str, lang: str, keep_comments: bool = False) -> str:
         # Python 三引号字符串（须在单引号判定之前）
         if lang == "python" and source[i:i + 3] in ('"""', "'''"):
             in_str = source[i:i + 3]
-            out.append("   ")
+            out.append(in_str if keep_strings else "   ")
             i += 3
             continue
         # 单引号/双引号/反引号字符串
         if ch in ("'", '"', "`"):
             in_str = ch
-            out.append(" ")
+            out.append(ch if keep_strings else " ")
             i += 1
             continue
         out.append(ch)
         i += 1
     return "".join(out)
+
+
+def strip_python_docstrings(source: str) -> str:
+    """把 Python docstring 替换成空白（保留换行），供逻辑比对忽略 docstring 文案。
+
+    只识别模块/类/函数体首条字符串表达式（Python 语言定义的 docstring）；其他位置的
+    字符串（包括 SQL、URL、常量、报错文案）保留，由 compare() 做内容比对。
+    """
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return source
+    spans: list[tuple[int, int, int, int]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            body = getattr(node, "body", None)
+            if not body:
+                continue
+            first = body[0]
+            if (isinstance(first, ast.Expr)
+                    and isinstance(getattr(first, "value", None), ast.Constant)
+                    and isinstance(first.value.value, str)
+                    and getattr(first, "end_lineno", None) is not None
+                    and getattr(first, "end_col_offset", None) is not None):
+                spans.append((first.lineno, first.col_offset,
+                              first.end_lineno, first.end_col_offset))
+    if not spans:
+        return source
+    lines = source.splitlines(keepends=True)
+    line_starts = [0]
+    for ln in lines:
+        line_starts.append(line_starts[-1] + len(ln))
+
+    def _char_col(line_no: int, byte_col: int) -> int:
+        # ast 的 col_offset 是 UTF-8 字节偏移；转成字符偏移，兼容中文行
+        raw = lines[line_no - 1].encode("utf-8")
+        return len(raw[:byte_col].decode("utf-8", errors="ignore"))
+
+    chars = list(source)
+    for sl, sc, el, ec in spans:
+        start = line_starts[sl - 1] + _char_col(sl, sc)
+        end = line_starts[el - 1] + _char_col(el, ec)
+        for k in range(start, min(end, len(chars))):
+            if chars[k] not in ("\n", "\r"):
+                chars[k] = " "
+    return "".join(chars)
 
 
 def code_lines_only(stripped: str) -> list[str]:
@@ -553,11 +591,14 @@ def compare(original: str, annotated: str, lang: str) -> tuple[bool, list[str]]:
     """比对原文件与注释后文件的纯代码行序列。
 
     返回 (passed, report_lines)。
-    - passed=True：只加了注释，逻辑零改动
+    - passed=True：只加了注释，逻辑零改动（字符串字面量内容也在比对范围内；Python docstring 除外）
     - passed=False：存在逻辑改动，report_lines 含 difflib 差异
     """
-    orig_code = code_lines_only(strip_comments(original, lang))
-    anno_code = code_lines_only(strip_comments(annotated, lang))
+    if lang == "python":
+        original = strip_python_docstrings(original)
+        annotated = strip_python_docstrings(annotated)
+    orig_code = code_lines_only(strip_comments(original, lang, keep_strings=True))
+    anno_code = code_lines_only(strip_comments(annotated, lang, keep_strings=True))
 
     if orig_code == anno_code:
         return True, []
@@ -621,7 +662,11 @@ def verify_git(git_root: Path, min_ratio: float = MIN_COMMENT_RATIO,
     每个文件在逻辑比对之外同时做密度验收（对工作区版本，单文件判定）。
     """
     # 确认是 git 仓库
-    r = _git(git_root, "rev-parse", "--is-inside-work-tree")
+    try:
+        r = _git(git_root, "rev-parse", "--is-inside-work-tree")
+    except FileNotFoundError:
+        print("[ERROR] git 不可用（未安装或不在 PATH）", file=sys.stderr)
+        return 2
     if r.returncode != 0 or r.stdout.strip() != "true":
         print(f"[SKIP] 非 git 仓库或 git 不可用: {git_root}", file=sys.stderr)
         return 0
