@@ -17,6 +17,7 @@ v4.0 安全约束：
     # 旧式位置参数也兼容：python bigfile_split.py <源文件> --task-id <task-id>
     # --task-id 必填：与 extract_skeleton.py 生成时保持一致（产物隔离在 .work/<task-id>/）
     # --out 不传时默认落盘到 skill .work/<task-id>/chunks.json；- = stdout；<路径> = 自定义
+    # 参数约束：max_lines > 0；0 <= overlap < max_lines（否则报错，不会死循环）
 """
 
 from __future__ import annotations
@@ -94,6 +95,12 @@ def split_file(path: Path, max_lines: int = DEFAULT_MAX, overlap: int = DEFAULT_
     v4.0：移除了 v3 落盘到 <file_dir>/.cc_split/ 的逻辑。
     LLM 用 Read 工具的 offset/limit 按行号区间读源文件即可，无需中间文件。
     """
+    if max_lines <= 0:
+        raise ValueError(f"max_lines 必须 > 0，当前 {max_lines}")
+    if overlap < 0:
+        raise ValueError(f"overlap 不能为负数，当前 {overlap}")
+    if overlap >= max_lines:
+        raise ValueError(f"overlap 必须小于 max_lines（当前 overlap={overlap}, max_lines={max_lines}）")
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError as exc:
@@ -146,6 +153,15 @@ def main() -> int:
     file_arg = args.file or args.file_pos
     if not file_arg:
         parser.error("需提供 --file 或位置参数指定源文件")
+    if args.max_lines <= 0:
+        print("[ERROR] --max-lines 必须 > 0", file=sys.stderr)
+        return 2
+    if args.overlap < 0:
+        print("[ERROR] --overlap 不能为负数", file=sys.stderr)
+        return 2
+    if args.overlap >= args.max_lines:
+        print("[ERROR] --overlap 必须小于 --max-lines", file=sys.stderr)
+        return 2
     src = Path(file_arg).resolve()
     if not src.is_file():
         print(f"[ERROR] 文件不存在: {src}", file=sys.stderr)
@@ -153,7 +169,11 @@ def main() -> int:
 
     task_dir = resolve_task_dir(args.task_id)
 
-    chunks = split_file(src, args.max_lines, args.overlap)
+    try:
+        chunks = split_file(src, args.max_lines, args.overlap)
+    except ValueError as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        return 2
     if not chunks:
         return 1
 
