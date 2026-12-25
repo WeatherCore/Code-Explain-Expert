@@ -11,6 +11,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
@@ -110,6 +111,38 @@ def test_nonexistent_file():
     check("stdout 含存在的文件", "FILE: app/payment.py" in r.stdout)
 
 
+def test_root_path_constraint():
+    print("\n[6] 路径约束 — 不得读取项目根之外的文件")
+    tmp = Path(tempfile.mkdtemp(prefix="fetch_path_"))
+    try:
+        root = tmp / "proj"
+        root.mkdir()
+        (root / "a.py").write_text("print(1)\n", encoding="utf-8")
+        secret = tmp / "secret.py"
+        secret.write_text("TOP_SECRET = 42\n", encoding="utf-8")
+        for label, rel in [("相对穿越", "../secret.py"), ("绝对路径", str(secret))]:
+            r = _run("--root", str(root), "--task-id", TASK_ID, "--files", rel, "--out", "-")
+            check(f"{label} → 退出码 2", r.returncode == 2,
+                  f"rc={r.returncode} stderr={r.stderr[:200]}")
+            check(f"{label} 不泄露内容", "TOP_SECRET" not in r.stdout)
+        r = _run("--root", str(root), "--task-id", TASK_ID,
+                 "--files", "a.py", "--out", str(root / "batch.txt"))
+        check("--out 指向项目内 → 退出码 2", r.returncode == 2,
+              f"rc={r.returncode} stderr={r.stderr[:200]}")
+        check("--out 越界未写文件", not (root / "batch.txt").exists())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_invalid_ids():
+    print("\n[7] --ids 越界 — 报错而不是 IndexError traceback")
+    _ensure_skeleton()
+    r = _run("--root", str(SAMPLE_PY), "--task-id", TASK_ID,
+             "--from-skeleton", "--ids", "99", "--out", "-")
+    check("--ids 越界 → 退出码 2", r.returncode == 2, f"rc={r.returncode} stderr={r.stderr[:200]}")
+    check("stderr 提示越界", "越界" in r.stderr, r.stderr[:200])
+
+
 def main() -> int:
     print("=== fetch_sources.py 单元测试 ===")
     try:
@@ -118,6 +151,8 @@ def main() -> int:
         test_from_skeleton_top()
         test_max_bytes_truncation()
         test_nonexistent_file()
+        test_root_path_constraint()
+        test_invalid_ids()
     finally:
         # 清理本任务的 .work/<task-id>/（测试产生的中间产物）
         # 只删本任务目录，不删整个 .work/——并发隔离机制禁止整删
