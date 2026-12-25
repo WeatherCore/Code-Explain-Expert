@@ -179,6 +179,40 @@ def test_quick_start_files():
     qs2 = sk2.get("quick_start_files", [])
     check("sample-java（≤3 文件）全部纳入", len(qs2) == sk2["total_files"],
           f"qs={len(qs2)} total={sk2['total_files']}")
+    check("≤3 文件项目 quick_start 也含 in_degree/out_degree",
+          all("in_degree" in x and "out_degree" in x for x in qs2), str(qs2))
+
+
+def test_strip_explains_floor_division():
+    print("\n[8] _strip_Explains — Python/Lua 的 // 是整除，不是注释")
+    py = es._strip_Explains("mid = (l + r) // 2\n", "python")
+    check("Python // 保留", "//" in py, repr(py))
+    lua = es._strip_Explains("local x = a // b\n-- comment\n", "lua")
+    check("Lua // 保留", "//" in lua, repr(lua))
+    check("Lua -- 注释仍被剥离", "comment" not in lua, repr(lua))
+    java = es._strip_Explains("int x = a / b; // comment\n", "java")
+    check("Java // 注释仍被剥离", "comment" not in java, repr(java))
+
+
+def test_walk_sources_ancestor_skip_dir():
+    print("\n[9] walk_sources — 祖先目录名命中 SKIP_DIRS 不应误伤项目")
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td) / "build" / "myproj"
+        (root / "src").mkdir(parents=True)
+        (root / "src" / "A.java").write_text("class A {}\n", encoding="utf-8")
+        files = es.walk_sources(root)
+        check("build/ 下的项目仍能扫到源码", len(files) == 1, str(files))
+
+
+def test_path_outside_root_rejected():
+    print("\n[10] CLI — --path / --out 不得越出客户项目根")
+    r = _run_script("--root", str(SAMPLE_JAVA), "--task-id", "task-test-unit",
+                    "--path", str(SKILL_ROOT), "--out", "-")
+    check("--path 越出 root 返回 2", r.returncode == 2 and "必须在 --root" in r.stderr, r.stderr)
+    r2 = _run_script("--root", str(SAMPLE_JAVA), "--task-id", "task-test-unit",
+                     "--out", str(SAMPLE_JAVA / "skeleton.json"))
+    check("--out 指向客户项目内返回 2",
+          r2.returncode == 2 and "不能指向客户项目目录内" in r2.stderr, r2.stderr)
 
 
 def main() -> int:
@@ -190,6 +224,9 @@ def main() -> int:
     test_extract_file_java()
     test_end_to_end_java_dependency()
     test_quick_start_files()
+    test_strip_explains_floor_division()
+    test_walk_sources_ancestor_skip_dir()
+    test_path_outside_root_rejected()
     print(f"\n=== 结果: {_passed} passed, {_failed} failed ===")
     return 1 if _failed else 0
 
