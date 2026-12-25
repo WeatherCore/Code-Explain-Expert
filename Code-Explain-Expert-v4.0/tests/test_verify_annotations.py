@@ -7,6 +7,8 @@
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import sys
 from pathlib import Path
 
@@ -87,14 +89,48 @@ def test_compare_dirty():
     check("diff 非空", len(diff) > 0)
 
 
-def test_compare_same_length_string_change():
-    print("\n[7] compare — 同长度字符串内容改动（PASS，限制说明）")
-    # 本脚本聚焦代码逻辑行：同长度字符串内容改动（如 "hello"->"world"）剥离后空格数相同，检测不到。
-    # 这是已知限制——字符串内容属于数据而非逻辑，改字符串内容长度不同时会被检出。
+def test_compare_string_change_detected():
+    print("\n[7] compare — 字符串字面量内容改动（FAIL，含同长度）")
     original = 'msg = "hello"\n'
     annotated = 'msg = "world"\n'
     passed, diff = va.compare(original, annotated, "python")
-    check("同长度字符串改动 PASS（已知限制）", passed, str(diff))
+    check("同长度字符串改动 FAIL", not passed, str(diff))
+    # Python docstring 文案改动不算逻辑改动
+    orig_doc = '"""旧说明"""\ndef f():\n    """旧 doc"""\n    return 1\n'
+    ann_doc = '"""新说明"""\ndef f():\n    """新 doc"""\n    return 1\n'
+    passed2, diff2 = va.compare(orig_doc, ann_doc, "python")
+    check("Python docstring 文案改动仍 PASS", passed2, str(diff2))
+    # 非 docstring 字符串（URL/常量/文案）改动要 FAIL
+    passed3, diff3 = va.compare('URL = "https://a.example"\n', 'URL = "https://b.example"\n', "python")
+    check("非 docstring 字符串改动 FAIL", not passed3, str(diff3))
+
+
+def test_compare_python_floor_division():
+    print("\n[7b] compare — Python // 整除不是注释")
+    original = "mid = (left + right) // 2\n"
+    annotated = "mid = (left + right) // 3\n"
+    passed, diff = va.compare(original, annotated, "python")
+    check("// 后的逻辑改动被检出", not passed, str(diff))
+    stripped = va.strip_comments(original, "python")
+    check("strip_comments 保留 // 运算符", "//" in stripped, repr(stripped))
+
+
+def test_strip_comments_lua_floor_division():
+    print("\n[7c] strip_comments — Lua // 整除不是注释，-- 才是")
+    src = "local x = a // b\n-- 这是注释\nreturn x\n"
+    stripped = va.strip_comments(src, "lua")
+    check("Lua // 保留", "//" in stripped, repr(stripped))
+    check("Lua -- 注释被剥离", "这是注释" not in stripped, repr(stripped))
+    passed, diff = va.compare("local x = a // b\n", "local x = a // c\n", "lua")
+    check("Lua // 后的逻辑改动被检出", not passed, str(diff))
+
+
+def test_strip_comments_keep_strings():
+    print("\n[7d] strip_comments — keep_strings 保留字符串、仍剥注释")
+    src = 's = "a // b"; // comment\n'
+    stripped = va.strip_comments(src, "java", keep_strings=True)
+    check("keep_strings 保留字符串", '"a // b"' in stripped, repr(stripped))
+    check("注释仍被剥离", "comment" not in stripped, repr(stripped))
 
 
 def test_verify_file_pair_end_to_end():
@@ -277,6 +313,22 @@ def test_gold_sample_density_pass():
           f" 关键行={st['critical_covered']}/{st['critical_total']}）", ok, str(problems))
 
 
+def test_verify_git_missing_git():
+    print("\n[17] verify_git — git 不可用时返回 2（不是 traceback）")
+    original_git = va._git
+
+    def _boom(*args, **kwargs):
+        raise FileNotFoundError("git")
+
+    va._git = _boom
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            rc = va.verify_git(Path("."))
+    finally:
+        va._git = original_git
+    check("git 不可用返回 2", rc == 2, str(rc))
+
+
 def main() -> int:
     print("=== verify_annotations.py 单元测试 ===")
     test_strip_comments_python()
@@ -285,7 +337,10 @@ def main() -> int:
     test_strip_comments_java_multiline_block()
     test_compare_clean()
     test_compare_dirty()
-    test_compare_same_length_string_change()
+    test_compare_string_change_detected()
+    test_compare_python_floor_division()
+    test_strip_comments_lua_floor_division()
+    test_strip_comments_keep_strings()
     test_verify_file_pair_end_to_end()
     test_strip_comments_keep_comments()
     test_density_masks()
@@ -295,6 +350,7 @@ def main() -> int:
     test_density_verdict_thresholds()
     test_density_annotated_lines_covered()
     test_gold_sample_density_pass()
+    test_verify_git_missing_git()
     print(f"\n=== 结果: {_passed} passed, {_failed} failed ===")
     return 1 if _failed else 0
 
