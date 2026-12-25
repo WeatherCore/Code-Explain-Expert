@@ -13,6 +13,7 @@
     # --include/--exclude：范围过滤（前后端分离项目只取后端时用）。语义与
     # verify_checklist.py 的同名参数**完全一致**，且会记入 skeleton.json 的 scope 字段，
     # 供清单验收自动继承——否则清单按后端写、基准按全仓算，C2 会把后端清单判成漏文件。
+    # 安全约束：--path 必须在 --root 内；--out 不能指向客户项目目录内
 """
 
 from __future__ import annotations
@@ -72,6 +73,15 @@ def resolve_task_dir(task_id: str | None) -> Path:
         )
         sys.exit(2)
     return WORK_ROOT / task_id
+
+
+def _is_within_root(path: Path, root: Path) -> bool:
+    """路径是否落在 root 内（已 resolve 的绝对路径比较）。"""
+    try:
+        path.relative_to(root)
+        return True
+    except ValueError:
+        return False
 
 
 def atomic_write_text(path: Path, text: str) -> None:
@@ -144,6 +154,13 @@ SOURCE_EXT = {
     ".lua": "lua",
 }
 
+# C 系/类 C 语言的 // 与 /* */ 注释；Python/Lua/Ruby 的 // 是整除运算符，不能当注释。
+C_STYLE_COMMENT_LANGS = {
+    "java", "kotlin", "javascript", "typescript", "go", "rust",
+    "c", "cpp", "csharp", "php", "swift",
+}
+HASH_COMMENT_LANGS = {"python", "ruby", "php"}
+
 # 跳过目录（任意层级命中即跳过）
 SKIP_DIRS = {
     ".git", ".hg", ".svn", "node_modules", "venv", ".venv", "env",
@@ -151,6 +168,8 @@ SKIP_DIRS = {
     "__pycache__", ".pytest_cache", ".mypy_cache", ".idea", ".vscode",
     "coverage", ".next", ".nuxt", "vendor", ".gradle", "bower_components",
     ".terraform", "Pods", ".dart_tool",
+    # CI / 仓库元数据 / skill 工作目录：不是项目业务源码（与 verify_checklist.py 对齐）
+    ".github", ".gitlab", ".circleci", ".husky", ".work",
 }
 
 # 跳过文件（构建产物 / 生成文件）
@@ -239,15 +258,15 @@ def _strip_Explains(source: str, ext: str) -> str:
                 cleaned += " "
                 i += 1
                 continue
-            if ext == "python" and ch == "#":
+            if ext in HASH_COMMENT_LANGS and ch == "#":
                 break
             if ext == "lua" and ch == "-" and nxt == "-":
                 # Lua 行注释 `--`；块注释 `--[[ ... ]]`（Redis 脚本里常见，按行注释近似处理即可，
                 # 骨架提取只用它做行号定位，不需要完美覆盖多行块注释）
                 break
-            if ch == "/" and nxt == "/":
+            if ext in C_STYLE_COMMENT_LANGS and ch == "/" and nxt == "/":
                 break
-            if ch == "/" and nxt == "*":
+            if ext in C_STYLE_COMMENT_LANGS and ch == "/" and nxt == "*":
                 in_block = True
                 i += 2
                 continue
@@ -541,7 +560,7 @@ def _parse_lua(source: str) -> tuple[list[dict], list[str], list[str], list[dict
 
     Redis 脚本（.lua）在本类技能里的重要性不亚于 Java 业务类——它常是并发正确性的
     唯一裁判（库存扣减/一人一单/锁释放）。骨架若不识别它，"全量覆盖"的基准就会漏掉
-    这些文件，清单的覆盖承诺随之失真（见 limitations.md §11）。
+    这些文件，清单的覆盖承诺随之失真（见 limitations.md §4.1）。
     """
     funcs: list[dict] = []
     seen: set[str] = set()
@@ -600,7 +619,11 @@ def walk_sources(root: Path, target: Path | None = None) -> list[Path]:
     for p in base.rglob("*"):
         if not p.is_file():
             continue
-        if any(part in SKIP_DIRS for part in p.parts):
+        try:
+            rel_parts = p.relative_to(root).parts
+        except ValueError:
+            continue
+        if any(part in SKIP_DIRS for part in rel_parts):
             continue
         if p.name.startswith(SKIP_FILES_PREFIX) or p.suffix.lower() in SKIP_FILES_SUFFIX:
             continue
@@ -732,13 +755,23 @@ def compute_quick_start(files: list[dict], links: list[dict]) -> list[dict]:
     - 中间：入口的直接依赖里入度最高的（连接入口与核心的中间层）
 
     文件数 ≤3 时全部返回。结果不足 3 个时按入度补齐。
-    返回的每一项含 path/role/in_degree/out_degree/reason，供 ZHIDAO.md 第 5 章"阅读顺序建议"与第 9 章学习路线起点直接引用。
+    返回的每一项含 path/role/in_degree/out_degree/reason，供 STUDY_CHECKLIST.md 第 0 步主链路速览与路线骨架索引直接引用。
     """
     if not files:
         return []
     if len(files) <= 3:
-        return [{"path": f["path"], "role": "全部", "reason": "文件数 ≤3，全部纳入快速上手"}
-                for f in files]
+        in_deg = {f["path"]: 0 for f in files}
+        out_deg = {f["path"]: 0 for f in files}
+        for l in links:
+            out_deg[l["from"]] = out_deg.get(l["from"], 0) + 1
+            in_deg[l["to"]] = in_deg.get(l["to"], 0) + 1
+        return [{
+            "path": f["path"],
+            "role": "全部",
+            "in_degree": in_deg[f["path"]],
+            "out_degree": out_deg[f["path"]],
+            "reason": "文件数 ≤3，全部纳入快速上手",
+        } for f in files]
 
     # 计算入度（被依赖）/出度（依赖别人）
     in_deg: dict[str, int] = {f["path"]: 0 for f in files}
@@ -823,10 +856,19 @@ def main() -> int:
     if not root.is_dir():
         print(f"[ERROR] 根目录不存在: {root}", file=sys.stderr)
         return 1
+    if args.out and args.out != "-":
+        out_path = Path(args.out).resolve()
+        if _is_within_root(out_path, root):
+            print("[ERROR] --out 不能指向客户项目目录内；中间产物请用默认 "
+                  ".work/<task-id>/skeleton.json 或 stdout", file=sys.stderr)
+            return 2
     target = Path(args.path).resolve() if args.path else None
     if target and not target.is_dir():
         print(f"[ERROR] 目标目录不存在: {target}", file=sys.stderr)
         return 1
+    if target and not _is_within_root(target, root):
+        print(f"[ERROR] --path 必须在 --root 目录内: {target}", file=sys.stderr)
+        return 2
 
     task_dir = resolve_task_dir(args.task_id)
     swept = sweep_stale_tasks(WORK_ROOT)
