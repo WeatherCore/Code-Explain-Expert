@@ -1,4 +1,4 @@
-# 五阶段流水线详解（Orchestrator 操作手册）
+# 流水线详解（Orchestrator 操作手册）
 
 本文是 SKILL.md 工作流的分支细节。按当前模式读取对应阶段。
 
@@ -32,28 +32,18 @@
 
 **定向攻坚模式**（场景 B）：`--path <目标目录>` 只扫目标；同时读一次全仓 `modules` 概要定位目标模块在整体中的位置（先宏观定位，再微观精读）。
 
-## 阶段 2：生成 ZHIDAO.md（全量模式必需）
+## 阶段 2：生成 STUDY_CHECKLIST.md（全量模式默认产物，唯一导航文档）
 
-> **独立模式跳过本阶段**：用户只要精读清单（"清单就够了，不用写导航文档"）时，不生成 ZHIDAO.md，直接进阶段 2d；导航职责由清单第 0 步的自足版全局认知承担（见 `study-checklist-guide.md` §5.2）。
-
-1. 按 `references/navigation-guide.md`（唯一权威：10 章黄金模板 + 风格特征 + 验收清单）生成；风格把握不准时对照 `references/samples/ZHIDAO.md`（用户认可的黄金样例）
-2. 五个通用板块缺一不可：技术栈识别 / 目录树 / 模块职责 / 依赖流向 / 推荐阅读路径（在 10 章模板中的落点见 navigation-guide.md §1.2）
-3. 依赖流向数据来源：`dependency_links` + 模块推断，可手绘 ASCII 图或 Mermaid
-4. 推荐阅读路径：从低依赖到高依赖（先工具/领域模型，后 Service，最后 Controller/入口），标出"快速上手 3 文件"
-5. 输出 `ZHIDAO.md` 到项目根目录，交付用户确认后再进入阶段 3
-
-## 阶段 2d：生成 STUDY_CHECKLIST.md（学习者模式，可选）
-
-**目的**：给"要全量精读"的用户一份可打勾、可估算时间、可自测的路线图。与阶段 2 的地图互补（地图讲机制，清单管进度），也可独立交付。
+**目的**：给用户一份自带全局认知、可打勾、可估算时间、可自测的路线图——第 0 步承担项目地图职责（项目一句话 + 核心概念表 + 主链路 + 项目字典表），第 1…N 步承担逐页书签职责。**不再生成单独的导航文档。**
 
 执行步骤：
 1. 读 `references/study-checklist-guide.md`（唯一权威）+ 本任务 `.work/<task-id>/skeleton.json`
-2. 先定模式：并存（阶段 2 已生成 ZHIDAO，第 0 步引用其章节）还是独立（不生成 ZHIDAO，第 0 步内联全局认知四节）
-3. **再定范围**：用户只要后端时，骨架必须用 `--exclude frontend,web`（或 `--include backend`）重跑——范围没进骨架，C2 会把后端清单判成漏文件；清单头部同步加一行范围声明（guide §1.5）
-4. 按七板块骨架写：头部三行声明（+ 范围声明）→ 使用说明 → 第 0 步 → 第 1…N 步 → 附录 A/B/C
+2. **再定范围**：用户只要后端时，骨架必须用 `--exclude frontend,web`（或 `--include backend`）重跑——范围没进骨架，C2 会把后端清单判成漏文件；清单头部同步加一行范围声明（guide §1.5）
+3. 按七板块骨架写：头部三行声明（+ 范围声明）→ 使用说明 → 第 0 步（自足版全局认知四节）→ 第 1…N 步 → 附录 A/B/C
+4. 第 0 步四节缺一不可：项目一句话 / 核心概念表（每个概念落到具体文件）/ 主链路速览（1–3 条，每条 ≤ 8 站）/ 项目字典表（有则必写）
 5. 逐文件条目按四层分级；说明密度按层递减；⭐⭐/⭐ 必须带机制链/坑/契约之一
 6. 每步末尾写 2–5 道可判分自检题（禁送分题）
-7. **交付前必跑 `python scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md --skeleton .work/<task-id>/skeleton.json --project-root <项目根>`**：11 项检查（含 C11 范围守卫），FAIL 清零才交付；有增删条目或改范围必须重跑（数字分布在 4 个板块，改一处要同步 4 处）
+7. **交付前必跑 `python scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md --skeleton .work/<task-id>/skeleton.json --project-root <项目根>`**：14 项检查（含 C11 范围守卫、C12 第 0 步四节、C13 头部声明、C14 附录 A），FAIL 清零才交付；有增删条目或改范围必须重跑（数字分布在 4 个板块，改一处要同步 4 处）
 8. 大项目（`total_files > 200`）先做单模块完整样板给用户验收，再铺全量
 
 **与注释阶段的关系**：清单可先于注释产出（读者按清单读未注释代码），也可在注释之后产出（读者读带注释代码）。若注释已完成，清单条目说明可引用注释里的机制描述，一致性更好。
@@ -187,7 +177,7 @@ git restore <file1> <file2> <file3>
 
 ## 完成后清理
 
-所有注释 / ZHIDAO.md / STUDY_CHECKLIST.md / README.md / Description.md 生成完成后，**只删除本任务的 `.work/<task-id>/` 目录**（中间产物是一次性的，不保留）。**绝不删整个 `.work/`**——里面可能有其他并行会话正在使用的 task 目录：
+所有注释 / STUDY_CHECKLIST.md / README.md / Description.md 生成完成后，**只删除本任务的 `.work/<task-id>/` 目录**（中间产物是一次性的，不保留）。**绝不删整个 `.work/`**——里面可能有其他并行会话正在使用的 task 目录：
 
 ```bash
 python -c "import shutil, os
@@ -201,7 +191,7 @@ except Exception as e:
 
 **⚠️ WorkBuddy 沙箱限制**：`shutil.rmtree` 在 sandbox 下可能被 safe-delete 拦截（报错 `windows-sandbox-recycle-bin-unavailable`），需授权 Bash 命令（escalation）后才能执行。这不影响客户项目安全（`.work/` 在 skill 目录下，不在客户项目内），也不影响并行会话（各任务产物在各自 `.work/<task-id>/` 内，写盘为原子替换）；清理被拦截时可容忍——`extract_skeleton.py` 每次启动会顺手删除 mtime 超过 14 天的 `task-*` 残留，垃圾不积累。如需立即清理：① 在 Bash 工具中授权命令后重试；② 或提示用户手动删除该 `.work/<task-id>/` 目录。
 
-中间产物（skeleton.json / batch.txt / chunks.json）是一次性的，不保留。`.work/<task-id>/` 里没有任何需要持久化的内容——所有最终产物（ZHIDAO.md / STUDY_CHECKLIST.md / README.md / Description.md / 注释）都已写到客户项目根目录或源文件里。
+中间产物（skeleton.json / batch.txt / chunks.json）是一次性的，不保留。`.work/<task-id>/` 里没有任何需要持久化的内容——所有最终产物（STUDY_CHECKLIST.md / README.md / Description.md / 注释）都已写到客户项目根目录或源文件里。
 
 ## 并发行为（多会话并行跑本 skill）
 
