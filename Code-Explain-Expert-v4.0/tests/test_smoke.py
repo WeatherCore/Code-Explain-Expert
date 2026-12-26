@@ -204,8 +204,8 @@ def test_verify_checklist():
         # 断言"零 FAIL"而非写死 PASS 项数（检查项随版本增加，写死会误报）
         check("全部检查项无 FAIL",
               "0 FAIL" in r.stdout and "[FAIL]" not in r.stdout, (r.stdout or "")[-300:])
-        check("C1-C11 十一项都跑到",
-              all(f"[PASS] C{i}" in r.stdout for i in range(1, 12)),
+        check("C1-C14 十四项都跑到",
+              all(f"[PASS] C{i}" in r.stdout for i in range(1, 15)),
               (r.stdout or "")[-500:])
 
         # 变异：把步标题数字改坏，必须 FAIL（证明验收不是永远 PASS）
