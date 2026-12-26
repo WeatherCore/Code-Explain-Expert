@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "hashes": {
+    "svg_output/01_cover.svg": "7bb06b68489d1af4b166fed7e9a632f0f61fa17d5ca4f769caf1a66709854b5b",
+    "svg_output/02_problem.svg": "0f147ee5e0ef1cccec68887df7a2878f6db038df9a52a7c8b95b39131f95b02a",
+    "svg_output/03_promise.svg": "fd2c8fcfbad9ea559e7a19d341eb9af2514acf1e27c0a47fef06b442a45aef3e",
+    "svg_output/04_pipeline.svg": "3306f633c100b15de997a94a585ada3e2fe7e0bff6aff180b78ba6a0d0327c3b",
+    "svg_output/05_scout.svg": "e9cded7b0cedb26a41a2c95940462c756707d389ec2ef07dadedada0fb3c4a94",
+    "svg_output/06_checklist.svg": "bd5bb15f241217e7e7835a6ff03e1571d3390ddcb0d85585741cbcf066a7e950",
+    "svg_output/07_verify.svg": "a188f77c2e84336f7a2a5f4c19b9cd1504f50b6e7b61ee7ea74ec865d7593fcd",
+    "svg_output/08_artifacts.svg": "91e2734282c27793dfe9fdcd1d1471f11870b297da678256f21458bced34697b",
+    "svg_output/09_comments.svg": "dbd32e23dd15a8a4f9090dc9759abcdd1ac72506c60e670c16769441fa978362",
+    "svg_output/10_thresholds.svg": "c6ce2665c32de0b9d46fd3dd25cb58cf72757d5d826387185b0a918cb3b92dbc",
+    "svg_output/11_safety.svg": "096b837940a190ccd31efef0706543c44d6f686a3a2ff64830fea81bdea1157a",
+    "svg_output/12_parallel.svg": "9fa1f13a7430b565c0ddc1c913e9c253a8a9bb35d73a4d784650f5c629d120ad",
+    "svg_output/13_scenarios.svg": "5142a3d6bfe4ae9411c048942b49f81a644cfe8bbca7131511c6d1e42c6cca39",
+    "svg_output/14_limits.svg": "d539982e138dbb4d5e68ccd2178259628f429a1c53e1bc6acec3dd03d77c8e12",
+    "svg_output/15_proof.svg": "2b3a962774a3c9669137c1b3c69d00dbfc428c8f4059e5a7a4da70b1ee67eb30",
+    "svg_output/16_closing.svg": "215fc870da383c97ccb41834a90dd3e7d1743bd838896d9288702d97db566349"
+  }
+}
