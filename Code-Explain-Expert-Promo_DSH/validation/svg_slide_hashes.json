@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "hashes": {
+    "svg_output/01_cover.svg": "9c359831fda371d0a6deff5945a7f33e655b7b0831c17bdaca01b385b4ba51c6",
+    "svg_output/02_pain.svg": "417e9a0ffa59d00628bbc32899d88ddd304b6866a19be2a2f814d05a8b1490d4",
+    "svg_output/03_promise.svg": "c622f16ef51cec6c7567fed1c85e571bd007c3f87b69b228a010050f3966ac94",
+    "svg_output/04_pipeline.svg": "4d93d1b037a7fa3e2550ba85e26b113b000e5920b68e163db562c1c575d79410",
+    "svg_output/05_deliverables.svg": "bb94c8e4ebda91770cac57743910ac22302dfa7c0bb1771bbeb6c409bb08f461",
+    "svg_output/06_checklist.svg": "65c0fb3e42d093b3720a2a04cf104c33fb84976d0d5752f763ee0c399dd243ce",
+    "svg_output/07_comments.svg": "3b29492877ec6f075bc0a9c0dad7ddbd65b8d63eb019e0de3c7f05869ef4fd70",
+    "svg_output/08_trust.svg": "772a15f27cf882d9d0c8994b3c10f6ccba789175d72c5ae4a4d8e74854ae2bf6",
+    "svg_output/09_proof.svg": "823efef4d05a05fd865346b9a83c032391d021bf3645446f718f348c0d631d1d",
+    "svg_output/10_audience.svg": "6d871ff675f00135f5d3ed2f4db66c45b49af4d087350b6b99f77fca61102cad",
+    "svg_output/11_start.svg": "f1c93dd0c9143117930b65ee87bd12e35e7b53c9cc154eb4bc7022ad8e5439ea",
+    "svg_output/12_closing.svg": "c503973fda39cfbf999748426ae5ad490a138b6836629745d5f4eb546de1a416"
+  }
+}

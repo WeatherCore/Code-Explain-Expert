@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="ending" font-family="Segoe UI, Microsoft YaHei">
+  <defs>
+    <radialGradient cx="0.78" cy="0.18" r="0.78" id="gradient-1">
+      <stop offset="0%" stop-color="#1B2A4A" />
+      <stop offset="100%" stop-color="#05070D" />
+    </radialGradient>
+    <pattern id="pattern-1" data-pptx-pattern="smGrid" patternUnits="userSpaceOnUse" width="12" height="12">
+      <rect width="12" height="12" fill="#FFFFFF" fill-opacity="0" />
+      <path fill="none" stroke="#17243A" stroke-width="0.5" stroke-opacity="0.55" d="M3 0V12 M9 0V12 M0 3H12 M0 9H12" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#gradient-1)" />
+  <g id="bg-grid" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#pattern-1)" fill-opacity="0.55" stroke="none" />
+  </g>
+  <g id="closing-rail" data-pptx-bounds="72 56 1136 19.2">
+    <rect x="72" y="61" width="8" height="8" fill="#F5B942" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#F5B942">THE LAST PAGE / READ THE CODE</text>
+    <text x="1208" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="end" letter-spacing="1.2" font-weight="normal" font-style="normal" fill="#94A3B8">CEE / 2026</text>
+  </g>
+  <g id="closing-copy" data-pptx-bounds="72 140 814.08 503.2">
+    <text x="72" y="194.4" font-size="64" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">下一个接手这个项目的人，<tspan x="72" dy="73.6" data-paragraph-soft-break="0" data-paragraph-line-break="1">不该再靠猜。</tspan></text>
+    <text x="72" y="357.2" font-size="32" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#F5B942">让代码开口说话。</text>
+    <text x="72" y="398.7" font-size="22" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">先给地图，再写批注；只加注释，不改逻辑。</text>
+    <use data-icon="tabler-outline/star" x="72" y="462" size="28" fill="#F5B942" stroke-width="1.8" />
+    <text x="112" y="473" font-size="20" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" fill="#F5B942">github.com/WeatherCore/Code-Explain-Expert</text>
+    <text x="72" y="517.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">如果它帮你读懂了一个仓库，点一个 Star。</text>
+    <text x="72" y="637.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.3" font-weight="normal" font-style="normal" fill="#7C8AA0">Code-Explain-Expert · v4.0 正式目录 · 现行 v4.1 内容 · MIT</text>
+  </g>
+  <g id="closing-mark" data-pptx-bounds="899.5 99.5 309 343.7">
+    <rect x="900" y="100" width="308" height="320" fill="none" stroke="#243044" stroke-width="1" />
+    <rect x="900" y="100" width="5" height="320" fill="#A78BFA" stroke="none" />
+    <text x="930" y="290" font-size="200" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#F5B942">{</text>
+    <text x="1048" y="290" font-size="200" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#F5B942">}</text>
+    <use data-icon="tabler-outline/star" x="992" y="258" size="84" fill="#F5B942" stroke-width="1.6" />
+    <line x1="920" y1="410" x2="1208" y2="410" fill="none" stroke="#243044" stroke-width="1" stroke-opacity="1" />
+    <text x="920" y="437.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.6" font-weight="normal" font-style="normal" fill="#7C8AA0">READ / ANNOTATE / VERIFY</text>
+  </g>
+  <g id="closing-page" data-pptx-bounds="1142.7 660 65.3 19.2">
+    <text x="1208" y="673.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="end" font-weight="normal" font-style="normal" fill="#7C8AA0">12 / 12</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#FAFAF7" />
+  <g id="comments-head" data-pptx-bounds="72 56 886.16 113.6">
+    <rect x="72" y="61" width="8" height="8" fill="#A16207" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#A16207">ARTIFACT 02 / INTENT-LEVEL COMMENTS</text>
+    <text x="72" y="128.3" font-size="38" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">意图级注释：解释为什么，而不是复述做了什么。</text>
+    <text x="72" y="163.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">同一条代码，两种注释。差别不是字数，是读者能不能少踩一次坑。</text>
+  </g>
+  <g id="comments-before" data-pptx-bounds="71.4 195.4 549.2 321.2">
+    <rect x="72" y="196" width="548" height="320" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.2" />
+    <use data-icon="tabler-outline/x" x="96" y="212" size="24" fill="#B91C1C" stroke-width="2.2" />
+    <text x="128" y="225" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">流水账</text>
+    <text x="240" y="225.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">删掉注释，信息零损失</text>
+    <text x="96" y="261.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#B91C1C">// 调用 find 方法查订单</text>
+    <text x="96" y="284.8" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">PaymentRecord record =</text>
+    <text x="96" y="308" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">    paymentMapper.findByOrderNo(...);</text>
+    <text x="96" y="331.2" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#B91C1C">// 如果 record 为空</text>
+    <text x="96" y="354.4" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">if (record == null) {</text>
+    <text x="96" y="377.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#B91C1C">    // 创建新订单</text>
+    <text x="96" y="400.8" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">    return createNewOrder(request);</text>
+    <text x="96" y="424" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">}</text>
+    <text x="96" y="493.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#B91C1C">读完只知道「它调用了 find」。</text>
+  </g>
+  <g id="comments-after" data-pptx-bounds="659.4 195.4 549.2 321.2">
+    <rect x="660" y="196" width="548" height="320" fill="#FFFFFF" stroke="#A16207" stroke-width="1.2" />
+    <use data-icon="tabler-outline/circle-check" x="684" y="212" size="24" fill="#A16207" stroke-width="2.2" />
+    <text x="716" y="225" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">意图级</text>
+    <text x="820" y="225.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">为什么存在 · 什么约束 · 哪里有坑</text>
+    <text x="684" y="261.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#A16207">// 幂等闸门：网关回调可能重试，</text>
+    <text x="684" y="284.8" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#A16207">// 同单号二次进入直接返回，避免重复扣款</text>
+    <text x="684" y="308" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">PaymentRecord record =</text>
+    <text x="684" y="331.2" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">    paymentMapper.findByOrderNo(...);</text>
+    <text x="684" y="354.4" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">if (record != null) {</text>
+    <text x="684" y="377.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#A16207">    // 已支付/处理中的订单不允许重复发起，</text>
+    <text x="684" y="400.8" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#A16207">    // 与网关侧 dedup_key 双保险</text>
+    <text x="684" y="424" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">    return PaymentResult.alreadyPaid();</text>
+    <text x="684" y="447.2" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">}</text>
+    <text x="684" y="493.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A16207">读完知道「为什么不能重复扣款」。</text>
+  </g>
+  <g id="comments-arrow" data-pptx-bounds="624 330 32 32">
+    <use data-icon="tabler-outline/arrow-right" x="624" y="330" size="32" fill="#A16207" stroke-width="2" />
+  </g>
+  <g id="comments-density" data-pptx-bounds="71.5 539.5 1137 133.7">
+    <line x1="72" y1="540" x2="1208" y2="540" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="565.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.3" font-weight="bold" font-style="normal" fill="#A16207">密度三门槛 / 单文件判定 · 不达标不算完成</text>
+    <text x="72" y="603.8" font-size="28" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">100%</text>
+    <text x="72" y="631.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">函数级注释覆盖率</text>
+    <text x="452" y="603.8" font-size="28" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">≥ 90%</text>
+    <text x="452" y="631.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">关键逻辑行覆盖率</text>
+    <text x="832" y="603.8" font-size="28" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">≥ 0.8</text>
+    <text x="832" y="631.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">注释 / 代码比</text>
+    <text x="72" y="667.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">只加注释，不改逻辑；字符串字面量也校验（Python docstring 除外）。</text>
+  </g>
+  <line x1="72" y1="686" x2="1208" y2="686" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" id="rule-1" data-pptx-role="decoration" />
+  <g id="footer" data-pptx-bounds="72 694 1136 15" font-family="Consolas, Microsoft YaHei" font-size="12.5" font-weight="normal" font-style="normal">
+    <text x="72" y="704.625" text-anchor="start" letter-spacing="1.1" fill="#5F6B7A">CEE / CODE-EXPLAIN-EXPERT</text>
+    <text x="1208" y="704.625" text-anchor="end" fill="#4B5563">07 / 12</text>
+  </g>
+</svg>

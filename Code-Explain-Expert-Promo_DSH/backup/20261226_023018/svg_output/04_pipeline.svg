@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#FAFAF7" />
+  <g id="pipeline-head" data-pptx-bounds="72 56 593.6 117.6">
+    <rect x="72" y="61" width="8" height="8" fill="#A16207" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#A16207">HOW IT WORKS / 5 SCRIPTS</text>
+    <text x="72" y="130" font-size="40" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">五步，把一座仓库变成一本书。</text>
+    <text x="72" y="167.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">先确认，再勘察；先清单，后注释。每一步都有确定性脚本兜底。</text>
+  </g>
+  <g id="pipeline-optional" data-pptx-bounds="659.3 183.3 361.4 177.4">
+    <rect x="720" y="184" width="300" height="120" fill="#F2F1EC" stroke="#6D28D9" stroke-width="1.4" />
+    <text x="738" y="211.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#6D28D9">OPTIONAL / 2b · 2c</text>
+    <text x="738" y="239" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">README / Description</text>
+    <text x="738" y="267.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563" data-pptx-reflow-width="262">只在你要的时候出现；不请自来就<tspan x="738" dy="21.6" data-paragraph-join-space="0">是越权。</tspan></text>
+    <line x1="660" y1="360" x2="660" y2="270" fill="none" stroke="#6D28D9" stroke-width="1.4" stroke-dasharray="5 4" stroke-opacity="1" />
+    <line x1="660" y1="270" x2="720" y2="270" fill="none" stroke="#6D28D9" stroke-width="1.4" stroke-dasharray="5 4" stroke-opacity="1" />
+    <line x1="1020" y1="270" x2="1000" y2="270" fill="none" stroke="#6D28D9" stroke-width="1.4" stroke-dasharray="5 4" stroke-opacity="1" />
+    <line x1="1000" y1="270" x2="1000" y2="360" fill="none" stroke="#6D28D9" stroke-width="1.4" stroke-dasharray="5 4" stroke-opacity="1" />
+  </g>
+  <g id="pipeline-line" data-pptx-bounds="111 348 929 24">
+    <line x1="120" y1="360" x2="1000" y2="360" fill="none" stroke="#111111" stroke-width="2" stroke-opacity="1" />
+    <circle cx="120" cy="360" r="9" fill="#A16207" stroke="none" />
+    <circle cx="390" cy="360" r="9" fill="#A16207" stroke="none" />
+    <circle cx="660" cy="360" r="9" fill="#A16207" stroke="none" />
+    <circle cx="1000" cy="360" r="9" fill="#A16207" stroke="none" />
+    <use data-icon="tabler-outline/arrow-right" x="1016" y="348" size="24" fill="#A16207" stroke-width="2" />
+  </g>
+  <g id="pipeline-step-0" data-pptx-bounds="120 316 182.63 182.4" font-style="normal" text-anchor="start">
+    <text x="120" y="331.3" font-size="18" font-family="Consolas, Microsoft YaHei" font-weight="bold" fill="#A16207">00</text>
+    <text x="120" y="406.4" font-size="24" font-weight="bold" fill="#111111">确认护栏</text>
+    <text x="120" y="441.3" font-size="18" font-weight="normal" fill="#4B5563">待改清单 + 备份提醒</text>
+    <text x="120" y="492.45" font-size="17" font-weight="normal" fill="#A16207">确认后才动笔</text>
+  </g>
+  <g id="pipeline-step-1" data-pptx-bounds="390 316 189.05 163.6" font-style="normal" text-anchor="start">
+    <text x="390" y="331.3" font-size="18" font-family="Consolas, Microsoft YaHei" font-weight="bold" fill="#A16207">01</text>
+    <text x="390" y="406.4" font-size="24" font-weight="bold" fill="#111111">勘察</text>
+    <text x="390" y="440.45" font-size="17" font-family="Consolas, Microsoft YaHei" font-weight="normal" fill="#A16207">extract_skeleton.py</text>
+    <text x="390" y="473.3" font-size="18" font-weight="normal" fill="#4B5563">全仓骨架 + 依赖图</text>
+  </g>
+  <g id="pipeline-step-2" data-pptx-bounds="660 316 187.97 214.4" font-style="normal" text-anchor="start">
+    <text x="660" y="331.3" font-size="18" font-family="Consolas, Microsoft YaHei" font-weight="bold" fill="#A16207">02</text>
+    <text x="660" y="406.4" font-size="24" font-weight="bold" fill="#111111">精读清单</text>
+    <text x="660" y="440.45" font-size="17" font-family="Consolas, Microsoft YaHei" font-weight="normal" fill="#A16207">STUDY_CHECKLIST.md</text>
+    <text x="660" y="473.3" font-size="18" font-weight="normal" fill="#4B5563">全局认知 + 全量分级</text>
+    <text x="660" y="524.45" font-size="17" font-weight="normal" fill="#A16207">14 项机器验收</text>
+  </g>
+  <g id="pipeline-step-3" data-pptx-bounds="1000 316 195.89 243.6" font-style="normal" text-anchor="start">
+    <text x="1000" y="331.3" font-size="18" font-family="Consolas, Microsoft YaHei" font-weight="bold" fill="#A16207">03</text>
+    <text x="1000" y="406.4" font-size="24" font-weight="bold" fill="#111111">精准注释</text>
+    <text x="1000" y="440.45" font-size="17" font-family="Consolas, Microsoft YaHei" font-weight="normal" fill="#A16207">fetch_sources.py</text>
+    <text x="1000" y="473.3" font-size="18" font-weight="normal" fill="#4B5563">按优先级分批取全文</text>
+    <text x="1000" y="523.6" font-size="16" font-family="Consolas, Microsoft YaHei" font-weight="normal" fill="#5F6B7A">verify_annotations.py</text>
+    <text x="1000" y="553.3" font-size="18" font-weight="normal" fill="#A16207">零改动 + 密度三门槛</text>
+  </g>
+  <g id="pipeline-scripts" data-pptx-bounds="71.5 569.5 1137 105.7">
+    <line x1="72" y1="570" x2="1208" y2="570" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="599.3" font-size="18" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.2" font-weight="normal" font-style="normal" fill="#A16207">5 个确定性脚本 · 纯 Python 标准库 · 0 个 pip 依赖</text>
+    <text x="72" y="633.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">extract_skeleton.py / fetch_sources.py / bigfile_split.py / verify_annotations.py / verify_checklist.py</text>
+    <text x="72" y="669.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" fill="#5F6B7A">&gt;500 行：800 行 / 块、40 行重叠切块 · &gt;200 文件：先单模块样板，再铺全量</text>
+  </g>
+  <line x1="72" y1="686" x2="1208" y2="686" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" id="rule-1" data-pptx-role="decoration" />
+  <g id="footer" data-pptx-bounds="72 694 1136 15" font-family="Consolas, Microsoft YaHei" font-size="12.5" font-weight="normal" font-style="normal">
+    <text x="72" y="704.625" text-anchor="start" letter-spacing="1.1" fill="#5F6B7A">CEE / CODE-EXPLAIN-EXPERT</text>
+    <text x="1208" y="704.625" text-anchor="end" fill="#4B5563">04 / 12</text>
+  </g>
+</svg>

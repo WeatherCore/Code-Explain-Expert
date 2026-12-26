@@ -1,0 +1,302 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed-with-warnings",
+  "output": {
+    "path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\exports\\Code-Explain-Expert-Promo-DSH_20261226_022354.pptx",
+    "bytes": 89198
+  },
+  "source": {
+    "svg_slide_count": 12,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "9aa34cd8e7211660b71f41c7e3bfc4c32df2311fa4882c49b3a417bd9aa03fd3",
+      "file_count": 12,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "babbe146d9d4a131d1dbf55b0f0f819d0aa20f381a5cea685170dd13a659572d"
+        },
+        {
+          "file": "02_pain.svg",
+          "sha256": "79a7eff5c97f8dcdb3e116f79837fa14984474ab6f94d5adf61c6efa546d2ed2"
+        },
+        {
+          "file": "03_promise.svg",
+          "sha256": "883281a246b8e0529f13138cedd4b374352187a2101c300e9d0d492b4b8e8239"
+        },
+        {
+          "file": "04_pipeline.svg",
+          "sha256": "332a7b0883dc2fd3004f2824501cd254f49dba52d54c0033dc8472f6b39d3420"
+        },
+        {
+          "file": "05_deliverables.svg",
+          "sha256": "17877ac3449c314a8906e7317a29852e6d4ebf322ad7585acc05541d72ca0f5a"
+        },
+        {
+          "file": "06_checklist.svg",
+          "sha256": "551d4a3351c6ecef6f322d8ca1667b601032be368902b65e07e1c9c0a460e170"
+        },
+        {
+          "file": "07_comments.svg",
+          "sha256": "b545a39d2db6d2d6c7797f4086c8d8ef5c674757b527ec467c975d6349143b12"
+        },
+        {
+          "file": "08_trust.svg",
+          "sha256": "99de59c85a491e7a55393f8f39ea978d0e421caa0829564cfaddf7264a417ea8"
+        },
+        {
+          "file": "09_proof.svg",
+          "sha256": "31bc0726362abc4d0e91edaabf40994ab20df8e083ff9c6e7b159c4d032c18d2"
+        },
+        {
+          "file": "10_audience.svg",
+          "sha256": "8443631ff637976737ada6d001f12ac1d6bc9a74fe4371ac505b0699c057c30b"
+        },
+        {
+          "file": "11_start.svg",
+          "sha256": "199957ada14bfaa834d4c09486c2a5d01f917b29e1009a30d8514a0a6886f2ad"
+        },
+        {
+          "file": "12_closing.svg",
+          "sha256": "0802b9a65b635332f74beca95c44d59bc68c37b622dd569b0e1499d200e0aa00"
+        }
+      ]
+    },
+    "authoring_roundtrip": null
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 12,
+    "notes": 12,
+    "masters": 1,
+    "layouts": 1,
+    "charts": 0,
+    "tables": 0,
+    "workbooks": 0
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "not-applicable",
+    "quality_gate": "passed",
+    "quality_warnings": "warning",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "passed"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\validation\\svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "canonical_authoring": true,
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "9aa34cd8e7211660b71f41c7e3bfc4c32df2311fa4882c49b3a417bd9aa03fd3",
+      "file_count": 12,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "babbe146d9d4a131d1dbf55b0f0f819d0aa20f381a5cea685170dd13a659572d"
+        },
+        {
+          "file": "02_pain.svg",
+          "sha256": "79a7eff5c97f8dcdb3e116f79837fa14984474ab6f94d5adf61c6efa546d2ed2"
+        },
+        {
+          "file": "03_promise.svg",
+          "sha256": "883281a246b8e0529f13138cedd4b374352187a2101c300e9d0d492b4b8e8239"
+        },
+        {
+          "file": "04_pipeline.svg",
+          "sha256": "332a7b0883dc2fd3004f2824501cd254f49dba52d54c0033dc8472f6b39d3420"
+        },
+        {
+          "file": "05_deliverables.svg",
+          "sha256": "17877ac3449c314a8906e7317a29852e6d4ebf322ad7585acc05541d72ca0f5a"
+        },
+        {
+          "file": "06_checklist.svg",
+          "sha256": "551d4a3351c6ecef6f322d8ca1667b601032be368902b65e07e1c9c0a460e170"
+        },
+        {
+          "file": "07_comments.svg",
+          "sha256": "b545a39d2db6d2d6c7797f4086c8d8ef5c674757b527ec467c975d6349143b12"
+        },
+        {
+          "file": "08_trust.svg",
+          "sha256": "99de59c85a491e7a55393f8f39ea978d0e421caa0829564cfaddf7264a417ea8"
+        },
+        {
+          "file": "09_proof.svg",
+          "sha256": "31bc0726362abc4d0e91edaabf40994ab20df8e083ff9c6e7b159c4d032c18d2"
+        },
+        {
+          "file": "10_audience.svg",
+          "sha256": "8443631ff637976737ada6d001f12ac1d6bc9a74fe4371ac505b0699c057c30b"
+        },
+        {
+          "file": "11_start.svg",
+          "sha256": "199957ada14bfaa834d4c09486c2a5d01f917b29e1009a30d8514a0a6886f2ad"
+        },
+        {
+          "file": "12_closing.svg",
+          "sha256": "0802b9a65b635332f74beca95c44d59bc68c37b622dd569b0e1499d200e0aa00"
+        }
+      ]
+    },
+    "summary": {
+      "total": 12,
+      "passed": 3,
+      "warnings": 9,
+      "errors": 0,
+      "file_errors": 0,
+      "file_warnings": 9,
+      "project_errors": 0,
+      "project_warnings": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 12,
+        "issues": [
+          {
+            "file": "01_cover.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 80.72% of 363 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "04_pipeline.svg",
+            "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 43.41% of 387 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "05_deliverables.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 54.14% of 362 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "06_checklist.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 58.45% of 414 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "07_comments.svg",
+            "message": "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"comments-after\"> x=684.0, y=261.6..284.8, 2 lines; <g id=\"comments-after\"> x=684.0, y=377.6..400.8, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "07_comments.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 86.3% of 511 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "08_trust.svg",
+            "message": "Low contrast on solid background for text \"0\" (220px): fg #0E1628 on bg #05070D (1.12:1 < 3.0:1)"
+          },
+          {
+            "file": "08_trust.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 69.79% of 288 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "09_proof.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 60% of 170 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "11_start.svg",
+            "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"start-terminal\"> x=96.0, y=283.9..309.4, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "11_start.svg",
+            "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 43.18% of 447 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "12_closing.svg",
+            "message": "Body font median 13.5 pt (balanced, target 13.5 pt), 45.32% of 203 body characters below 12.75 pt (30% limit)."
+          }
+        ]
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Consolas, Microsoft YaHei",
+        "Segoe UI, Microsoft YaHei"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": []
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 0,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "kiosk": false,
+    "transition": {
+      "effect": "fade",
+      "effect_options": {},
+      "duration": 0.4,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.5,
+      "stagger": 0.2,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\backup\\20261226_022354\\svg_output",
+  "conversion_trace_path": null,
+  "warning_summaries": [
+    "quality_introduced_warnings=12"
+  ],
+  "draft_source": {
+    "output": {
+      "path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\validation\\preview\\draft.pptx",
+      "bytes": 89198
+    },
+    "backup_path": null,
+    "report_path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\validation\\preview\\draft.report.json",
+    "draft_sha256": "4c2cc908ffe7733fca246c08c2ceb80806aeb34cf2e933ffa6e74358637bfe4e",
+    "report_sha256": "78150292dced432a8c64c5e5f84509f45cad4b8342572914054eff95115e3e75"
+  }
+}

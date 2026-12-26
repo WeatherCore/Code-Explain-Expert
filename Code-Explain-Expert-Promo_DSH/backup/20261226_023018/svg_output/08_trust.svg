@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#FAFAF7" />
+  <g id="trust-head" data-pptx-bounds="72 56 805.62 113.6">
+    <rect x="72" y="61" width="8" height="8" fill="#A16207" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#A16207">TRUST LAYER / SIX RED LINES</text>
+    <text x="72" y="130" font-size="40" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">把 AI 放进客户项目之前，先把红线焊死。</text>
+    <text x="72" y="163.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">v3 的一次真实事故，换来了 v4 的六条红线。</text>
+  </g>
+  <g id="trust-visual" data-pptx-bounds="71 200 350 427.6">
+    <text x="72" y="387" font-size="220" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#E9E7DF">0</text>
+    <use data-icon="tabler-outline/shield-lock" x="126" y="236" size="224" fill="#A16207" stroke-width="1.4" />
+    <text x="72" y="542.6" font-size="36" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#A16207">ZERO</text>
+    <text x="72" y="574.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">越界</text>
+    <line x1="72" y1="590" x2="420" y2="590" fill="none" stroke="#6D28D9" stroke-width="2" stroke-opacity="1" />
+    <text x="72" y="621.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">源码不出本机。</text>
+  </g>
+  <g id="trust-rows" data-pptx-bounds="519.5 180 689 445.2">
+    <text x="520" y="197.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">01</text>
+    <text x="560" y="200.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">不写 git</text>
+    <text x="560" y="227.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">commit / push / checkout 一律禁止，只读查询</text>
+    <line x1="520" y1="242" x2="1208" y2="242" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="520" y="265.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">02</text>
+    <text x="560" y="268.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">不落中间文件</text>
+    <text x="560" y="295.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">skeleton / batch / chunks 全在 .work/&lt;task-id&gt;/</text>
+    <line x1="520" y1="310" x2="1208" y2="310" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="520" y="333.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">03</text>
+    <text x="560" y="336.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">不上传源码</text>
+    <text x="560" y="363.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">本地处理；GitHub / 网盘 / 对象存储都不碰</text>
+    <line x1="520" y1="378" x2="1208" y2="378" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="520" y="401.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">04</text>
+    <text x="560" y="404.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">不替你备份</text>
+    <text x="560" y="431.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">只提醒你自行备份，不替你做决定</text>
+    <line x1="520" y1="446" x2="1208" y2="446" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="520" y="469.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">05</text>
+    <text x="560" y="472.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">不代你回滚</text>
+    <text x="560" y="499.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">只给命令，执行权在你</text>
+    <line x1="520" y1="514" x2="1208" y2="514" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="520" y="537.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">06</text>
+    <text x="560" y="540.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">不覆盖已有文档</text>
+    <text x="560" y="567.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">README / Description / 清单保持原样</text>
+    <text x="520" y="619.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A16207">源码不出本机 · git 只读 · 中间产物隔离 · 已有文档不覆盖</text>
+  </g>
+  <line x1="72" y1="686" x2="1208" y2="686" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" id="rule-1" data-pptx-role="decoration" />
+  <g id="footer" data-pptx-bounds="72 694 1136 15" font-family="Consolas, Microsoft YaHei" font-size="12.5" font-weight="normal" font-style="normal">
+    <text x="72" y="704.625" text-anchor="start" letter-spacing="1.1" fill="#5F6B7A">CEE / CODE-EXPLAIN-EXPERT</text>
+    <text x="1208" y="704.625" text-anchor="end" fill="#4B5563">08 / 12</text>
+  </g>
+</svg>

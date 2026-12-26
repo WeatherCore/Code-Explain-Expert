@@ -1,0 +1,641 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "early",
+  "canonical_authoring": true,
+  "target": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "da327a50e06fdff849a7382bcbc94df8abf9528cfdbc9b983f43ee2a1c946799",
+    "file_count": 5,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "b80b1ad40451d26a210384452be55c5ccb2baaf052f14ac9e12a45043eb22836"
+      },
+      {
+        "file": "02_pain.svg",
+        "sha256": "79a7eff5c97f8dcdb3e116f79837fa14984474ab6f94d5adf61c6efa546d2ed2"
+      },
+      {
+        "file": "03_promise.svg",
+        "sha256": "883281a246b8e0529f13138cedd4b374352187a2101c300e9d0d492b4b8e8239"
+      },
+      {
+        "file": "04_pipeline.svg",
+        "sha256": "332a7b0883dc2fd3004f2824501cd254f49dba52d54c0033dc8472f6b39d3420"
+      },
+      {
+        "file": "05_deliverables.svg",
+        "sha256": "17877ac3449c314a8906e7317a29852e6d4ebf322ad7585acc05541d72ca0f5a"
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "passed": 2,
+    "warnings": 3,
+    "errors": 0,
+    "file_errors": 0,
+    "file_warnings": 3,
+    "project_errors": 0,
+    "project_warnings": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 3,
+      "issues": [
+        {
+          "file": "01_cover.svg",
+          "message": "Body font median 12 pt (balanced, target 13.5 pt), 80.72% of 363 body characters below 12.75 pt (30% limit)."
+        },
+        {
+          "file": "04_pipeline.svg",
+          "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 43.41% of 387 body characters below 12.75 pt (30% limit)."
+        },
+        {
+          "file": "05_deliverables.svg",
+          "message": "Body font median 12 pt (balanced, target 13.5 pt), 54.14% of 362 body characters below 12.75 pt (30% limit)."
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 5,
+    "totals": {
+      "text_elements": 119,
+      "image_placements": 0,
+      "shaped_clips": 0,
+      "nested_crops": 0,
+      "icons": 16,
+      "svg_geometry_elements": 54,
+      "preset_shapes": 0,
+      "expressive_preset_shapes": 0,
+      "page_frame_elements": 4,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 1,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "shaped_clips": 0,
+      "icons": 5,
+      "presets": 0,
+      "expressive_presets": 0,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 1,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": null,
+    "relationship_none_pages": null,
+    "relationship_unparsed_pages": null,
+    "geometry_elements": {
+      "circle": 4,
+      "ellipse": 0,
+      "line": 19,
+      "path": 0,
+      "polygon": 1,
+      "polyline": 0,
+      "rect": 30
+    },
+    "preset_names": {},
+    "expressive_preset_names": {},
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_fit_modes": {
+      "meet": 0,
+      "slice": 0,
+      "none": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "typography": {
+    "total_visible_chars": 1645,
+    "p10_pt": 12.0,
+    "p50_pt": 12.0,
+    "p90_pt": 18.0,
+    "pct_below_11pt": 6.8,
+    "pct_below_12pt": 6.8,
+    "smallest_slides": [
+      {
+        "slide": "05_deliverables.svg",
+        "visible_chars": 430,
+        "p50_pt": 12.0,
+        "pct_below_11pt": 6.5
+      },
+      {
+        "slide": "04_pipeline.svg",
+        "visible_chars": 454,
+        "p50_pt": 12.0,
+        "pct_below_11pt": 6.2
+      },
+      {
+        "slide": "01_cover.svg",
+        "visible_chars": 363,
+        "p50_pt": 12.0,
+        "pct_below_11pt": 0.0
+      }
+    ],
+    "densest_slides": [
+      {
+        "slide": "04_pipeline.svg",
+        "visible_chars": 454,
+        "p50_pt": 12.0
+      },
+      {
+        "slide": "05_deliverables.svg",
+        "visible_chars": 430,
+        "p50_pt": 12.0
+      },
+      {
+        "slide": "01_cover.svg",
+        "visible_chars": 363,
+        "p50_pt": 12.0
+      }
+    ],
+    "by_category": {
+      "body": {
+        "pct_chars": 87.8,
+        "p50_pt": 12.8
+      },
+      "footer_source": {
+        "pct_chars": 12.2,
+        "p50_pt": 9.4
+      }
+    }
+  },
+  "font_usage": [
+    {
+      "family": "Consolas, Microsoft YaHei",
+      "language": "zh-CN",
+      "slots": [
+        "latin",
+        "ea"
+      ],
+      "digits": true
+    },
+    {
+      "family": "Segoe UI, Microsoft YaHei",
+      "language": "zh-CN",
+      "slots": [
+        "ea",
+        "latin"
+      ],
+      "digits": true
+    }
+  ],
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": [],
+    "visual_craft": []
+  },
+  "diagnostics": [
+    {
+      "page": "01_cover.svg",
+      "severity": "warning",
+      "message": "Body font median 12 pt (balanced, target 13.5 pt), 80.72% of 363 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 363,
+        "body_median_pt": 12.0,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 80.72,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "04_pipeline.svg",
+      "severity": "warning",
+      "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 43.41% of 387 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 387,
+        "body_median_pt": 12.75,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 43.41,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "05_deliverables.svg",
+      "severity": "warning",
+      "message": "Body font median 12 pt (balanced, target 13.5 pt), 54.14% of 362 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 362,
+        "body_median_pt": 12.0,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 54.14,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    }
+  ],
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\svg_output\\01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Body font median 12 pt (balanced, target 13.5 pt), 80.72% of 363 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 32,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 2,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 1,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 13,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 1,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, Microsoft YaHei",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 32,
+        "tspan_elements": 2,
+        "overlapping_root_bounds": [
+          "<g id=\"bg-grid\"> data-pptx-bounds overlaps <g id=\"top-rail\"> data-pptx-bounds by 1136.0px x 19.2px",
+          "<g id=\"bg-grid\"> data-pptx-bounds overlaps <g id=\"cover-copy\"> data-pptx-bounds by 569.0px x 529.2px",
+          "<g id=\"bg-grid\"> data-pptx-bounds overlaps <g id=\"cover-book\"> data-pptx-bounds by 533.7px x 502.4px"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "b80b1ad40451d26a210384452be55c5ccb2baaf052f14ac9e12a45043eb22836"
+    },
+    {
+      "file": "02_pain.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\svg_output\\02_pain.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 15,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 4,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, Microsoft YaHei",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 15,
+        "tspan_elements": 2
+      },
+      "passed": true,
+      "source_sha256": "79a7eff5c97f8dcdb3e116f79837fa14984474ab6f94d5adf61c6efa546d2ed2"
+    },
+    {
+      "file": "03_promise.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\svg_output\\03_promise.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 15,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, Microsoft YaHei",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 15,
+        "tspan_elements": 4
+      },
+      "passed": true,
+      "source_sha256": "883281a246b8e0529f13138cedd4b374352187a2101c300e9d0d492b4b8e8239"
+    },
+    {
+      "file": "04_pipeline.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\svg_output\\04_pipeline.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Body font median 12.75 pt (balanced, target 13.5 pt), 43.41% of 387 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 30,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 1,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 4,
+              "ellipse": 0,
+              "line": 7,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, Microsoft YaHei",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 30,
+        "tspan_elements": 1,
+        "overlapping_root_bounds": [
+          "<g id=\"pipeline-optional\"> data-pptx-bounds overlaps <g id=\"pipeline-line\"> data-pptx-bounds by 361.4px x 12.7px",
+          "<g id=\"pipeline-optional\"> data-pptx-bounds overlaps <g id=\"pipeline-step-2\"> data-pptx-bounds by 188.0px x 44.7px",
+          "<g id=\"pipeline-optional\"> data-pptx-bounds overlaps <g id=\"pipeline-step-3\"> data-pptx-bounds by 20.7px x 44.7px",
+          "<g id=\"pipeline-line\"> data-pptx-bounds overlaps <g id=\"pipeline-step-0\"> data-pptx-bounds by 182.6px x 24.0px",
+          "<g id=\"pipeline-line\"> data-pptx-bounds overlaps <g id=\"pipeline-step-1\"> data-pptx-bounds by 189.0px x 24.0px",
+          "<g id=\"pipeline-line\"> data-pptx-bounds overlaps <g id=\"pipeline-step-2\"> data-pptx-bounds by 188.0px x 24.0px",
+          "<g id=\"pipeline-line\"> data-pptx-bounds overlaps <g id=\"pipeline-step-3\"> data-pptx-bounds by 40.0px x 24.0px"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "332a7b0883dc2fd3004f2824501cd254f49dba52d54c0033dc8472f6b39d3420"
+    },
+    {
+      "file": "05_deliverables.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\projects\\Code-Explain-Expert-Promo-DSH_20261226\\svg_output\\05_deliverables.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Body font median 12 pt (balanced, target 13.5 pt), 54.14% of 362 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 27,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 6,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 9,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 2,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, Microsoft YaHei",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 27,
+        "tspan_elements": 2,
+        "overlapping_root_bounds": [
+          "<g id=\"deliver-readme\"> data-pptx-bounds overlaps <g id=\"deliver-description\"> data-pptx-bounds by 505.0px x 10.5px"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "17877ac3449c314a8906e7317a29852e6d4ebf322ad7585acc05541d72ca0f5a"
+    }
+  ]
+}

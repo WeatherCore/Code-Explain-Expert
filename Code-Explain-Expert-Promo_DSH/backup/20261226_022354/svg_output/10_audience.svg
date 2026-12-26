@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#05070D" />
+  <g id="audience-head" data-pptx-bounds="72 56 305.28 121.6">
+    <rect x="72" y="61" width="8" height="8" fill="#F5B942" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#F5B942">WHO IT'S FOR / 04</text>
+    <text x="72" y="136.8" font-size="48" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">谁需要它？</text>
+    <text x="72" y="171.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">同一个仓库，四种完全不同的读法。</text>
+  </g>
+  <g id="audience-block-1" data-pptx-bounds="71.4 205.4 561.2 201.2">
+    <rect x="72" y="206" width="560" height="200" fill="#0B1220" stroke="#243044" stroke-width="1.2" />
+    <text x="96" y="235.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#F5B942">01</text>
+    <text x="96" y="273.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">接手遗留项目</text>
+    <text x="96" y="311.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">先把地图画出来，再决定从哪读。</text>
+    <text x="96" y="343.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">不用从头硬啃 770 个文件。</text>
+    <use data-icon="tabler-outline/folder" x="560" y="354" size="38" fill="#F5B942" stroke-width="1.8" />
+  </g>
+  <g id="audience-block-2" data-pptx-bounds="647.4 205.4 561.2 201.2">
+    <rect x="648" y="206" width="560" height="200" fill="#F5B942" stroke="#F5B942" stroke-width="1.2" />
+    <text x="672" y="235.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#020617">02</text>
+    <text x="672" y="273.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#020617">团队交接</text>
+    <text x="672" y="311.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#020617">让下一个人不用靠口头传承。</text>
+    <text x="672" y="343.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#020617">清单、注释、门面文档，一次交付。</text>
+    <use data-icon="tabler-outline/users" x="1136" y="354" size="38" fill="#020617" stroke-width="1.8" />
+  </g>
+  <g id="audience-block-3" data-pptx-bounds="71.4 429.4 561.2 201.2">
+    <rect x="72" y="430" width="560" height="200" fill="#0B1220" stroke="#243044" stroke-width="1.2" />
+    <rect x="72" y="430" width="5" height="200" fill="#A78BFA" stroke="none" />
+    <text x="96" y="459.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A78BFA">03</text>
+    <text x="96" y="497.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">代码审计</text>
+    <text x="96" y="535.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">注释有证据链，路径可追溯。</text>
+    <text x="96" y="567.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">机制描述能回到骨架行号 / 类名 / 方法。</text>
+    <use data-icon="tabler-outline/shield-check" x="560" y="578" size="38" fill="#A78BFA" stroke-width="1.8" />
+  </g>
+  <g id="audience-block-4" data-pptx-bounds="647.4 429.4 561.2 201.2">
+    <rect x="648" y="430" width="560" height="200" fill="#0B1220" stroke="#243044" stroke-width="1.2" />
+    <rect x="648" y="430" width="5" height="200" fill="#F5B942" stroke="none" />
+    <text x="672" y="459.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#F5B942">04</text>
+    <text x="672" y="497.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">面试冲刺</text>
+    <text x="672" y="535.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">按路线读，不靠运气。</text>
+    <text x="672" y="567.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">3–4 天速览 / 7–8 天主线 / 14 天全量。</text>
+    <use data-icon="tabler-outline/target" x="1136" y="578" size="38" fill="#F5B942" stroke-width="1.8" />
+  </g>
+  <line x1="72" y1="686" x2="1208" y2="686" fill="none" stroke="#243044" stroke-width="1" stroke-opacity="1" id="rule-1" data-pptx-role="decoration" />
+  <g id="footer" data-pptx-bounds="72 694 1136 15" font-family="Consolas, Microsoft YaHei" font-size="12.5" font-weight="normal" font-style="normal">
+    <text x="72" y="704.625" text-anchor="start" letter-spacing="1.1" fill="#7C8AA0">CEE / CODE-EXPLAIN-EXPERT</text>
+    <text x="1208" y="704.625" text-anchor="end" fill="#94A3B8">10 / 12</text>
+  </g>
+</svg>
