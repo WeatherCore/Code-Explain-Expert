@@ -1,6 +1,7 @@
 # 📚 PeakPoint（峰点）逐文件精读清单（STUDY_CHECKLIST）
 
-> 本清单覆盖项目**全部 75 个源文件**（73 个 Java + 2 个 Lua），配合 [ZHIDAO.md](ZHIDAO.md) 使用：ZHIDAO 是地图（讲机制），本清单是逐页书签（管进度）。所有源码已带逐行意图级注释，直接打开即读。
+> 本清单覆盖项目**全部 75 个源文件**（73 个 Java + 2 个 Lua），自带第 0 步全局认知（项目一句话 + 核心概念表 + 主链路 + 项目字典表），无需另读导航文档；所有源码已带逐行意图级注释，直接打开即读。
+> 分工定位：本清单是项目唯一的导航与进度文档——第 0 步讲全局与机制，第 1–7 步管逐文件精读与进度。
 > 说明来源：功能说明基于骨架静态分析（出入度/依赖边）+ 类头注释推断，以源码类注释为最终准。
 
 ---
@@ -11,7 +12,7 @@
 
 | 标记 | 层级 | 判据 | 读法 | 单文件耗时 |
 |---|---|---|---|---|
-| ⭐⭐ | 必读·核心 | 含核心业务逻辑/并发机制（秒杀编排、缓存模板、MQ 消费、状态计算） | 逐行精读 + 对照 ZHIDAO 第 2 章概念 | 30–60 分钟 |
+| ⭐⭐ | 必读·核心 | 含核心业务逻辑/并发机制（秒杀编排、缓存模板、MQ 消费、状态计算） | 逐行精读 + 对照第 0 步核心概念表 | 30–60 分钟 |
 | ⭐ | 必读 | 入口/契约/机制文件（Controller、拦截器、配置中心、Lua、分布式锁） | 逐行精读 | 15–30 分钟 |
 | · | 选读 | 含业务逻辑但非核心（辅助 Service、工具类、上传） | 读类头注释 + 关键方法 | 5–15 分钟 |
 | ○ | 薄文件 | 方法名自解释（PO/DTO/Mapper 接口/空壳实现/常量类） | 读类注释一句话 | 1–3 分钟 |
@@ -26,7 +27,7 @@
 
 | 步骤 | 模块 | 文件数 | ⭐⭐ | ⭐ | · | ○ | 估算耗时 |
 |---|---|---|---|---|---|---|---|
-| 第 0 步 | 全局认知（纯文档） | 0 | — | — | — | — | 1 小时 |
+| 第 0 步 | 全局认知（纯文档） | 0 | — | — | — | — | 1.5 小时 |
 | 第 1 步 | 公共契约层 | 6 | 0 | 1 | 0 | 5 | 0.5 小时 |
 | 第 2 步 | 登录与会话 | 11 | 1 | 8 | 0 | 2 | 2.5 小时 |
 | 第 3 步 | 缓存工具箱 | 10 | 1 | 5 | 2 | 2 | 2.5 小时 |
@@ -34,34 +35,80 @@
 | 第 5 步 | 优惠券秒杀 | 17 | 2 | 4 | 1 | 10 | 4.5 小时 |
 | 第 6 步 | 博客与社交互动 | 15 | 0 | 4 | 0 | 11 | 2.5 小时 |
 | 第 7 步 | 支撑功能 | 6 | 0 | 0 | 3 | 3 | 1 小时 |
-| **合计** | | **75** | **5** | **23** | **8** | **39** | **≈ 16.5 小时** |
+| **合计** | | **75** | **5** | **23** | **8** | **39** | **≈ 17 小时** |
 
-### 1.4 十步路线骨架索引（本清单压缩为 7 步，对应 ZHIDAO 章节）
+### 1.4 七步路线骨架索引（本清单压缩为 7 步）
 
-| 步 | 目标 | 对应 ZHIDAO 章节 |
+| 步 | 目标 | 对应本清单小节 |
 |---|---|---|
-| 0 | 建立全局心智：项目是什么、8 大概念、三大流程图 | 第 1、2、4 章 + 附录 B |
-| 1 | 认清"营业用纸"：统一返回、DTO、常量表 | 第 5 章 ①② |
-| 2 | 吃透登录会话：token + Redis Hash + 双层拦截器 + ThreadLocal | 第 4.2 图 |
-| 3 | 吃透缓存工具箱：穿透/击穿/互斥锁/逻辑过期/全局 ID/分布式锁 | 第 4.3 图 + 第 6.1 模式 |
-| 4 | 吃透商铺查询：缓存落地、先库后删、GEO 附近搜 | 第 6 章 |
-| 5 | 吃透秒杀全链路：Lua 原子校验 → MQ 异步 → 死信兜底 → 幂等落库 | 第 4.1 图（最重要） |
-| 6 | 吃透社交互动：点赞 ZSet、关注 Set、Feed 推拉、滚动分页 | 第 2.5/2.7 概念 |
-| 7 | 收尾支撑：用户详情、图片上传、密码加密 | 第 5.3 节 |
+| 0 | 建立全局心智：项目是什么、10 个核心概念、3 条主链路、Redis key 字典 | 第 0 步 §0.1–0.4 |
+| 1 | 认清"营业用纸"：统一返回、DTO、常量表 | 第 1 步 |
+| 2 | 吃透登录会话：token + Redis Hash + 双层拦截器 + ThreadLocal | 第 2 步 |
+| 3 | 吃透缓存工具箱：穿透/击穿/互斥锁/逻辑过期/全局 ID/分布式锁 | 第 3 步 |
+| 4 | 吃透商铺查询：缓存落地、先库后删、GEO 附近搜 | 第 4 步 |
+| 5 | 吃透秒杀全链路：Lua 原子校验 → MQ 异步 → 死信兜底 → 幂等落库 | 第 5 步 |
+| 6 | 吃透社交互动：点赞 ZSet、关注 Set、Feed 推拉、滚动分页 | 第 6 步 |
+| 7 | 收尾支撑：用户详情、图片上传、密码加密 | 第 7 步 |
 
 ---
 
 ## 第 0 步：全局认知（纯文档，零代码门槛）
 
-- [ ] · [ZHIDAO.md](ZHIDAO.md) 第 1 章「这个项目是干什么的」 — 建立"Redis 沙盘"的项目观
-- [ ] · [ZHIDAO.md](ZHIDAO.md) 第 2 章「核心概念速览」 — 8 个概念（穿透/击穿/Lua 原子/死信队列/ZSet/BitMap/Feed 推拉/ThreadLocal）逐个过
-- [ ] · [ZHIDAO.md](ZHIDAO.md) 第 4 章「运行流程全景图」 — 背下秒杀/登录/缓存三张 ASCII 图
-- [ ] · [ZHIDAO.md](ZHIDAO.md) 附录 B「Redis Key 一览表」 — 14 个 key 背熟，后面读代码全靠它
+### 0.1 项目一句话
+
+**PeakPoint（峰点）是一个本地生活点评 + 优惠券秒杀后端**：Spring Boot + MyBatis-Plus + Redis + RabbitMQ，跑通"商铺查询、登录会话、缓存三件套、秒杀下单、点赞关注 Feed"主流程；它不是一个 CRUD 练习，而是一套把 Redis 高并发用法落到可运行代码里的"Redis 沙盘"。
+
+- 技术栈：Java / Spring Boot 2.3.12 / MyBatis-Plus 3.4.3 / MySQL / Redis / RabbitMQ / Redisson / hutool
+- 反复出现的术语：缓存穿透、缓存击穿、逻辑过期、一人一单、Lua 原子脚本、死信队列、Feed 推拉、ThreadLocal。
+
+### 0.2 核心概念表
+
+| 概念 | 一句话（是什么） | 本项目落点 |
+|---|---|---|
+| 缓存穿透 | 查一个数据库里也不存在的 key，请求每次打到 DB | `CacheClient#queryWithPassThrough`（第 3 步） |
+| 缓存击穿 / 逻辑过期 | 热点 key 过期瞬间大量请求并发回源；本项目用"值里带过期时间 + 异步重建"规避 | `CacheClient#queryWithLogicalExpire` + `RedisData`（第 3 步） |
+| 分布式锁 | 多实例互斥；setnx 抢锁，释放时用 Lua 原子校验线程标识 | `SimpleRedisLock` + `unlock.lua`（第 3 步） |
+| Lua 原子脚本 | 把"查库存 → 判一人一单 → 扣库存 → 记名单"交给 Redis 单线程一次执行 | `seckill.lua`（第 5 步） |
+| 一人一单 | 同一用户对同一秒杀券只能下一单，用 Set 记录已下单用户 | `seckill:order:` + `seckill.lua`（第 5 步） |
+| 秒杀异步下单 / 死信兜底 | 资格校验通过后发 MQ，消费端落库削峰；TTL 到期转死信兜底 | `VoucherOrderServiceImpl` → `SeckillVoucherListener` + `QueueConfig`（第 5 步） |
+| 登录会话 | 随机 token 作 key，Redis Hash 存 UserDTO，ThreadLocal 传递当前用户 | `UserServiceImpl` + 两层拦截器（第 2 步） |
+| 点赞 ZSet / 关注 Set | 点赞按时间戳排序用 ZSet；关注关系用 Set 交集算共同关注 | `BlogServiceImpl` / `FollowServiceImpl`（第 6 步） |
+| Feed 推拉 / 滚动分页 | 发笔记写粉丝收件箱（推）或读时聚合（拉），用 max/offset 游标滚动分页 | `BlogServiceImpl`（第 6 步） |
+| GEO 附近商铺 | Redis GEO 存坐标，按半径查商铺 id 再用 `ORDER BY FIELD` 回表保序 | `ShopServiceImpl#queryShopByType`（第 4 步） |
+
+### 0.3 主链路速览（1–3 条，每条 ≤ 8 站）
+
+**主链路：秒杀下单**
+① `VoucherOrderController#seckillVoucher`（收单）→ ② `VoucherOrderServiceImpl`（@PostConstruct 预热 + Lua 校验资格）→ ③ `seckill.lua`（库存/一人一单原子判定）→ ④ RabbitMQ `seckill.queue`（异步解耦）→ ⑤ `SeckillVoucherListener`（事务内幂等查重 + 落库 + 条件扣减）→ ⑥ `tb_voucher_order`（终态）
+
+**主链路：登录会话**
+① `UserController#login` → ② `UserServiceImpl#login`（随机 token + Hash 写 Redis）→ ③ `RefreshTokenInterceptor`（每次请求续期 30 分钟）→ ④ `LoginInterceptor`（ThreadLocal 无用户则 401）→ ⑤ `UserHolder`（ThreadLocal 当前用户）
+
+**主链路：缓存查询**
+① `ShopController#queryById` → ② `ShopServiceImpl#queryById`（逻辑过期）→ ③ `CacheClient#queryWithLogicalExpire`（未命中抢互斥锁 + 线程池重建）→ ④ `RedisData`（expireTime + data）→ ⑤ `tb_shop`（回源）
+
+### 0.4 项目字典表（Redis key 一览）
+
+| key 前缀 | 结构 | TTL | 写入 → 读取 |
+|---|---|---|---|
+| `login:code:` | String（验证码） | 2 分钟 | `UserServiceImpl#sendCode` → `login` |
+| `login:token:` | Hash（UserDTO） | 30 分钟 | `UserServiceImpl#login` → `RefreshTokenInterceptor` |
+| `cache:shop:` | String（JSON） | 30 分钟 | `CacheClient` 写入 → `ShopServiceImpl#queryById` |
+| `cache:shopType:` | String（JSON List） | 30 分钟 | `ShopTypeServiceImpl#querySort` |
+| `lock:shop:` | String（线程标识） | 10 秒 | `SimpleRedisLock#tryLock` → `unlock.lua` |
+| `seckill:stock:` | String（库存） | 无（预热） | `VoucherOrderServiceImpl` 预热 → `seckill.lua` 扣减 |
+| `seckill:order:` | Set（用户 id） | 无 | `seckill.lua` 一人一单判定 |
+| `blog:liked:` | ZSet（用户 id + 时间戳） | 无 | `BlogServiceImpl` 点赞 / 取消 / 点赞榜 |
+| `feed:` | ZSet（blogId + 时间戳） | 无 | `BlogServiceImpl` 推模式写粉丝收件箱 |
+| `follows:` | Set（关注者 id） | 无 | `FollowServiceImpl` 关注 / 共同关注 |
+| `sign:` | BitMap（按月） | 无 | `UserServiceImpl` 签到 / 连续签到 |
+| `shop:geo:` | GEO（商铺坐标） | 无 | `ShopServiceImpl#queryShopByType` 附近商铺 |
 
 **自检题**：
 1. 缓存穿透和缓存击穿的区别是什么？分别对应本项目哪两个方法？
 2. 秒杀请求从进入 Controller 到订单落库，一共经过哪 5 站？
 3. `login:token:` 和 `seckill:stock:` 分别是什么数据结构、谁写入谁读取？
+4. 逻辑过期方案未命中为什么不查库？谁负责预热？
 
 ---
 
@@ -170,7 +217,7 @@
 - [ ] ⭐⭐ [src/main/java/com/hmdp/service/impl/VoucherOrderServiceImpl.java](src/main/java/com/hmdp/service/impl/VoucherOrderServiceImpl.java) — 秒杀总指挥：@PostConstruct 预热（setIfAbsent 防覆盖）→ Lua 原子校验（0/1/2/-1 码）→ 组装订单发 RabbitMQ
 - [ ] ⭐ [src/main/java/com/hmdp/config/QueueConfig.java](src/main/java/com/hmdp/config/QueueConfig.java) — MQ 拓扑：X→QA（10s TTL + 死信路由 Y/YD）→ QD；Jackson JSON 转换器（JavaTimeModule）
 - [ ] ⭐⭐ [src/main/java/com/hmdp/listener/SeckillVoucherListener.java](src/main/java/com/hmdp/listener/SeckillVoucherListener.java) — MQ 消费者：TransactionTemplate 事务内幂等查重 + 落库 + `stock>0` 条件扣减；basicAck/basicNack 手动确认
-- [ ] ⭐ [src/main/resources/seckill.lua](src/main/resources/seckill.lua) — 秒杀原子裁判：库存判断→一人一单→扣库存→记名单（注意 L37 XADD 为原版残留，无人消费，见 ZHIDAO Q3）
+- [ ] ⭐ [src/main/resources/seckill.lua](src/main/resources/seckill.lua) — 秒杀原子裁判：库存判断→一人一单→扣库存→记名单（注意 L37 XADD 为原版残留，无人消费）
 
 **自检题**：
 1. 为什么资格校验必须放 Lua？Java 代码"查库存再扣库存"两步会发生什么竞态？
@@ -316,15 +363,15 @@
 
 ### 🚀 速览路径（面试前 3-4 天）
 
-> 第 0 步（1h）→ 第 1 步（0.5h）→ 第 2 步只读 ⭐⭐ UserServiceImpl + 两拦截器（1.5h）→ 第 3 步只读 ⭐⭐ CacheClient + SimpleRedisLock + RedisIdWorker（2h）→ 第 5 步全读（4.5h，秒杀是面试重灾区）
+> 第 0 步（1.5h）→ 第 1 步（0.5h）→ 第 2 步只读 ⭐⭐ UserServiceImpl + 两拦截器（1.5h）→ 第 3 步只读 ⭐⭐ CacheClient + SimpleRedisLock + RedisIdWorker（2h）→ 第 5 步全读（4.5h，秒杀是面试重灾区）
 > **合计 ≈ 10 小时**，覆盖全部 ⭐⭐ 与核心 ⭐，能撑住 80% 的项目深挖提问。
 
 ### 🛤️ 主线路径（7-8 天，推荐求职者走这条）
 
 > 第 0→7 步全部 ⭐⭐ 与 ⭐ 逐行精读，· 选读按需，○ 薄文件快速翻过。
-> **合计 ≈ 16 小时**，达成"每个机制能画图、能答自检题"。
+> **合计 ≈ 17 小时**，达成"每个机制能画图、能答自检题"。
 
 ### 🏔️ 全量路径（约 14 天，彻底吃透）
 
 > 75 个文件全部按清单读完打勾 + 配置文件 + hmdp.sql 建表语句逐表看一遍字段设计 + JMeter 压测实验（超卖/一人一单验证）+ 三个改造练习（Redisson 看门狗替换 SimpleRedisLock / 延迟插件替换 TTL 死信 / 补全评论功能）。
-> **合计 ≈ 30 小时**，产出：压测数据 + 三处改进，简历与面试叙事全部有据可依。
+> **合计 ≈ 31 小时**，产出：压测数据 + 三处改进，简历与面试叙事全部有据可依。
