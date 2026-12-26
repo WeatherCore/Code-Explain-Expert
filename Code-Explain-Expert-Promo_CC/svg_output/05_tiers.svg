@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="title-block" data-pptx-bounds="72 50 993.7 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#15803D" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#15803D">THE MAP · 四层分级</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">把「770 个文件」变成「必读 85 个」</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">每个文件按判据贴一个标记，说明密度按层递减——⭐⭐ 给机制链与坑，○ 一句短标签就够。</text>
+  </g>
+  <g id="tier-1" data-pptx-bounds="71.5 190.3 1137 89">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 190.8 1136 88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 205.47 A 14.67 14.67 0 0 1 86.67 190.8 L 1193.33 190.8 A 14.67 14.67 0 0 1 1208 205.47 L 1208 264.13 A 14.67 14.67 0 0 1 1193.33 278.8 L 86.67 278.8 A 14.67 14.67 0 0 1 72 264.13 Z" />
+    </g>
+    <rect x="72" y="190.8" width="4" height="88" fill="#15803D" stroke="none" />
+    <text x="94" y="220.9" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#15803D">⭐⭐</text>
+    <text x="94" y="251.55" font-size="15" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">30–60 分钟</text>
+    <text x="222" y="219.5" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">必读·核心</text>
+    <text x="222" y="251.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">核心业务逻辑 / 并发机制 / 编排中心（秒杀编排、缓存模板、MQ 消费、分布式锁）</text>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="1008 220.8 91.12 24" fill="#FFFFFF" stroke="#15803D" stroke-width="1">
+      <path d="M 1008 224.8 A 4 4 0 0 1 1012 220.8 L 1095.12 220.8 A 4 4 0 0 1 1099.12 224.8 L 1099.12 240.8 A 4 4 0 0 1 1095.12 244.8 L 1012 244.8 A 4 4 0 0 1 1008 240.8 Z" />
+    </g>
+    <text x="1012" y="237.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#15803D">逐行精读</text>
+  </g>
+  <g id="tier-2" data-pptx-bounds="71.5 286.29 1137 89.01">
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 286.8 1136 88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 301.47 A 14.67 14.67 0 0 1 86.67 286.8 L 1193.33 286.8 A 14.67 14.67 0 0 1 1208 301.47 L 1208 360.13 A 14.67 14.67 0 0 1 1193.33 374.8 L 86.67 374.8 A 14.67 14.67 0 0 1 72 360.13 Z" />
+    </g>
+    <rect x="72" y="286.8" width="4" height="88" fill="#0369A1" stroke="none" />
+    <text x="94" y="316.9" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#0369A1">⭐</text>
+    <text x="94" y="347.55" font-size="15" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">15–30 分钟</text>
+    <text x="222" y="315.5" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">必读</text>
+    <text x="222" y="347.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">入口 / 契约 / 机制文件（Controller、拦截器、启动类、配置中心、全局异常）</text>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="1008 316.8 91.12 24" fill="#FFFFFF" stroke="#0369A1" stroke-width="1">
+      <path d="M 1008 320.8 A 4 4 0 0 1 1012 316.8 L 1095.12 316.8 A 4 4 0 0 1 1099.12 320.8 L 1099.12 336.8 A 4 4 0 0 1 1095.12 340.8 L 1012 340.8 A 4 4 0 0 1 1008 336.8 Z" />
+    </g>
+    <text x="1012" y="333.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0369A1">逐行精读</text>
+  </g>
+  <g id="tier-3" data-pptx-bounds="71.5 382.29 1137 89.01">
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 382.8 1136 88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 397.47 A 14.67 14.67 0 0 1 86.67 382.8 L 1193.33 382.8 A 14.67 14.67 0 0 1 1208 397.47 L 1208 456.13 A 14.67 14.67 0 0 1 1193.33 470.8 L 86.67 470.8 A 14.67 14.67 0 0 1 72 456.13 Z" />
+    </g>
+    <rect x="72" y="382.8" width="4" height="88" fill="#6D28D9" stroke="none" />
+    <text x="94" y="412.9" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#6D28D9">·</text>
+    <text x="94" y="443.55" font-size="15" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">5–15 分钟</text>
+    <text x="222" y="411.5" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">选读</text>
+    <text x="222" y="443.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">含业务逻辑但非核心（辅助 Service、工具类、上传、加解密）</text>
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="1008 412.8 104.9 24" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1">
+      <path d="M 1008 416.8 A 4 4 0 0 1 1012 412.8 L 1108.9 412.8 A 4 4 0 0 1 1112.9 416.8 L 1112.9 432.8 A 4 4 0 0 1 1108.9 436.8 L 1012 436.8 A 4 4 0 0 1 1008 432.8 Z" />
+    </g>
+    <text x="1012" y="429.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#6D28D9">读关键方法</text>
+  </g>
+  <g id="tier-4" data-pptx-bounds="71.5 478.29 1137 89.01">
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 478.8 1136 88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 493.47 A 14.67 14.67 0 0 1 86.67 478.8 L 1193.33 478.8 A 14.67 14.67 0 0 1 1208 493.47 L 1208 552.13 A 14.67 14.67 0 0 1 1193.33 566.8 L 86.67 566.8 A 14.67 14.67 0 0 1 72 552.13 Z" />
+    </g>
+    <rect x="72" y="478.8" width="4" height="88" fill="#B45309" stroke="none" />
+    <text x="94" y="508.9" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#B45309">○</text>
+    <text x="94" y="539.55" font-size="15" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">1–3 分钟</text>
+    <text x="222" y="507.5" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">薄文件</text>
+    <text x="222" y="539.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">方法名自解释（PO / DTO / Mapper 接口 / 空壳实现 / 常量）</text>
+    <g id="preset-8" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="1008 508.8 91.12 24" fill="#FFFFFF" stroke="#B45309" stroke-width="1">
+      <path d="M 1008 512.8 A 4 4 0 0 1 1012 508.8 L 1095.12 508.8 A 4 4 0 0 1 1099.12 512.8 L 1099.12 528.8 A 4 4 0 0 1 1095.12 532.8 L 1012 532.8 A 4 4 0 0 1 1008 528.8 Z" />
+    </g>
+    <text x="1012" y="525.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#B45309">读一句话</text>
+  </g>
+  <g id="tier-5" data-pptx-bounds="71.5 574.29 1137 89.01">
+    <g id="preset-9" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 574.8 1136 88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 589.47 A 14.67 14.67 0 0 1 86.67 574.8 L 1193.33 574.8 A 14.67 14.67 0 0 1 1208 589.47 L 1208 648.13 A 14.67 14.67 0 0 1 1193.33 662.8 L 86.67 662.8 A 14.67 14.67 0 0 1 72 648.13 Z" />
+    </g>
+    <rect x="72" y="574.8" width="4" height="88" fill="#64748B" stroke="none" />
+    <text x="94" y="604.9" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#64748B">T</text>
+    <text x="94" y="635.55" font-size="15" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">3–10 分钟</text>
+    <text x="222" y="603.5" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">测试</text>
+    <text x="222" y="635.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">test / spec 目录下（需 --include-tests 重跑骨架）</text>
+    <g id="preset-10" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="1008 604.8 104.9 24" fill="#FFFFFF" stroke="#64748B" stroke-width="1">
+      <path d="M 1008 608.8 A 4 4 0 0 1 1012 604.8 L 1108.9 604.8 A 4 4 0 0 1 1112.9 608.8 L 1112.9 624.8 A 4 4 0 0 1 1108.9 628.8 L 1012 628.8 A 4 4 0 0 1 1008 624.8 Z" />
+    </g>
+    <text x="1012" y="621.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#64748B">验证理解用</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#64748B">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#64748B">05 / 14</text>
+  </g>
+</svg>

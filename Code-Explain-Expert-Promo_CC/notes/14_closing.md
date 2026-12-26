@@ -1,0 +1,1 @@
+最后，如果这个 Skill 帮你读懂了一个陌生仓库，欢迎去点一个 Star，让下一个接手遗留项目的人，少踩一天坑。安装只要一行：npx skills add WeatherCore/Code-Explain-Expert，仓库地址在 github 上搜 WeatherCore 的 Code-Explain-Expert，MIT 协议开源。也欢迎 Fork、开分支、提 PR，贡献新的语言支持或黄金样例。记住它守住的三件事：先画地图再写批注，只加注释不改逻辑，不碰 git，不上传远端。

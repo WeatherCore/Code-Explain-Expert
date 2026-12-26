@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="cover" font-family="Segoe UI, Microsoft YaHei">
+  <defs>
+    <pattern id="pattern-1" data-pptx-pattern="smGrid" patternUnits="userSpaceOnUse" width="12" height="12">
+      <rect width="12" height="12" fill="#FFFFFF" fill-opacity="0" />
+      <path fill="none" stroke="#E4EAF1" stroke-width="0.5" stroke-opacity="0.9" d="M3 0V12 M9 0V12 M0 3H12 M0 9H12" />
+    </pattern>
+    <radialGradient cx="0.8" cy="0.45" r="0.75" id="gradient-1">
+      <stop offset="0%" stop-color="#DCFCE7" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#EFF6FF" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="ambient" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#gradient-1)" stroke="none" />
+    <circle cx="1030" cy="330" r="200" fill="none" stroke="#A7C4B0" stroke-width="1.2" stroke-opacity="0.9" />
+    <circle cx="1030" cy="330" r="292" fill="none" stroke="#A7C4B0" stroke-width="1.2" stroke-opacity="0.74" />
+    <circle cx="1030" cy="330" r="384" fill="none" stroke="#C3D3E2" stroke-width="1.2" stroke-opacity="0.58" />
+    <circle cx="1306.48" cy="65.04" r="5" fill="#15803D" stroke="none" />
+    <circle cx="869.4" cy="572.36" r="4" fill="#0369A1" stroke="none" />
+    <circle cx="1030" cy="330" r="3.5" fill="#166534" stroke="none" />
+  </g>
+  <g id="cover-copy" data-pptx-bounds="72 84 735.96 347.2">
+    <rect x="72" y="90" width="4" height="20" fill="#15803D" stroke="none" />
+    <text x="88" y="95.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="2.4" font-weight="bold" font-style="normal" fill="#15803D">OPEN SOURCE SKILL · v4.0 / v4.1</text>
+    <text x="72" y="180.9" font-size="74" text-anchor="start" letter-spacing="-1.5" font-weight="bold" font-style="normal" fill="#1E293B">Code-Explain-Expert</text>
+    <text x="72" y="259.7" font-size="42" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#15803D">让代码开口说话</text>
+    <text x="72" y="325.55" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569" data-pptx-reflow-width="720">通读整个代码库，生成自带全局认知的精读清单，<tspan x="72" dy="37.26" data-paragraph-soft-break="0" data-paragraph-line-break="1">再为每一处代码写下「意图级」注释——只加注释，</tspan><tspan x="72" dy="37.26" data-paragraph-join-space="0">不改一行逻辑。</tspan></text>
+    <text x="72" y="425.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">接手几十万行遗留仓库的工程师 · 备战面试的开发者</text>
+  </g>
+  <g id="cover-pillars" data-pptx-bounds="71.5 475.5 541 140.5">
+    <line x1="72" y1="476" x2="612" y2="476" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <use data-icon="tabler-outline/map" x="72" y="494" size="26" fill="#15803D" stroke-width="1.8" />
+    <text x="112" y="511" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">先宏观，后微观</text>
+    <use data-icon="tabler-outline/quote" x="72" y="542" size="26" fill="#0369A1" stroke-width="1.8" />
+    <text x="112" y="559" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">意图级，不流水账</text>
+    <use data-icon="tabler-outline/shield" x="72" y="590" size="26" fill="#B45309" stroke-width="1.8" />
+    <text x="112" y="607" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">零风险红线</text>
+  </g>
+  <g id="cover-schematic" data-pptx-bounds="837.4 151.4 385.2 413.2">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="838 178 356 386" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" fill-opacity="0.32" stroke-opacity="0.32">
+      <path d="M 838 237.33 A 59.33 59.33 0 0 1 897.33 178 L 1134.67 178 A 59.33 59.33 0 0 1 1194 237.33 L 1194 504.67 A 59.33 59.33 0 0 1 1134.67 564 L 897.33 564 A 59.33 59.33 0 0 1 838 504.67 Z" />
+    </g>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="852 165 356 386" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" fill-opacity="0.55" stroke-opacity="0.55">
+      <path d="M 852 224.33 A 59.33 59.33 0 0 1 911.33 165 L 1148.67 165 A 59.33 59.33 0 0 1 1208 224.33 L 1208 491.67 A 59.33 59.33 0 0 1 1148.67 551 L 911.33 551 A 59.33 59.33 0 0 1 852 491.67 Z" />
+    </g>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="866 152 356 386" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" fill-opacity="1" stroke-opacity="1">
+      <path d="M 866 211.33 A 59.33 59.33 0 0 1 925.33 152 L 1162.67 152 A 59.33 59.33 0 0 1 1222 211.33 L 1222 478.67 A 59.33 59.33 0 0 1 1162.67 538 L 925.33 538 A 59.33 59.33 0 0 1 866 478.67 Z" />
+    </g>
+    <rect x="862" y="194" width="128" height="10" fill="#15803D" stroke="none" fill-opacity="0.9" />
+    <rect x="862" y="214" width="196" height="6" fill="#CBD5E1" stroke="none" />
+    <rect x="861" y="255" width="22" height="6" fill="#CBD5E1" stroke="none" />
+    <rect x="896" y="255" width="64" height="6" fill="#94A3B8" stroke="none" />
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="854 279 288 24" fill="#DCFCE7" stroke="#86C79A" stroke-width="1">
+      <path d="M 854 283 A 4 4 0 0 1 858 279 L 1138 279 A 4 4 0 0 1 1142 283 L 1142 299 A 4 4 0 0 1 1138 303 L 858 303 A 4 4 0 0 1 854 299 Z" />
+    </g>
+    <rect x="861" y="286" width="8" height="8" fill="#15803D" stroke="none" />
+    <rect x="877" y="287" width="143" height="5" fill="#166534" stroke="none" fill-opacity="0.85" />
+    <rect x="861" y="319" width="22" height="6" fill="#CBD5E1" stroke="none" />
+    <rect x="896" y="319" width="122" height="6" fill="#94A3B8" stroke="none" />
+    <rect x="1078" y="319" width="38" height="6" fill="#0369A1" stroke="none" fill-opacity="0.7" />
+    <rect x="861" y="351" width="22" height="6" fill="#CBD5E1" stroke="none" />
+    <rect x="896" y="351" width="151" height="6" fill="#94A3B8" stroke="none" />
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="854 375 288 24" fill="#DCFCE7" stroke="#86C79A" stroke-width="1">
+      <path d="M 854 379 A 4 4 0 0 1 858 375 L 1138 375 A 4 4 0 0 1 1142 379 L 1142 395 A 4 4 0 0 1 1138 399 L 858 399 A 4 4 0 0 1 854 395 Z" />
+    </g>
+    <rect x="861" y="382" width="8" height="8" fill="#15803D" stroke="none" />
+    <rect x="877" y="383" width="128" height="5" fill="#166534" stroke="none" fill-opacity="0.85" />
+    <rect x="861" y="415" width="22" height="6" fill="#CBD5E1" stroke="none" />
+    <rect x="896" y="415" width="77" height="6" fill="#94A3B8" stroke="none" />
+    <rect x="1078" y="415" width="38" height="6" fill="#0369A1" stroke="none" fill-opacity="0.7" />
+    <rect x="861" y="447" width="22" height="6" fill="#CBD5E1" stroke="none" />
+    <rect x="896" y="447" width="106" height="6" fill="#94A3B8" stroke="none" />
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="854 471 288 24" fill="#DCFCE7" stroke="#86C79A" stroke-width="1">
+      <path d="M 854 475 A 4 4 0 0 1 858 471 L 1138 471 A 4 4 0 0 1 1142 475 L 1142 491 A 4 4 0 0 1 1138 495 L 858 495 A 4 4 0 0 1 854 491 Z" />
+    </g>
+    <rect x="861" y="478" width="8" height="8" fill="#15803D" stroke="none" />
+    <rect x="877" y="479" width="197" height="5" fill="#166534" stroke="none" fill-opacity="0.85" />
+    <circle cx="1154" cy="387" r="3.5" fill="#15803D" stroke="none" />
+    <line x1="1158" y1="387" x2="1178" y2="387" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity="1" />
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="884 470 244 78" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1">
+      <path d="M 884 483 A 13 13 0 0 1 897 470 L 1115 470 A 13 13 0 0 1 1128 483 L 1128 535 A 13 13 0 0 1 1115 548 L 897 548 A 13 13 0 0 1 884 535 Z" />
+    </g>
+    <circle cx="906" cy="496" r="4" fill="#15803D" stroke="none" />
+    <text x="918" y="496.75" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">意图级注释</text>
+    <circle cx="906" cy="526" r="4" fill="#0369A1" stroke="none" />
+    <text x="918" y="526.75" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">待确认标记</text>
+  </g>
+  <g id="cover-foot" data-pptx-role="footer" data-pptx-bounds="71.5 649.5 1137 27.3">
+    <line x1="72" y1="650" x2="1208" y2="650" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="671.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#64748B">Code-Explain-Expert v4.0</text>
+    <text x="788" y="671.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#64748B">github.com/WeatherCore/Code-Explain-Expert</text>
+  </g>
+</svg>

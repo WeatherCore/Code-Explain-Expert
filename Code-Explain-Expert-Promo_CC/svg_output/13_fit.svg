@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="title-block" data-pptx-bounds="72 50 1044.45 147.85">
+    <rect x="72" y="54" width="4" height="16" fill="#15803D" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#15803D">THE FIT · 它适合谁</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">为大项目量身定做，也诚实告诉你它不做什么</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569" data-pptx-reflow-width="1136">存在标准项目结构（pom.xml / build.gradle / package.json / go.mod / pyproject.toml 等）的多文<tspan x="72" dy="31.05" data-paragraph-join-space="0">件工程。</tspan></text>
+  </g>
+  <g id="triggers" data-pptx-bounds="71.5 221.35 554 357">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 221.85 553 356" fill="#DCFCE7" stroke="#86C79A" stroke-width="1">
+      <path d="M 72 281.18 A 59.33 59.33 0 0 1 131.33 221.85 L 565.67 221.85 A 59.33 59.33 0 0 1 625 281.18 L 625 518.52 A 59.33 59.33 0 0 1 565.67 577.85 L 131.33 577.85 A 59.33 59.33 0 0 1 72 518.52 Z" />
+    </g>
+    <use data-icon="tabler-outline/check" x="94" y="241.85" size="30" fill="#15803D" stroke-width="2.2" />
+    <text x="134" y="264.25" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#15803D">会触发</text>
+    <circle cx="98" cy="301.85" r="3.5" fill="#15803D" stroke="none" />
+    <text x="112" y="305.45" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">帮我通读这个项目，给所有核心业务模块加上中文业务注释</text>
+    <circle cx="98" cy="349.85" r="3.5" fill="#15803D" stroke="none" />
+    <text x="112" y="353.45" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">帮我把 XX 包 / 模块下所有类深度注释一遍</text>
+    <circle cx="98" cy="397.85" r="3.5" fill="#15803D" stroke="none" />
+    <text x="112" y="401.45" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">追踪 XX 接口从 Controller 到数据库的完整调用链并加注释</text>
+    <circle cx="98" cy="445.85" r="3.5" fill="#15803D" stroke="none" />
+    <text x="112" y="449.45" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">帮我给这个项目写个 README / 写个项目简介</text>
+    <circle cx="98" cy="493.85" r="3.5" fill="#15803D" stroke="none" />
+    <text x="112" y="497.45" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">帮我列个逐文件精读清单 / 全量阅读顺序</text>
+    <circle cx="98" cy="541.85" r="3.5" fill="#15803D" stroke="none" />
+    <text x="112" y="545.45" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">想让新人阅读陌生仓库像看一本带批注的书</text>
+  </g>
+  <g id="non-triggers" data-pptx-bounds="654.5 221.35 554 357">
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="655 221.85 553 356" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 655 281.18 A 59.33 59.33 0 0 1 714.33 221.85 L 1148.67 221.85 A 59.33 59.33 0 0 1 1208 281.18 L 1208 518.52 A 59.33 59.33 0 0 1 1148.67 577.85 L 714.33 577.85 A 59.33 59.33 0 0 1 655 518.52 Z" />
+    </g>
+    <use data-icon="tabler-outline/alert-circle" x="677" y="241.85" size="30" fill="#B91C1C" stroke-width="2" />
+    <text x="717" y="264.25" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">不会触发</text>
+    <text x="681" y="297.45" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">下面这些会走普通问答，不进入本 skill：</text>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="681 329.85 501 52" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 681 338.52 A 8.67 8.67 0 0 1 689.67 329.85 L 1173.33 329.85 A 8.67 8.67 0 0 1 1182 338.52 L 1182 373.18 A 8.67 8.67 0 0 1 1173.33 381.85 L 689.67 381.85 A 8.67 8.67 0 0 1 681 373.18 Z" />
+    </g>
+    <text x="699" y="350.45" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">单段代码讲解</text>
+    <text x="699" y="369.75" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">没有完整项目结构</text>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="681 389.85 501 52" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 681 398.52 A 8.67 8.67 0 0 1 689.67 389.85 L 1173.33 389.85 A 8.67 8.67 0 0 1 1182 398.52 L 1182 433.18 A 8.67 8.67 0 0 1 1173.33 441.85 L 689.67 441.85 A 8.67 8.67 0 0 1 681 433.18 Z" />
+    </g>
+    <text x="699" y="410.45" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">代码重构 / 改业务实现</text>
+    <text x="699" y="429.75" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">这是修改逻辑，不是加注释</text>
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="681 449.85 501 52" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 681 458.52 A 8.67 8.67 0 0 1 689.67 449.85 L 1173.33 449.85 A 8.67 8.67 0 0 1 1182 458.52 L 1182 493.18 A 8.67 8.67 0 0 1 1173.33 501.85 L 689.67 501.85 A 8.67 8.67 0 0 1 681 493.18 Z" />
+    </g>
+    <text x="699" y="470.45" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">运行故障修复 / 调试</text>
+    <text x="699" y="489.75" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">这是排查问题，不是阅读理解</text>
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="681 509.85 501 52" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 681 518.52 A 8.67 8.67 0 0 1 689.67 509.85 L 1173.33 509.85 A 8.67 8.67 0 0 1 1182 518.52 L 1182 553.18 A 8.67 8.67 0 0 1 1173.33 561.85 L 689.67 561.85 A 8.67 8.67 0 0 1 681 553.18 Z" />
+    </g>
+    <text x="699" y="530.45" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">多项目对比 / 技术选型</text>
+    <text x="699" y="549.75" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">这是决策，不是通读</text>
+  </g>
+  <g id="fit-honesty" data-pptx-bounds="71.5 595.34 1137 51.01">
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 595.85 1136 50" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 604.18 A 8.33 8.33 0 0 1 80.33 595.85 L 1199.67 595.85 A 8.33 8.33 0 0 1 1208 604.18 L 1208 637.52 A 8.33 8.33 0 0 1 1199.67 645.85 L 80.33 645.85 A 8.33 8.33 0 0 1 72 637.52 Z" />
+    </g>
+    <use data-icon="tabler-outline/eye" x="90" y="606.85" size="26" fill="#0369A1" stroke-width="1.8" />
+    <text x="128" y="621.45" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">已知限制诚实记录：依赖图为启发式匹配的「结构推断」，非精确调用图；Java 泛型 / Lombok / 动态分发等无法 100% 精确。</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#64748B">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#64748B">13 / 14</text>
+  </g>
+</svg>

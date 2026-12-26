@@ -1,0 +1,1 @@
+用数字说话。这个 Skill 有三百五十二项自动化测试，七套测试全部通过；覆盖十四种语言，包括 Java、Python、JavaScript、TypeScript、Go、Lua；五个确定性脚本，纯 Python 标准库，零 pip 依赖；结构性校验零高、中、低风险；黄金样例的清单验收十四项全过；兼容五十五种以上 Agent 运行时，从 Claude Code、Codex 到 Cursor、Gemini CLI。下面的条形图是三百五十二项测试的分布：清单验收九十一、注释验收七十三、骨架提取五十七、冒烟四十四、并发隔离四十三、取源二十二、切块二十二。

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="title-block" data-pptx-bounds="72 50 832.28 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#15803D" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#15803D">THE ANNOTATION · 意图级 vs 流水账</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">同样的代码，两种注释差在哪</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">删掉注释，读者信息零损失 = 流水账；解释“为什么、有什么坑” = 意图级。</text>
+  </g>
+  <g id="panel-bad" data-pptx-bounds="71.5 184.3 553 341">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 184.8 552 340" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 241.47 A 56.67 56.67 0 0 1 128.67 184.8 L 567.33 184.8 A 56.67 56.67 0 0 1 624 241.47 L 624 468.13 A 56.67 56.67 0 0 1 567.33 524.8 L 128.67 524.8 A 56.67 56.67 0 0 1 72 468.13 Z" />
+    </g>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 184.8 552 48" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 192.8 A 8 8 0 0 1 80 184.8 L 616 184.8 A 8 8 0 0 1 624 192.8 L 624 224.8 A 8 8 0 0 1 616 232.8 L 80 232.8 A 8 8 0 0 1 72 224.8 Z" />
+    </g>
+    <text x="90" y="214.425" font-size="15" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#475569">BAD · 流水账</text>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="488 196.8 99.6 24" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1">
+      <path d="M 488 200.8 A 4 4 0 0 1 492 196.8 L 583.6 196.8 A 4 4 0 0 1 587.6 200.8 L 587.6 216.8 A 4 4 0 0 1 583.6 220.8 L 492 220.8 A 4 4 0 0 1 488 216.8 Z" />
+    </g>
+    <text x="492" y="213.3" font-size="12" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#B91C1C">删掉无损失</text>
+    <text x="92" y="269.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">// 调用 find 方法查订单</text>
+    <text x="92" y="307.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">PaymentRecord r = mapper.find(orderNo);</text>
+    <text x="92" y="345.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">// 如果 record 为空</text>
+    <text x="92" y="383.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">if (r == null) {</text>
+    <text x="110" y="421.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">// 创建新订单</text>
+    <text x="110" y="459.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">return createNewOrder(req);</text>
+    <text x="92" y="497.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">}</text>
+  </g>
+  <g id="panel-good" data-pptx-bounds="655.5 184.3 553 341">
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 184.8 552 340" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 656 241.47 A 56.67 56.67 0 0 1 712.67 184.8 L 1151.33 184.8 A 56.67 56.67 0 0 1 1208 241.47 L 1208 468.13 A 56.67 56.67 0 0 1 1151.33 524.8 L 712.67 524.8 A 56.67 56.67 0 0 1 656 468.13 Z" />
+    </g>
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 184.8 552 48" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 656 192.8 A 8 8 0 0 1 664 184.8 L 1200 184.8 A 8 8 0 0 1 1208 192.8 L 1208 224.8 A 8 8 0 0 1 1200 232.8 L 664 232.8 A 8 8 0 0 1 656 224.8 Z" />
+    </g>
+    <text x="674" y="214.425" font-size="15" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#475569">GOOD · 意图级</text>
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="1072 196.8 99.6 24" fill="#DCFCE7" stroke="#15803D" stroke-width="1">
+      <path d="M 1072 200.8 A 4 4 0 0 1 1076 196.8 L 1167.6 196.8 A 4 4 0 0 1 1171.6 200.8 L 1171.6 216.8 A 4 4 0 0 1 1167.6 220.8 L 1076 220.8 A 4 4 0 0 1 1072 216.8 Z" />
+    </g>
+    <text x="1076" y="213.3" font-size="12" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#15803D">解释为什么</text>
+    <text x="676" y="269.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#166534">// 幂等闸门：网关回调可能重试</text>
+    <text x="676" y="307.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#166534">// 同单号二次进入直接返回</text>
+    <text x="676" y="345.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">PaymentRecord r = mapper.find(orderNo);</text>
+    <text x="676" y="383.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">if (r != null) {</text>
+    <text x="694" y="421.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#166534">// 先锁后扣：防并发扣款竞态</text>
+    <text x="694" y="459.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">return PaymentResult.alreadyPaid();</text>
+    <text x="676" y="497.25" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">}</text>
+  </g>
+  <g id="signals" data-pptx-bounds="71.5 550.8 1137 112.5">
+    <text x="72" y="566.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">真正有价值的注释，至少带一个信号</text>
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 586.8 368 76" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 599.47 A 12.67 12.67 0 0 1 84.67 586.8 L 427.33 586.8 A 12.67 12.67 0 0 1 440 599.47 L 440 650.13 A 12.67 12.67 0 0 1 427.33 662.8 L 84.67 662.8 A 12.67 12.67 0 0 1 72 650.13 Z" />
+    </g>
+    <rect x="72" y="586.8" width="3" height="76" fill="#15803D" stroke="none" />
+    <text x="90" y="612.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#15803D">为什么这样写</text>
+    <text x="90" y="638.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">反事实：不这样会出什么问题</text>
+    <g id="preset-8" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="456 586.8 368 76" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 456 599.47 A 12.67 12.67 0 0 1 468.67 586.8 L 811.33 586.8 A 12.67 12.67 0 0 1 824 599.47 L 824 650.13 A 12.67 12.67 0 0 1 811.33 662.8 L 468.67 662.8 A 12.67 12.67 0 0 1 456 650.13 Z" />
+    </g>
+    <rect x="456" y="586.8" width="3" height="76" fill="#0369A1" stroke="none" />
+    <text x="474" y="612.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#0369A1">边界与并发</text>
+    <text x="474" y="638.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">重试 / 竞态 / 空值 / 状态迁移</text>
+    <g id="preset-9" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="840 586.8 368 76" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 840 599.47 A 12.67 12.67 0 0 1 852.67 586.8 L 1195.33 586.8 A 12.67 12.67 0 0 1 1208 599.47 L 1208 650.13 A 12.67 12.67 0 0 1 1195.33 662.8 L 852.67 662.8 A 12.67 12.67 0 0 1 840 650.13 Z" />
+    </g>
+    <rect x="840" y="586.8" width="3" height="76" fill="#B45309" stroke="none" />
+    <text x="858" y="612.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#B45309">坑与取舍</text>
+    <text x="858" y="638.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">常量、历史遗留、无人消费的分支</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#64748B">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#64748B">06 / 14</text>
+  </g>
+</svg>
