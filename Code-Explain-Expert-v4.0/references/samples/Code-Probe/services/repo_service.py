@@ -164,7 +164,7 @@ def update_repo(repo_id: str, updates: dict) -> dict | None:
 def delete_repo(repo_id: str) -> bool:
     
     # [注意] 已知缺陷：未清 ChromaDB collection（data/chroma/repo_{repo_id}），
-    # 会留孤儿向量数据。复刻时建议补 client.delete_collection。见 ZHIDAO.md Q3。
+    # 会留孤儿向量数据。复刻时建议补 client.delete_collection。
 
     # 第一步：加载所有仓库，过滤掉要删除的那条
     repos = _load_repos()
