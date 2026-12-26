@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 12 / 场景</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">13 / 16</text>
+  </g>
+  <g id="scenarios-title" data-pptx-bounds="64 94 689.94 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">WHERE IT SHINES</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">它最适合这四类时刻</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">接手、交接、审计、面试准备——都需要先建立可信的全局认知。</text>
+  </g>
+  <g id="scenarios-timeline" data-pptx-bounds="39.5 270 1136 206.5">
+    <line x1="120" y1="340" x2="1150" y2="340" fill="none" stroke="#9BB0C4" stroke-width="3" stroke-opacity="1" />
+    <circle cx="150" cy="340" r="18" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="3" />
+    <circle cx="150" cy="340" r="6" fill="#1F4E8C" stroke="none" />
+    <text x="150" y="292.95" font-size="27" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">接手</text>
+    <text x="150" y="399.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">第 1 天先看地图</text>
+    <rect x="40" y="432" width="220" height="44" rx="22" fill="#FFFFFF" stroke="#C8D6E4" stroke-width="1" />
+    <text x="150" y="462" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">全量填充 / 精读清单</text>
+    <circle cx="455" cy="340" r="18" fill="#FFFFFF" stroke="#256B5A" stroke-width="3" />
+    <circle cx="455" cy="340" r="6" fill="#256B5A" stroke="none" />
+    <text x="455" y="292.95" font-size="27" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">交接</text>
+    <text x="455" y="399.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">把隐含机制写下来</text>
+    <rect x="345" y="432" width="220" height="44" rx="22" fill="#FFFFFF" stroke="#C8D6E4" stroke-width="1" />
+    <text x="455" y="462" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#256B5A">覆盖模块 / 链路追踪</text>
+    <circle cx="760" cy="340" r="18" fill="#FFFFFF" stroke="#8A5A12" stroke-width="3" />
+    <circle cx="760" cy="340" r="6" fill="#8A5A12" stroke="none" />
+    <text x="760" y="292.95" font-size="27" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">审计</text>
+    <text x="760" y="399.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">追清主链路与坑</text>
+    <rect x="650" y="432" width="220" height="44" rx="22" fill="#FFFFFF" stroke="#C8D6E4" stroke-width="1" />
+    <text x="760" y="462" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#8A5A12">定向攻坚 / 链路追踪</text>
+    <circle cx="1065" cy="340" r="18" fill="#FFFFFF" stroke="#6B5CA5" stroke-width="3" />
+    <circle cx="1065" cy="340" r="6" fill="#6B5CA5" stroke="none" />
+    <text x="1065" y="292.95" font-size="27" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">面试</text>
+    <text x="1065" y="399.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">按路径掌握项目</text>
+    <rect x="955" y="432" width="220" height="44" rx="22" fill="#FFFFFF" stroke="#C8D6E4" stroke-width="1" />
+    <text x="1065" y="462" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#6B5CA5">三条精读路径</text>
+  </g>
+  <g id="scenarios-modes" data-pptx-bounds="63.5 520 1123 84.5">
+    <text x="64" y="534.45" font-size="17" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">六种调用方式</text>
+    <rect x="64" y="556" width="172" height="48" fill="#E6EEF7" stroke="#C8D6E4" stroke-width="1" />
+    <text x="150" y="587.5" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">全量填充</text>
+    <rect x="254" y="556" width="172" height="48" fill="#FFFFFF" stroke="#C8D6E4" stroke-width="1" />
+    <text x="340" y="587.5" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">定向攻坚</text>
+    <rect x="444" y="556" width="172" height="48" fill="#E6EEF7" stroke="#C8D6E4" stroke-width="1" />
+    <text x="530" y="587.5" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">链路追踪</text>
+    <rect x="634" y="556" width="172" height="48" fill="#FFFFFF" stroke="#C8D6E4" stroke-width="1" />
+    <text x="720" y="587.5" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">README</text>
+    <rect x="824" y="556" width="172" height="48" fill="#E6EEF7" stroke="#C8D6E4" stroke-width="1" />
+    <text x="910" y="587.5" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">Description</text>
+    <rect x="1014" y="556" width="172" height="48" fill="#FFFFFF" stroke="#C8D6E4" stroke-width="1" />
+    <text x="1100" y="587.5" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">精读清单</text>
+  </g>
+</svg>

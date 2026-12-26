@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 08 / 注释质量</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">09 / 16</text>
+  </g>
+  <g id="comments-title" data-pptx-bounds="64 94 845.88 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">FROM RESTATEMENT TO INTENT</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">同样是注释，差别在能不能解释「为什么」</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">流水账复述代码；意图级注释写业务语义、隐藏约束、代价和后果。</text>
+  </g>
+  <g id="comments-left" data-pptx-bounds="63.5 235.5 521 229">
+    <rect x="64" y="236" width="520" height="228" fill="#EEF1F4" stroke="#D0D9E2" stroke-width="1" />
+    <text x="92" y="273.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#4F6578">流水账</text>
+    <text x="92" y="319.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#5B6B7A">// 调用 find 方法查订单<tspan x="92" dy="28.8" data-paragraph-soft-break="0" data-paragraph-line-break="1">// 如果 record 为空</tspan><tspan x="92" dy="28.8" data-paragraph-soft-break="0" data-paragraph-line-break="1">// 创建新订单</tspan></text>
+    <text x="92" y="441.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">删掉注释，读者信息几乎零损失。</text>
+  </g>
+  <g id="comments-right" data-pptx-bounds="623.25 235.25 573.5 311.5">
+    <rect x="624" y="236" width="572" height="310" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="1.5" />
+    <rect x="624" y="236" width="8" height="310" fill="#8A5A12" stroke="none" />
+    <text x="654" y="273.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#8A5A12">意图级 · 黄金样例</text>
+    <text x="654" y="313.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#102A43" data-pptx-reflow-width="500">// 幂等闸门：网关回调可能重试，同单号二次进入直接返<tspan x="654" dy="26.1" data-paragraph-join-space="0">回，避免重复扣款</tspan></text>
+    <text x="654" y="385.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#102A43">// 先锁后扣：锁定订单，防止并发扣款竞态</text>
+    <text x="654" y="431.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#102A43" data-pptx-reflow-width="500">// 网关无补偿接口：扣款失败时保持锁定，<tspan x="654" dy="26.1" data-paragraph-join-space="0">由对账任务 2h 后解锁</tspan></text>
+    <line x1="654" y1="486" x2="1158" y2="486" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="654" y="510.45" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#8A5A12">读不懂就写 // 待确认，绝不编故事。</text>
+  </g>
+  <g id="comments-rules" data-pptx-bounds="64 594 1076.9 44" font-style="normal" text-anchor="start">
+    <text x="64" y="609.3" font-size="18" font-family="Consolas" font-weight="bold" fill="#1F4E8C">读什么</text>
+    <text x="64" y="632.75" font-size="15" font-weight="normal" fill="#4F6578">已有英文 docstring 保留；未理解不补写。</text>
+    <text x="450" y="609.3" font-size="18" font-family="Consolas" font-weight="bold" fill="#1F4E8C">怎么写</text>
+    <text x="450" y="632.75" font-size="15" font-weight="normal" fill="#4F6578">解释分支、外部调用、关键赋值与隐藏约束。</text>
+    <text x="836" y="609.3" font-size="18" font-family="Consolas" font-weight="bold" fill="#1F4E8C">写到哪</text>
+    <text x="836" y="632.75" font-size="15" font-weight="normal" fill="#4F6578">单文件写完立即验收，PASS 才进下一个。</text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 609.47 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">示例取自 README.md 与 Mall-Order / OrderServiceImpl.java 黄金样例，非虚构效果。</text>
+  </g>
+</svg>

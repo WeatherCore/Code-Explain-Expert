@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 01 / 为什么需要它</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">02 / 16</text>
+  </g>
+  <g id="problem-title" data-pptx-bounds="64 94 748.24 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">THE FIRST WEEK PROBLEM</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">770 个文件，0 张地图</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">真正拖慢接手的，不只是看不懂代码，而是不知道先读什么、读完没有。</text>
+  </g>
+  <g id="problem-number" data-pptx-bounds="54 220 540 335.6" font-style="normal" text-anchor="start">
+    <text x="54" y="396.8" font-size="208" font-family="Consolas" font-weight="bold" fill="#1F4E8C">770</text>
+    <text x="72" y="526.4" font-size="24" font-weight="bold" fill="#102A43">文件铺满屏幕，入口在哪里？</text>
+    <text x="72" y="549.3" font-size="18" font-weight="normal" fill="#4F6578">路径树只告诉你“有什么”，回答不了“为什么这样写”。</text>
+  </g>
+  <g id="problem-questions" data-pptx-bounds="647 228 469.72 329.7">
+    <circle cx="654" cy="271" r="7" fill="#1F4E8C" stroke="none" />
+    <text x="684" y="251.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">先读什么？</text>
+    <text x="684" y="285.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">入口、契约、核心编排，和可以最后翻的薄文件。</text>
+    <circle cx="654" cy="391" r="7" fill="#1F4E8C" stroke="none" />
+    <text x="684" y="371.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">为什么存在？</text>
+    <text x="684" y="405.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">业务约束、隐藏坑、跨文件契约，不只复述语法。</text>
+    <circle cx="654" cy="511" r="7" fill="#1F4E8C" stroke="none" />
+    <text x="684" y="491.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">还有多少没读？</text>
+    <text x="684" y="525.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="470">可勾选进度、估时与自检题，把“读完”变成可核<tspan x="684" dy="26.1" data-paragraph-join-space="0">对的事。</tspan></text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 429.8 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">“770 个文件”为 README 情景示例，不是客户实测平均值。</text>
+  </g>
+</svg>

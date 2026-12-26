@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 02 / 核心主张</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">03 / 16</text>
+  </g>
+  <g id="pillar-title" data-pptx-bounds="64 94 740.76 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">THREE PROMISES, ONE WORKFLOW</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">地图、批注、验收，一条完整链路</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">它把“读懂一个项目”拆成三件可以展示、可以检查、可以交付的事。</text>
+  </g>
+  <g id="pillar-book" data-pptx-bounds="63.25 237.25 409.5 305.5">
+    <rect x="64" y="238" width="408" height="304" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1.5" />
+    <rect x="64" y="238" width="14" height="304" fill="#1F4E8C" stroke="none" />
+    <text x="102" y="281.25" font-size="25" font-family="Cambria" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">先宏观，后微观</text>
+    <line x1="102" y1="312" x2="438" y2="312" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="102" y="344.45" font-size="17" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#4F6578">01 先画地图</text>
+    <text x="102" y="379.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43" data-pptx-reflow-width="332">骨架勘察 +<tspan x="102" dy="31.5" data-paragraph-join-space="1">STUDY_CHECKLIST</tspan></text>
+    <line x1="102" y1="438" x2="438" y2="438" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="102" y="472.45" font-size="17" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#4F6578">02 再看批注</text>
+    <text x="102" y="507" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43" data-pptx-reflow-width="332">按优先级分批精读，逐文件写成意<tspan x="102" dy="27" data-paragraph-join-space="0">图级注释</tspan></text>
+  </g>
+  <g id="pillar-one" data-pptx-bounds="529.5 238 667 371">
+    <text x="530" y="264.1" font-size="26" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">01</text>
+    <text x="590" y="265.2" font-size="32" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">先给地图</text>
+    <text x="590" y="305" font-size="20" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="590">先只扫类、方法签名、import 与依赖，拿到全局视野，<tspan x="590" dy="29" data-paragraph-join-space="0">再按优先级决定读什么。</tspan></text>
+    <line x1="530" y1="356" x2="1196" y2="356" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="530" y="398.1" font-size="26" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#8A5A12">02</text>
+    <text x="590" y="399.2" font-size="32" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">写批注，不写流水账</text>
+    <text x="590" y="439" font-size="20" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="590">每条注释回答“为什么存在、代价是什么、有什么坑”；<tspan x="590" dy="29" data-paragraph-join-space="0">读不懂就标待确认。</tspan></text>
+    <line x1="530" y1="490" x2="1196" y2="490" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="530" y="532.1" font-size="26" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#256B5A">03</text>
+    <text x="590" y="533.2" font-size="32" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">写完还能验</text>
+    <text x="590" y="573" font-size="20" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="590">清单 14 项结构检查，注释零逻辑改动比对与密度三门槛，<tspan x="590" dy="29" data-paragraph-join-space="0">FAIL 清零再交付。</tspan></text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 542.49 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">约束与验收口径来自 Code-Explain-Expert v4.0 目录内 SKILL.md 与引用规范。</text>
+  </g>
+</svg>

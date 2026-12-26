@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 09 / 注释验收</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">10 / 16</text>
+  </g>
+  <g id="threshold-title" data-pptx-bounds="64 94 631.64 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">DENSITY WITH A PASS MARK</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">注释密度，也有机器门槛</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">三个阈值都按单个文件判定；数字达标，才算这一文件完成。</text>
+  </g>
+  <g id="threshold-meters" data-pptx-bounds="64 248 534.52 314.4">
+    <text x="64" y="267.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">函数级注释覆盖</text>
+    <text x="520" y="270.95" font-size="27" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">100%</text>
+    <rect x="64" y="292" width="430" height="16" fill="#DDE5EC" stroke="none" />
+    <rect x="64" y="292" width="430" height="16" fill="#1F4E8C" stroke="none" />
+    <text x="64" y="332.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">函数声明有对应意图注释</text>
+    <text x="64" y="379.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">关键逻辑行覆盖</text>
+    <text x="520" y="382.95" font-size="27" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#256B5A">≥ 90%</text>
+    <rect x="64" y="404" width="430" height="16" fill="#DDE5EC" stroke="none" />
+    <rect x="64" y="404" width="387" height="16" fill="#256B5A" stroke="none" />
+    <text x="64" y="444.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">分支、外部调用、关键赋值、字段</text>
+    <text x="64" y="491.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">纯注释 / 代码行</text>
+    <text x="520" y="494.95" font-size="27" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#8A5A12">≥ 0.8</text>
+    <rect x="64" y="516" width="430" height="16" fill="#DDE5EC" stroke="none" />
+    <rect x="64" y="516" width="344" height="16" fill="#8A5A12" stroke="none" />
+    <text x="64" y="556.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">只计纯注释行；行尾注释计覆盖、不计比值</text>
+  </g>
+  <g id="threshold-diff" data-pptx-bounds="703.25 237.25 493.5 333.5">
+    <rect x="704" y="238" width="492" height="332" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1.5" />
+    <text x="734" y="279.55" font-size="23" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">逻辑零改动比对</text>
+    <text x="734" y="319.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="430">剥离注释，保留字符串字面量：SQL、URL、报<tspan x="734" dy="26.1" data-paragraph-join-space="0">错文案和常量都在比对内。</tspan></text>
+    <line x1="734" y1="386" x2="1164" y2="386" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="734" y="421.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="430">Python docstring 文案例外；其它语言 Javadoc<tspan x="734" dy="26.1" data-paragraph-join-space="1">按注释处理。</tspan></text>
+    <rect x="734" y="492" width="430" height="58" fill="#E4F1EB" stroke="#B9D7C8" stroke-width="1" />
+    <text x="949" y="527.75" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#256B5A">同长度字符串改动也能检出</text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 497.51 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">默认阈值可在 CLI 覆盖；密度与关键行识别是启发式，需人工复核豁免项。</text>
+  </g>
+</svg>

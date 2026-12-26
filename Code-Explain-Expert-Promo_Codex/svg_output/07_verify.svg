@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 06 / 机器验收</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">07 / 16</text>
+  </g>
+  <g id="verify-title" data-pptx-bounds="64 94 958.51 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">MACHINE-CHECKED MAP</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">全量不遗漏，不靠自觉</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">一份清单的数藏在四个地方。verify_checklist.py 把它们放在一起对账，FAIL 清零才交付。</text>
+  </g>
+  <g id="verify-stamp" data-pptx-bounds="53.4 258.75 269.2 351.25">
+    <circle cx="188" cy="372" r="112" fill="#E6EEF7" stroke="#1F4E8C" stroke-width="2.5" />
+    <circle cx="188" cy="372" r="92" fill="none" stroke="#8CAED4" stroke-width="1.5" />
+    <text x="188" y="368.5" font-size="50" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">14 / 14</text>
+    <text x="188" y="412.4" font-size="24" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">PASS</text>
+    <text x="188" y="578.45" font-size="17" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">黄金清单 75 条 → 14 项 PASS</text>
+    <text x="188" y="604.75" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">用 75 路径等价骨架复现</text>
+  </g>
+  <g id="verify-checks" data-pptx-bounds="411.5 234 785 350.6">
+    <text x="412" y="252.15" font-size="19" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">C2</text>
+    <text x="526" y="253.55" font-size="23" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">全量覆盖</text>
+    <text x="526" y="282.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">骨架或 project-root 里的源文件，一个都不能少</text>
+    <line x1="412" y1="296" x2="1196" y2="296" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="412" y="326.15" font-size="19" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">C4–C8</text>
+    <text x="526" y="327.55" font-size="23" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">四处数字对账</text>
+    <text x="526" y="356.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">步标题 / 时间表 / 附录 B / 头部总数</text>
+    <line x1="412" y1="370" x2="1196" y2="370" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="412" y="400.15" font-size="19" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">C9–C12</text>
+    <text x="526" y="401.55" font-size="23" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">结构守卫</text>
+    <text x="526" y="430.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">自检题 / 三条路径 / 范围过滤 / 第 0 步四节</text>
+    <line x1="412" y1="444" x2="1196" y2="444" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="412" y="474.15" font-size="19" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">C1 / C3</text>
+    <text x="526" y="475.55" font-size="23" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">格式与去重</text>
+    <text x="526" y="504.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">可点击路径、层标记、禁止绝对路径与重复条目</text>
+    <line x1="412" y1="518" x2="1196" y2="518" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="412" y="548.15" font-size="19" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">C13–C14</text>
+    <text x="526" y="549.55" font-size="23" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">声明与附录</text>
+    <text x="526" y="578.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">头部三行声明 + 配置与数据文件章节</text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 504.56 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">只查结构、覆盖与数字一致性；不判断说明文笔、分级合理性或自检题质量。</text>
+  </g>
+</svg>

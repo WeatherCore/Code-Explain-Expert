@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 10 / 客户项目保护</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">11 / 16</text>
+  </g>
+  <g id="safety-title" data-pptx-bounds="64 94 722.92 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">SIX RED LINES</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">六条安全红线，把边界写进流程</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">写入前先确认；git 只读；中间产物不落客户仓库；回滚由用户主导。</text>
+  </g>
+  <g id="safety-gates" data-pptx-bounds="0 0 1280 492.5">
+    <rect x="64" y="228" width="1152" height="50" fill="#F4E8D4" stroke="#E1C99C" stroke-width="1" />
+    <text x="86" y="260.5" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">客户仓库边界：写入前确认 · 只读 git · 中间产物隔离 · 不主动上传 · 用户主导备份与回滚</text>
+    <rect x="64" y="302" width="552" height="86" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="64" y="302" width="6" height="86" fill="#8A5A12" stroke="none" />
+    <rect x="80" y="323" width="50" height="44" fill="#F4E8D4" stroke="none" />
+    <text x="80" y="351.75" font-size="18" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#8A5A12">01</text>
+    <text x="0" y="18.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">git 只读</text>
+    <text x="0" y="54.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">commit / push / add / reset 等一律禁止</text>
+    <rect x="64" y="406" width="552" height="86" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="64" y="406" width="6" height="86" fill="#1F4E8C" stroke="none" />
+    <rect x="80" y="427" width="50" height="44" fill="#E6EEF7" stroke="none" />
+    <text x="80" y="455.75" font-size="18" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">02</text>
+    <text x="0" y="18.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">中间产物隔离</text>
+    <text x="0" y="54.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">默认写入 .work/&lt;task-id&gt;/，不落客户仓库</text>
+    <rect x="648" y="302" width="552" height="86" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="648" y="302" width="6" height="86" fill="#1F4E8C" stroke="none" />
+    <rect x="664" y="323" width="50" height="44" fill="#E6EEF7" stroke="none" />
+    <text x="664" y="351.75" font-size="18" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">03</text>
+    <text x="0" y="18.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">不上传任何远端</text>
+    <text x="0" y="54.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">GitHub / GitLab / 网盘 / 对象存储都不碰</text>
+    <rect x="648" y="406" width="552" height="86" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="648" y="406" width="6" height="86" fill="#1F4E8C" stroke="none" />
+    <rect x="664" y="427" width="50" height="44" fill="#E6EEF7" stroke="none" />
+    <text x="664" y="455.75" font-size="18" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">04</text>
+    <text x="0" y="18.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">备份由用户决定</text>
+    <text x="0" y="54.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">只提醒自行备份，不替你做版本控制</text>
+    <rect x="1232" y="302" width="552" height="86" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="1232" y="302" width="6" height="86" fill="#1F4E8C" stroke="none" />
+    <rect x="1248" y="323" width="50" height="44" fill="#E6EEF7" stroke="none" />
+    <text x="1248" y="351.75" font-size="18" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">05</text>
+    <text x="0" y="18.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">回滚由用户主导</text>
+    <text x="0" y="54.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">只提示 checkout / restore，不代为执行</text>
+    <rect x="1232" y="406" width="552" height="86" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="1232" y="406" width="6" height="86" fill="#1F4E8C" stroke="none" />
+    <rect x="1248" y="427" width="50" height="44" fill="#E6EEF7" stroke="none" />
+    <text x="1248" y="455.75" font-size="18" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">06</text>
+    <text x="0" y="18.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">已有文档不覆盖</text>
+    <text x="0" y="54.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">除非用户明确要求重写，否则保持原样</text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 596.17 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">红线是执行流程与路径校验约束，不宣称 OS 级网络沙箱；中间产物默认写入 skill 目录。</text>
+  </g>
+</svg>

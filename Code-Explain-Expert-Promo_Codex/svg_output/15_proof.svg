@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 14 / 实测证据</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">15 / 16</text>
+  </g>
+  <g id="proof-title" data-pptx-bounds="64 94 756.84 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">WHAT WE ACTUALLY RAN</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">少说「应该可以」，多给可复现的证据</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">数字来自当前仓库实测；没有把历史口号当作今天的结果。</text>
+  </g>
+  <g id="proof-metrics" data-pptx-bounds="63.4 237.4 1123.2 167.2">
+    <rect x="64" y="238" width="264" height="166" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1.2" />
+    <rect x="64" y="238" width="264" height="5" fill="#1F4E8C" stroke="none" />
+    <text x="86" y="306.55" font-size="43" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">68</text>
+    <text x="86" y="351.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">测试函数</text>
+    <text x="86" y="379.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">pytest 实测通过</text>
+    <rect x="350" y="238" width="264" height="166" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1.2" />
+    <rect x="350" y="238" width="264" height="5" fill="#256B5A" stroke="none" />
+    <text x="372" y="306.55" font-size="43" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#256B5A">352</text>
+    <text x="372" y="351.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">断言检查</text>
+    <text x="372" y="379.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">7 套脚本全过</text>
+    <rect x="636" y="238" width="264" height="166" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1.2" />
+    <rect x="636" y="238" width="264" height="5" fill="#8A5A12" stroke="none" />
+    <text x="658" y="298.9" font-size="34" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#8A5A12">0 / 0 / 0</text>
+    <text x="658" y="351.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">结构审计</text>
+    <text x="658" y="379.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 / v4.1 报告</text>
+    <rect x="922" y="238" width="264" height="166" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1.2" />
+    <rect x="922" y="238" width="264" height="5" fill="#6B5CA5" stroke="none" />
+    <text x="944" y="306.55" font-size="43" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#6B5CA5">14 / 14</text>
+    <text x="944" y="351.85" font-size="21" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">清单检查</text>
+    <text x="944" y="379.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">黄金清单结构自洽</text>
+  </g>
+  <g id="proof-tests" data-pptx-bounds="64 438 585.56 189.6" font-size="18" font-style="normal" text-anchor="start">
+    <text x="64" y="453.3" font-family="Consolas" font-weight="bold" fill="#102A43">test_smoke.py</text>
+    <text x="396" y="453.3" font-family="Consolas" font-weight="bold" fill="#1F4E8C">44 断言</text>
+    <text x="516" y="453.3" font-weight="normal" fill="#4F6578">零污染生命周期</text>
+    <text x="64" y="481.3" font-family="Consolas" font-weight="bold" fill="#102A43">test_verify_checklist.py</text>
+    <text x="396" y="481.3" font-family="Consolas" font-weight="bold" fill="#256B5A">91 断言</text>
+    <text x="516" y="481.3" font-weight="normal" fill="#4F6578">14 项 + 变异</text>
+    <text x="64" y="509.3" font-family="Consolas" font-weight="bold" fill="#102A43">test_verify_annotations.py</text>
+    <text x="396" y="509.3" font-family="Consolas" font-weight="bold" fill="#1F4E8C">73 断言</text>
+    <text x="516" y="509.3" font-weight="normal" fill="#4F6578">字符串 / 密度</text>
+    <text x="64" y="537.3" font-family="Consolas" font-weight="bold" fill="#102A43">test_extract_skeleton_unit.py</text>
+    <text x="396" y="537.3" font-family="Consolas" font-weight="bold" fill="#256B5A">57 断言</text>
+    <text x="516" y="537.3" font-weight="normal" fill="#4F6578">AST / 路径</text>
+    <text x="64" y="565.3" font-family="Consolas" font-weight="bold" fill="#102A43">test_concurrent_isolation.py</text>
+    <text x="396" y="565.3" font-family="Consolas" font-weight="bold" fill="#1F4E8C">43 断言</text>
+    <text x="516" y="565.3" font-weight="normal" fill="#4F6578">并行 / 原子写</text>
+    <text x="64" y="593.3" font-family="Consolas" font-weight="bold" fill="#102A43">test_fetch_sources.py</text>
+    <text x="396" y="593.3" font-family="Consolas" font-weight="bold" fill="#256B5A">22 断言</text>
+    <text x="516" y="593.3" font-weight="normal" fill="#4F6578">取源 / 路径</text>
+    <text x="64" y="621.3" font-family="Consolas" font-weight="bold" fill="#102A43">test_bigfile_split.py</text>
+    <text x="396" y="621.3" font-family="Consolas" font-weight="bold" fill="#1F4E8C">22 断言</text>
+    <text x="516" y="621.3" font-weight="normal" fill="#4F6578">阈值 / overlap</text>
+  </g>
+  <g id="proof-note" data-pptx-bounds="919.5 437.5 277 175">
+    <rect x="920" y="438" width="276" height="174" fill="#E6EEF7" stroke="#C4D5E7" stroke-width="1" />
+    <text x="944" y="471.3" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">口径说明</text>
+    <text x="944" y="500.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#102A43" data-pptx-reflow-width="236">68 是 pytest 测试函数；<tspan x="944" dy="24.65" data-paragraph-join-space="0">352 是 7 套脚本里的断言</tspan><tspan x="944" dy="24.65" data-paragraph-join-space="0">通过数。</tspan></text>
+    <text x="944" y="574.75" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="228">14/14 用 75 路径等价骨<tspan x="944" dy="21" data-paragraph-join-space="0">架复现。</tspan></text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 615.65 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">运行命令：python -m pytest tests -q -p no:cacheprovider；断言数按测试脚本实测汇总。</text>
+  </g>
+</svg>

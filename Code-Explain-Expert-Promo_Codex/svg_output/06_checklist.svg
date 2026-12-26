@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 05 / 精读清单</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">06 / 16</text>
+  </g>
+  <g id="checklist-title" data-pptx-bounds="64 94 1035.38 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">THE STUDY CHECKLIST</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">一份清单，同时是地图和书签</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">STUDY_CHECKLIST.md 是唯一导航文档：第 0 步先给全局认知，后面逐文件打勾、估时、自测。</text>
+  </g>
+  <g id="checklist-doc" data-pptx-bounds="63.25 235.25 621.5 371.5">
+    <rect x="64" y="236" width="620" height="370" fill="#FFFFFF" stroke="#C6D3DF" stroke-width="1.5" />
+    <rect x="64" y="236" width="8" height="370" fill="#1F4E8C" stroke="none" />
+    <text x="98" y="269.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">STUDY_CHECKLIST.md</text>
+    <line x1="98" y1="286" x2="648" y2="286" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="98" y="319.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#8A5A12">第 0 步</text>
+    <text x="230" y="318.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">全局认知 · 四节缺一不可</text>
+    <text x="98" y="363.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">项目一句话 / 核心概念表 / 主链路 ≤8 站 / 项目字典表</text>
+    <line x1="98" y1="392" x2="648" y2="392" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="98" y="425.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">第 1–7 步</text>
+    <text x="230" y="424.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">全量逐文件 · 四层分级</text>
+    <text x="98" y="473.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">✓</text>
+    <text x="130" y="472.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#102A43">第 1 步 · 公共契约层（6 文件）</text>
+    <text x="98" y="505.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">✓</text>
+    <text x="130" y="504.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#102A43">第 2 步 · 登录与会话（11 文件）</text>
+    <text x="98" y="537.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#647486">□</text>
+    <text x="130" y="536.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">第 5 步 · 优惠券秒杀（17 文件）</text>
+    <text x="98" y="569.3" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#647486">□</text>
+    <text x="130" y="568.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">附录 B · 全量核对表（75 行）</text>
+  </g>
+  <g id="checklist-strategies" data-pptx-bounds="729.5 242 467 376.2">
+    <text x="730" y="260.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">三条精读路径</text>
+    <rect x="730" y="282" width="466" height="78" fill="#E6EEF7" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="730" y="282" width="5" height="78" fill="#1F4E8C" stroke="none" />
+    <text x="754" y="312.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">速览</text>
+    <text x="846" y="314.85" font-size="21" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">≈60%</text>
+    <text x="954" y="309.6" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#1F4E8C">面试前 3–4 天</text>
+    <text x="754" y="344.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">先抓核心 + 主链路</text>
+    <rect x="730" y="374" width="466" height="78" fill="#E4F1EB" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="730" y="374" width="5" height="78" fill="#256B5A" stroke="none" />
+    <text x="754" y="404.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">主线</text>
+    <text x="846" y="406.85" font-size="21" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#256B5A">100%</text>
+    <text x="954" y="401.6" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#256B5A">7–8 天 · 推荐</text>
+    <text x="754" y="436.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">核心、契约逐行精读</text>
+    <rect x="730" y="466" width="466" height="78" fill="#F4E8D4" stroke="#C6D3DF" stroke-width="1" />
+    <rect x="730" y="466" width="5" height="78" fill="#8A5A12" stroke="none" />
+    <text x="754" y="496.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">全量</text>
+    <text x="846" y="498.85" font-size="21" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#8A5A12">×1.8–2</text>
+    <text x="954" y="493.6" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#8A5A12">约 14 天</text>
+    <text x="754" y="528.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">配置、SQL、动手改造</text>
+    <text x="730" y="588.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="460">每个文件可打勾；每步 2–5 道自检题，核心文件答不出<tspan x="730" dy="24" data-paragraph-join-space="0">就回炉。</tspan></text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 693.47 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">示范数据来自修订版 STUDY_CHECKLIST.md：75 条源文件条目（73 Java + 2 Lua），约 17 小时。</text>
+  </g>
+</svg>

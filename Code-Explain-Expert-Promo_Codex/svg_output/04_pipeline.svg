@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F7F5EE" />
+  <g id="chrome" data-pptx-role="footer" data-pptx-bounds="63.5 32 1153 670.8">
+    <rect x="64" y="43" width="18" height="3" fill="#1F4E8C" stroke="none" />
+    <text x="92" y="43.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#4F6578">CODE-EXPLAIN-EXPERT / 03 / 工作流</text>
+    <line x1="64" y1="676" x2="1216" y2="676" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="697.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">v4.0 发布目录 · 现行文档标记 v4.1 内容</text>
+    <text x="1216" y="695.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#102A43">04 / 16</text>
+  </g>
+  <g id="flow-title" data-pptx-bounds="64 94 792.69 120.4" font-style="normal" text-anchor="start">
+    <text x="64" y="108.45" font-size="17" font-family="Consolas" letter-spacing="0.8" font-weight="bold" fill="#1F4E8C">FROM PROMPT TO VERIFIED OUTPUT</text>
+    <text x="64" y="161.7" font-size="42" font-weight="bold" fill="#102A43">一句话进来，五站走完</text>
+    <text x="66" y="206.7" font-size="22" font-weight="normal" fill="#4F6578">写入前先确认；清单先验收；注释每轮 1–2 个文件，PASS 才进入下一个。</text>
+  </g>
+  <g id="flow-track" data-pptx-bounds="35.71 238 1115.79 241.4">
+    <line x1="112" y1="360" x2="1150" y2="360" fill="none" stroke="#9BB0C4" stroke-width="3" stroke-opacity="1" />
+    <circle cx="128" cy="360" r="17" fill="#F4E8D4" stroke="#8A5A12" stroke-width="3" />
+    <circle cx="128" cy="360" r="6" fill="#8A5A12" stroke="none" />
+    <text x="128" y="252.45" font-size="17" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#8A5A12">Step 0</text>
+    <text x="128" y="290.4" font-size="24" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">写入确认</text>
+    <line x1="128" y1="326" x2="128" y2="342" fill="none" stroke="#8A5A12" stroke-width="2" stroke-opacity="1" />
+    <text x="128" y="417.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">待改清单 + 备份提醒<tspan x="128" dy="27.9" data-paragraph-soft-break="0" data-paragraph-line-break="1">等你说“可以开始”</tspan></text>
+    <circle cx="354" cy="360" r="17" fill="#E6EEF7" stroke="#1F4E8C" stroke-width="3" />
+    <circle cx="354" cy="360" r="6" fill="#1F4E8C" stroke="none" />
+    <text x="354" y="252.45" font-size="17" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">Step 1</text>
+    <text x="354" y="290.4" font-size="24" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">骨架勘察</text>
+    <line x1="354" y1="326" x2="354" y2="342" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-opacity="1" />
+    <text x="354" y="417.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">extract_skeleton<tspan x="354" dy="27.9" data-paragraph-soft-break="0" data-paragraph-line-break="1">全仓结构与依赖边</tspan></text>
+    <circle cx="580" cy="360" r="17" fill="#E6EEF7" stroke="#1F4E8C" stroke-width="3" />
+    <circle cx="580" cy="360" r="6" fill="#1F4E8C" stroke="none" />
+    <text x="580" y="252.45" font-size="17" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">Step 2</text>
+    <text x="580" y="290.4" font-size="24" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">精读清单</text>
+    <line x1="580" y1="326" x2="580" y2="342" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-opacity="1" />
+    <text x="580" y="417.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">STUDY_CHECKLIST<tspan x="580" dy="27.9" data-paragraph-soft-break="0" data-paragraph-line-break="1">14 项验收当关</tspan></text>
+    <circle cx="806" cy="360" r="17" fill="#E4F1EB" stroke="#256B5A" stroke-width="3" />
+    <circle cx="806" cy="360" r="6" fill="#256B5A" stroke="none" />
+    <text x="806" y="252.45" font-size="17" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#256B5A">Step 2b/2c</text>
+    <text x="806" y="290.4" font-size="24" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">可选门面</text>
+    <line x1="806" y1="326" x2="806" y2="342" fill="none" stroke="#256B5A" stroke-width="2" stroke-opacity="1" />
+    <text x="806" y="417.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578" data-pptx-reflow-width="200">README /<tspan x="806" dy="27.9" data-paragraph-join-space="1">Description</tspan><tspan x="806" dy="27.9" data-paragraph-soft-break="0" data-paragraph-line-break="1">按需生成，不擅自覆盖</tspan></text>
+    <circle cx="1032" cy="360" r="17" fill="#E6EEF7" stroke="#1F4E8C" stroke-width="3" />
+    <circle cx="1032" cy="360" r="6" fill="#1F4E8C" stroke="none" />
+    <text x="1032" y="252.45" font-size="17" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1F4E8C">Step 3</text>
+    <text x="1032" y="290.4" font-size="24" text-anchor="middle" font-weight="bold" font-style="normal" fill="#102A43">意图级注释</text>
+    <line x1="1032" y1="326" x2="1032" y2="342" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-opacity="1" />
+    <text x="1032" y="417.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#4F6578">按优先级分批读源码<tspan x="1032" dy="27.9" data-paragraph-soft-break="0" data-paragraph-line-break="1">写后逐文件验收</tspan></text>
+  </g>
+  <g id="flow-gates" data-pptx-bounds="63.5 573.5 1153 43.5">
+    <line x1="64" y1="574" x2="1216" y2="574" fill="none" stroke="#D6DEE6" stroke-width="1" stroke-opacity="1" />
+    <text x="64" y="610" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#102A43">写入前都有护栏</text>
+    <text x="360" y="608.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">先列待改文件与估算 → 提醒备份 → 等确认再动笔。</text>
+  </g>
+  <g id="source" data-pptx-role="footer" data-pptx-bounds="64 638 639.95 16.8">
+    <text x="64" y="649.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#4F6578">Step 2b/2c 为可选产物；已有 README / Description / STUDY_CHECKLIST 默认保持原样。</text>
+  </g>
+</svg>
