@@ -4,7 +4,7 @@
 覆盖：
 1. parse_checklist：条目解析（链接/纯文本/em dash/文档条目/步归属）、步标题数字与耗时提取、附录 B、时间表、附录 C
 2. 各检查项：C1 格式 / C2 覆盖 / C3 重复 / C4 步标题 / C5-C7 时间表 / C8 附录 B / C9 自检题 / C10 三条路径
-3. 端到端：黄金样例（samples/STUDY_CHECKLIST.md）在 fixtures 骨架上 10/10 PASS
+3. 端到端：黄金样例（samples/STUDY_CHECKLIST.md）在 fixtures 骨架上 14/14 PASS
 4. 变异测试：故意破坏每个关键数字，确认对应检查项能报 FAIL（防"永远 PASS"的假验收）
 
 跑法：
@@ -21,6 +21,7 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
+import extract_skeleton as es
 import verify_checklist as vc
 
 PYTHON = sys.executable
@@ -77,7 +78,8 @@ def build_checklist(
     lines = [
         "# 📚 Demo 项目逐文件精读清单（STUDY_CHECKLIST）",
         "",
-        f"> 本清单覆盖项目**全部 {head_total} 个源文件**（4 个 Java），配合 [ZHIDAO.md](ZHIDAO.md) 使用：ZHIDAO 是地图（讲机制），本清单是逐页书签（管进度）。",
+        f"> 本清单覆盖项目**全部 {head_total} 个源文件**（4 个 Java），自带第 0 步全局认知（项目一句话 + 核心概念表 + 主链路 + 项目字典表），无需另读导航文档。",
+        "> 分工定位：本清单是项目唯一的导航与进度文档。",
         "> 说明来源：功能说明基于骨架静态分析（出入度/依赖边）+ 类头注释推断，以源码类注释为最终准。",
         "",
         "## 一、使用说明",
@@ -109,14 +111,30 @@ def build_checklist(
         "",
         "### 1.4 路线骨架索引",
         "",
-        "| 步 | 目标 | 对应 ZHIDAO 章节 |",
+        "| 步 | 目标 | 对应本清单小节 |",
         "|---|---|---|",
-        "| 0 | 建立全局心智 | 第 1、2 章 |",
-        "| 1 | 认清契约 | 第 5 章 |",
+        "| 0 | 建立全局心智 | 第 0 步 §0.1–0.4 |",
+        "| 1 | 认清契约 | 第 1 步 |",
         "",
         "## 第 0 步：全局认知（纯文档，零代码门槛）",
         "",
-        "- [ ] · [ZHIDAO.md](ZHIDAO.md) 第 1 章「这个项目是干什么的」 — 建立项目观",
+        "- [ ] · [docs/architecture.md](docs/architecture.md) 第 1 章「这个项目是干什么的」 — 建立项目观",
+        "",
+        "### 0.1 项目一句话",
+        "Demo 项目是一个用于验收测试的精读清单样例。",
+        "",
+        "### 0.2 核心概念表",
+        "| 概念 | 一句话 | 本项目落点 |",
+        "|---|---|---|",
+        "| 示例概念 | 示例说明 | `a/One.java`（第 1 步） |",
+        "",
+        "### 0.3 主链路速览",
+        "① `a/One.java` → ② `b/Three.java`",
+        "",
+        "### 0.4 项目字典表",
+        "| key | 说明 |",
+        "|---|---|",
+        "| `demo:key:` | 示例 |",
         "",
         "**自检题**：",
         "1. 这个项目的主链路走哪几站？",
@@ -196,6 +214,10 @@ def run_checks(text: str, required: set[str], project_root: Path | None = None) 
     vc.check_appendix_b(items, meta, report)
     vc.check_selfcheck(steps, report)
     vc.check_appendix_c(meta, report)
+    vc.check_scope(items, None, None, report)
+    vc.check_step0_sections(steps, report)
+    vc.check_header_declarations(text, report)
+    vc.check_appendix_a(meta, report)
     vc.check_warnings(items, required, project_root, steps, report)
     return report
 
@@ -223,7 +245,7 @@ def test_parse_basic():
     check("第 1 步声明耗时 == 1.0 小时",
           steps[1].declared_hours == 1.0, str(steps[1].declared_hours))
     check("源文件条目 == 4", len([i for i in items if i.is_source]) == 4)
-    check("文档/配置条目被排除（ZHIDAO.md + pom.xml）",
+    check("文档/配置条目被排除（docs/architecture.md + pom.xml）",
           len([i for i in items if not i.is_source]) == 2,
           str([i.path for i in items if not i.is_source]))
     check("链接条目的说明被正确切出（em dash）",
@@ -244,7 +266,8 @@ def test_clean_passes():
     report = run_checks(build_checklist(), REQUIRED)
     fails = codes_with_level(report, vc.FAIL)
     check("无 FAIL", not fails, str(fails))
-    for code in ("C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"):
+    for code in ("C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10",
+                 "C11", "C12", "C13", "C14"):
         check(f"{code} PASS", code in codes_with_level(report, vc.PASS),
               str([r[0] for r in report.rows if r[1] == code]))
 
@@ -309,6 +332,21 @@ def test_mutation_detection():
     report = run_checks(text, REQUIRED)
     check("C10 缺全量路径 → FAIL", "C10" in codes_with_level(report, vc.FAIL))
 
+    # C12：第 0 步缺核心概念表
+    text = build_checklist().replace("### 0.2 核心概念表", "### 0.2 其他")
+    report = run_checks(text, REQUIRED)
+    check("C12 第 0 步缺核心概念表 → FAIL", "C12" in codes_with_level(report, vc.FAIL))
+
+    # C13：头部缺分工定位
+    text = build_checklist().replace("> 分工定位：本清单是项目唯一的导航与进度文档。\n", "")
+    report = run_checks(text, REQUIRED)
+    check("C13 缺分工定位 → FAIL", "C13" in codes_with_level(report, vc.FAIL))
+
+    # C14：附录 A 缺失
+    text = build_checklist().replace("## 附录 A：配置与数据文件\n", "")
+    report = run_checks(text, REQUIRED)
+    check("C14 缺附录 A → FAIL", "C14" in codes_with_level(report, vc.FAIL))
+
     # C1：缺说明
     text = build_checklist().replace(
         "- [ ] ⭐⭐ [a/One.java](a/One.java) — a/One.java 的机制说明：A → B，注意 X 是个坑",
@@ -344,7 +382,7 @@ def test_tier_marker_strictness():
 
 
 def test_sample_checklist_regression():
-    print("\n[6] 黄金样例回归 — samples/STUDY_CHECKLIST.md 应 10/10 PASS")
+    print("\n[6] 黄金样例回归 — samples/STUDY_CHECKLIST.md 应 14/14 PASS")
     if not SAMPLE.is_file():
         check("样例文件存在", False, str(SAMPLE))
         return
@@ -390,12 +428,12 @@ def test_cli_end_to_end():
             env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"},
         )
         check("合规清单退出码 0", r.returncode == 0, (r.stdout or "")[-600:] + (r.stderr or "")[-300:])
-        # 断言"零 FAIL"而不是写死 PASS 项数——检查项会随版本增加（C1..C11），
+        # 断言"零 FAIL"而不是写死 PASS 项数——检查项会随版本增加（C1..C14），
         # 写死数量会让新增检查时误报失败
         check("全部检查项无 FAIL",
               "0 FAIL" in r.stdout and "[FAIL]" not in r.stdout, (r.stdout or "")[-300:])
-        check("C1-C11 十一项都跑到",
-              all(f"[PASS] C{i}" in r.stdout for i in range(1, 12)),
+        check("C1-C14 十四项都跑到",
+              all(f"[PASS] C{i}" in r.stdout for i in range(1, 15)),
               (r.stdout or "")[-500:])
 
         # 破坏一个数字 → 退出码 1
@@ -443,12 +481,19 @@ def test_baseline_consistency():
         (root / ".github" / "hooks").mkdir(parents=True)
         (root / ".github" / "hooks" / "record.ps1").write_text("# hook\n", encoding="utf-8")
         (root / ".github" / "hooks" / "record.sh").write_text("# hook\n", encoding="utf-8")
+        (root / ".github" / "scripts").mkdir(parents=True)
+        (root / ".github" / "scripts" / "build.py").write_text("print(1)\n", encoding="utf-8")
 
         scanned = vc.scan_project_sources(root)
         check("源码扫描排除 .github 钩子脚本",
               not any(".github" in p for p in scanned), str(sorted(scanned)))
         check("源码扫描结果 == 清单的 4 个源文件",
               scanned == REQUIRED, str(sorted(scanned)))
+        check("SKIP_DIRS 与 extract_skeleton 一致", es.SKIP_DIRS == vc.SKIP_DIRS)
+        check("SOURCE_EXT 与 extract_skeleton 一致",
+              set(es.SOURCE_EXT) == set(vc.SOURCE_EXT))
+        check("骨架 walk_sources 也排除 .github 源码",
+              not any(".github" in p.as_posix() for p in es.walk_sources(root)))
 
         sk = tmp / "skeleton.json"
         sk.write_text(json.dumps({
@@ -570,13 +615,14 @@ def test_scope_filter():
 
 
 def _build_backend_checklist(paths: list[str]) -> str:
-    """构造一份"只有后端"的最小清单（C1-C10 全过，C11 用于范围断言）。"""
+    """构造一份"只有后端"的最小清单（C1-C14 全过，C11 用于范围断言）。"""
     n = len(paths)
     items = "\n".join(f"- [ ] ⭐ [{p}]({p}) — {p} 的机制说明：A → B，注意 X" for p in paths)
     rows = "\n".join(f"| {i+1} | {p.split('/')[-1]} | 1 |" for i, p in enumerate(paths))
     return f"""# 📚 Demo 逐文件精读清单（STUDY_CHECKLIST）
 
-> 本清单覆盖项目**全部 {n} 个源文件**（仅后端），配合 [ZHIDAO.md](ZHIDAO.md) 使用：ZHIDAO 是地图，本清单是逐页书签。
+> 本清单覆盖项目**全部 {n} 个源文件**（仅后端），自带第 0 步全局认知（项目一句话 + 核心概念表 + 主链路 + 项目字典表），无需另读导航文档。
+> 分工定位：本清单是项目唯一的导航与进度文档。
 > 说明来源：功能说明基于骨架静态分析 + 类头注释推断，以源码类注释为最终准。
 > **覆盖范围**：仅后端（`backend/`），前端（`frontend/`、`admin-ui/`）不在范围内。
 
@@ -606,14 +652,30 @@ def _build_backend_checklist(paths: list[str]) -> str:
 
 ### 1.4 路线骨架索引
 
-| 步 | 目标 | 对应 ZHIDAO 章节 |
+| 步 | 目标 | 对应本清单小节 |
 |---|---|---|
-| 0 | 建立全局心智 | 第 1、2 章 |
-| 1 | 认清后端主链路 | 第 5 章 |
+| 0 | 建立全局心智 | 第 0 步 §0.1–0.4 |
+| 1 | 认清后端主链路 | 第 1 步 |
 
 ## 第 0 步：全局认知（纯文档，零代码门槛）
 
-- [ ] · [ZHIDAO.md](ZHIDAO.md) 第 1 章「这个项目是干什么的」 — 建立项目观
+- [ ] · [docs/architecture.md](docs/architecture.md) 第 1 章「这个项目是干什么的」 — 建立项目观
+
+### 0.1 项目一句话
+Demo 后端项目是一个用于范围测试的精读清单样例。
+
+### 0.2 核心概念表
+| 概念 | 一句话 | 本项目落点 |
+|---|---|---|
+| 示例概念 | 示例说明 | `backend/src/main/java/com/demo/OrderService.java`（第 1 步） |
+
+### 0.3 主链路速览
+① `backend/src/main/java/com/demo/OrderController.java` → ② `backend/src/main/java/com/demo/OrderService.java`
+
+### 0.4 项目字典表
+| key | 说明 |
+|---|---|
+| `demo:key:` | 示例 |
 
 **自检题**：
 1. 后端主链路走哪几站？
