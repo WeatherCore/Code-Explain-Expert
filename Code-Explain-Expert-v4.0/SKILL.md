@@ -1,15 +1,15 @@
 ---
 name: code-explain-expert
-description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）、逐文件精读清单（STUDY_CHECKLIST.md）、README、Description（中英双版），再逐文件批量添加"逐行密度"的意图级代码注释（逻辑单元全覆盖：每个分支/外部调用/关键赋值/字段必注；函数级注释 100%，单文件密度门槛机器验收），让新人阅读陌生/自有项目像看带批注和地图的书。Use when the user asks to add intent-level line-by-line comments across a whole project. 触发场景：①"帮我通读这个项目，给所有核心业务模块加上中文业务注释"；②"帮我把 XX 包/模块下所有类深度注释一遍"；③"追踪 XX 接口从 Controller 到数据库的完整调用链并加注释"；④"帮我给这个项目写个 README"；⑤"帮我写个项目简介 / Description"；⑥"帮我列个逐文件精读清单 / 全量阅读顺序 / 不想跳过任何文件 / 项目太大不知道从哪开始读 / 想要一份能打勾的阅读进度表 / 清单就够了不用写导航文档（可用清单代替 ZHIDAO 独立交付）/ 清单只要后端不写前端（范围过滤）"。适用于存在标准项目结构（pom.xml / build.gradle / package.json / go.mod / pyproject.toml 等）的多文件工程，兼容 Java/Python/JS/TS/Go/Lua 等主流语言。不触发：单段代码讲解、代码重构、运行故障修复、无项目结构的单文件脚本。
+description: 通读大型项目源码，生成自带全局认知的逐文件精读清单（STUDY_CHECKLIST.md，14 项机器验收）、可选的 README、Description（中英双版），再逐文件批量添加"逐行密度"的意图级代码注释（逻辑单元全覆盖：每个分支/外部调用/关键赋值/字段必注；函数级注释 100%，单文件密度门槛机器验收；零改动校验含字符串字面量，Python docstring 除外），让新人阅读陌生/自有项目像看带批注和地图的书。Use when the user asks to add intent-level line-by-line comments across a whole project. 触发场景：①"帮我通读这个项目，给所有核心业务模块加上中文业务注释"；②"帮我把 XX 包/模块下所有类深度注释一遍"；③"追踪 XX 接口从 Controller 到数据库的完整调用链并加注释"；④"帮我给这个项目写个 README"；⑤"帮我写个项目简介 / Description"；⑥"帮我列个逐文件精读清单 / 全量阅读顺序 / 不想跳过任何文件 / 项目太大不知道从哪开始读 / 想要一份能打勾的阅读进度表 / 帮我理清项目结构、写个项目导航 / 清单只要后端不写前端（范围过滤）"。适用于存在标准项目结构（pom.xml / build.gradle / package.json / go.mod / pyproject.toml 等）的多文件工程，兼容 Java/Python/JS/TS/Go/Lua 等主流语言。不触发：单段代码讲解、代码重构、运行故障修复、无项目结构的单文件脚本。
 ---
 
 # Code Explain Expert
 
 ## Goal
-用「先宏观后微观」的方式让大模型完整理解项目后，产出①结构化导航文档 ZHIDAO.md（项目地图）、②可选的 README.md（项目门面）与 Description.md（中英双版项目名片）、③逐文件"逐行密度"意图级注释（代码批注：逻辑单元全覆盖——每个分支/外部调用/关键赋值/字段必注），把陌生项目变成可通读的"带批注实体书"。核心承诺：**只加注释，绝不改逻辑；注释密度有机器验收门槛（函数 100% / 关键逻辑行 ≥90% / 注释-代码比 ≥0.8，单文件判定），不达标不算完成；写入前必先告知用户待改清单并等确认**。
+用「先宏观后微观」的方式让大模型完整理解项目后，产出①自带全局认知的逐文件精读清单 STUDY_CHECKLIST.md（项目地图 + 逐页书签二合一）、②可选的 README.md（项目门面）与 Description.md（中英双版项目名片）、③逐文件"逐行密度"意图级注释（代码批注：逻辑单元全覆盖——每个分支/外部调用/关键赋值/字段必注），把陌生项目变成可通读的"带批注实体书"。核心承诺：**只加注释，绝不改逻辑；注释密度有机器验收门槛（函数 100% / 关键逻辑行 ≥90% / 注释-代码比 ≥0.8，单文件判定），不达标不算完成；写入前必先告知用户待改清单并等确认**。
 
 ## Workflow
-五阶段流水线，**Step 0 是写入前确认护栏，每次必做，先于一切写入**：
+流水线：**Step 0 是写入前确认护栏，每次必做，先于一切写入**：
 
 ### Step 0：写入前确认护栏（告知 + 跳过清单）
 - **写入前必须告知用户并等确认**（不替用户做备份决策）：
@@ -23,28 +23,11 @@ description: 通读大型项目源码，生成项目导航文档（ZHIDAO.md）�
 - 跑 `scripts/extract_skeleton.py --root <项目根> --task-id <task-id>`，提取全仓库骨架 JSON。**自动落盘到 skill 目录下 `.work/<task-id>/skeleton.json`**（不污染客户项目），LLM 用 Read 工具读取。
 - **绝不跳过此步直接读单个源码文件**——骨架 JSON 是后续决策的全局上下文。
 
-### Step 2：宏观导航（全量模式必需）
-- 基于 skeleton.json（Step 1 读进上下文的），按 `navigation-guide.md`（10 章黄金模板）生成 `ZHIDAO.md`，输出到**目标项目根目录**（这是用户要的产物，不是中间文件）。
-- 先输出给用户确认，再进入注释环节。
+### Step 2：逐文件精读清单 STUDY_CHECKLIST.md（全量模式默认产物，唯一导航文档）
 
-### Step 2b：README 生成（可选，用户要求时做）
-- 基于 skeleton.json + ZHIDAO.md（若已生成），按 `readme-guide.md`（黄金门面模板：居中头部+徽章、mermaid 架构图、emoji 章节头、编号快速开始、折叠收纳长内容，篇幅不设硬限制）生成或更新 `README.md`，输出到**目标项目根目录**；风格把握不准时对照 `samples/README/README1.md`（产品型）与 `samples/README/README2.md`（学习型）。
-- **已有 README 时绝不覆盖**（除非用户明确要求重写）；"更新/补全"模式保留原文，只补缺失章节，新增内容用 `<!-- CC: 新增 -->` 标记。
-- 用户没提 README 就不动——README 是用户的地盘，不请自来就是越权。
+**定位**：本清单同时承担「项目地图」与「逐页书签」两种职责——第 0 步的**自足版全局认知**（项目一句话 + 核心概念表 + 主链路编号链 + 项目字典表，四节缺一不可）承担导航职责，第 1…N 步给全量文件的 4 层分级与打勾进度。**不再单独生成其他导航文档。**
 
-### Step 2c：Description 生成（可选，用户要求时做）
-- 基于 skeleton.json + ZHIDAO.md（若已生成），按 `description-guide.md` 生成 `Description.md`（中英双版：中文版 ≤ 350 字符——GitHub About 硬约束，不设下限；英文版不设字数限制），输出到**目标项目根目录**。
-- **含金量段必填**：生成前先列 **5-8 个候选机制**（逐一注明每个机制解决了什么问题），再挑最值得写的写入——跳过"先列后挑"直接写，是标签堆砌与编造机制的源头。机制必须可追溯到 ZHIDAO.md 或源码（不编造），每个机制附带它解决的问题或增效，不可只写"是 X 系统，能做 Y"。
-- **已有 Description.md 时绝不覆盖**（除非用户明确要求重写）。
-- 用户没提 Description 就不动。
-
-### Step 2d：逐文件精读清单 STUDY_CHECKLIST.md（可选，学习者模式）
-
-**触发场景**：用户要"逐文件精读"/"全量阅读清单"/"不想跳过任何文件"/"全量阅读顺序"/被项目规模吓退需破除"庞大幻觉"时。
-
-**两种模式（先选模式，再动笔）**：
-- **并存模式**（默认）：ZHIDAO.md 讲机制做地图，STUDY_CHECKLIST 管进度做书签，清单第 0 步引用 ZHIDAO 章节。
-- **独立模式（checklist-only）**：用户明说"只要清单"/"清单代替导航文档"/"不用写 ZHIDAO"时走这条——**不生成 ZHIDAO.md**，改由清单第 0 步的**自足版全局认知**承担导航职责（项目一句话 + 核心概念表 + 主链路编号链 + 项目字典表，四节缺一不可）。既然没有 ZHIDAO 兜底，清单必须自己撑得住"零代码门槛起步"，否则就是缺斤少两。
+**触发场景**：用户要"逐文件精读"/"全量阅读清单"/"不想跳过任何文件"/"全量阅读顺序"/"项目导航/项目地图"/被项目规模吓退需破除"庞大幻觉"时；全量填充模式（场景 A）默认在注释前生成。
 
 **范围（前后端分离项目必读）**：用户说"我只需要后端 / 别写前端 / 后端就行"时，清单**只覆盖后端**。范围必须做进脚本而不是只写在文档里——否则骨架按全仓收文件、清单只写后端，C2 会把一份完全正确的后端清单判成"漏 N 个文件"：
 
@@ -58,19 +41,25 @@ python scripts/extract_skeleton.py --root <项目根> --task-id <task-id> --excl
 
 **头部必须声明范围**：`> **覆盖范围**：仅后端（backend/）；前端（frontend/、admin-ui/）不在本清单范围内。`——读者打开清单第一件事是确认"我要读的东西在不在里面"，不声明会被误读成"这项目只有这些文件"。C11 检查守住这条承诺：声明了范围却混入范围外文件 → FAIL。边界诚实说明：`.vue` 这类模板本就不在源码扩展名表内（不收也不算漏），但同目录的 `.ts/.js` 会被算进范围，需 `--exclude` 明确排除（详见 guide §1.5）。
 
-**输入**：skeleton.json 的 `files[]`（全量文件路径）+ `dependency_links`（拓扑排序）+ `quick_start_files`（入口→中间→核心）+ ZHIDAO.md（仅并存模式，复用其路线骨架与模块职责表）。
+**输入**：skeleton.json 的 `files[]`（全量文件路径）+ `dependency_links`（拓扑排序）+ `quick_start_files`（入口→中间→核心）。第 0 步主链路速览与路线骨架索引**直接引用 `quick_start_files`**（数据驱动，不凭感觉）。
 
-**输出**：`STUDY_CHECKLIST.md` 到**目标项目根目录**。已有则绝不覆盖（除非用户明确要求重写）。
+**输出**：`STUDY_CHECKLIST.md` 到**目标项目根目录**。已有则绝不覆盖（除非用户明确要求重写）。生成后先输出给用户确认，再进入注释环节（Step 3）。
 
-**唯一权威规范**：先读 `references/study-checklist-guide.md`（15 节：价值主张 / 两种模式 / **范围过滤** / 七板块骨架 / 四层判据 / 排序算法 / 自检题设计 / 数字口径 / 机器验收 / 大项目分批 / 反例清单），笔法把握不准时对照 `samples/STUDY_CHECKLIST.md`（75 文件 Java 项目黄金样例，`verify_checklist.py` 实测 11/11 PASS）。
+**第 0 步自足版全局认知（四节缺一不可，详见 guide §5）**：
+- 项目一句话（是什么 + 技术栈一行 + 会反复遇到的术语）
+- 核心概念表（6–10 个概念，每个必须落到具体文件）
+- 主链路速览（1–3 条编号链，每条 ≤ 8 站）
+- 项目字典表（Redis key / 错误码 / 状态枚举等，有则必写）
 
-**七板块结构（顺序不可乱）**：头部三行声明（覆盖范围/分工定位/说明来源）→ 一、使用说明（4 层分级表 + 勾选规则 + 时间估算总表 + 路线骨架索引）→ 第 0 步全局认知 → 第 1…N 步模块清单（每步：一句导语 + 逐文件条目 + 自检题）→ 附录 A 配置与数据文件 → 附录 B 全量核对表（`<details>` 折叠，编号 1..N）→ 附录 C 三条精读路径。
+**唯一权威规范**：先读 `references/study-checklist-guide.md`（价值主张 / 唯一形态（自带全局认知）/ **范围过滤** / 七板块骨架 / 四层判据 / 排序算法 / 自检题设计 / 数字口径 / 机器验收 / 大项目分批 / 反例清单）；笔法/结构参考 `samples/STUDY_CHECKLIST.original.md`（用户认可的原始黄金案例，原样保留；历史 ZHIDAO 引用与 3 个旧校验点不要照抄）；机器验收基准 `samples/STUDY_CHECKLIST.md`（修订版，14/14 PASS）。
+
+**七板块结构（顺序不可乱）**：头部三行声明（覆盖范围/分工定位/说明来源）→ 一、使用说明（4 层分级表 + 勾选规则 + 时间估算总表 + 路线骨架索引）→ 第 0 步全局认知（自足版四节）→ 第 1…N 步模块清单（每步：一句导语 + 逐文件条目 + 自检题）→ 附录 A 配置与数据文件 → 附录 B 全量核对表（`<details>` 折叠，编号 1..N）→ 附录 C 三条精读路径。
 
 **4 层分级判据**（每文件前标注；判据落地口径见 guide §4.1）：
 
 | 标记 | 层级 | 判据 | 读法 | 单文件耗时 |
 |---|---|---|---|---|
-| ⭐⭐ | 必读·核心 | 含核心业务逻辑/并发机制/编排中心（秒杀编排、缓存模板、MQ 消费、状态机、分布式锁、Lua 原子脚本） | 逐行精读 | 30–60 分钟 |
+| ⭐⭐ | 必读·核心 | 含核心业务逻辑/并发机制/编排中心（秒杀编排、缓存模板、MQ 消费、状态机、分布式锁、Lua 原子脚本） | 逐行精读 + 对照第 0 步核心概念表 | 30–60 分钟 |
 | ⭐ | 必读 | 入口/契约/机制文件（Controller、拦截器、启动类、配置中心、Lua、全局异常） | 逐行精读 | 15–30 分钟 |
 | · | 选读 | 含业务逻辑但非核心（辅助 Service、工具类、上传、加解密） | 读类头注释+关键方法 | 5–15 分钟 |
 | ○ | 薄文件 | 方法名自解释（PO/DTO/VO/Enum/Mapper 接口/空壳实现/常量类/XML） | 读类注释一句话 | 1–3 分钟 |
@@ -92,13 +81,22 @@ python scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md \
     --skeleton .work/<task-id>/skeleton.json --project-root <项目根>
 ```
 
-11 项检查：C1 行格式 / C2 全量覆盖（核心承诺）/ C3 重复条目 / C4 步标题文件数 / C5 时间表逐行对账 / C6 合计与总数 / C7 耗时合计 / C8 附录 B 编号与一一对应 / C9 每步自检题 / C10 附录 C 三条路径 / C11 条目不得越出声明范围；W1 覆盖外条目 / W2 死链 / W3 结构异常 / **W4 路径大小写与磁盘不一致（FAIL 级）**。WARN 需在交付报告中逐条说明理由。
+14 项检查：C1 行格式 / C2 全量覆盖（核心承诺）/ C3 重复条目 / C4 步标题文件数 / C5 时间表逐行对账 / C6 合计与总数 / C7 耗时合计 / C8 附录 B 编号与一一对应 / C9 每步自检题 / C10 附录 C 三条路径 / C11 条目不得越出声明范围 / C12 第 0 步四节 / C13 头部三行声明 / C14 附录 A；W1 覆盖外条目 / W2 死链 / W3 结构异常 / **W4 路径大小写与磁盘不一致（FAIL 级）**。WARN 需在交付报告中逐条说明理由。
 
 **能传 `--project-root` 就一定要传**：不传只能靠骨架做覆盖判定，拿不到 W2 / W4。而 W4 抓的正是 `unLock.lua` / `unlock.lua` 这类「Windows 能跑、Linux 部署 ClassPathResource 找不到」的路径错误。C2 若发现缺文件与多条目成对（仅大小写不同），会直接提示疑似清单路径写错——那就去改路径，别去补文件。
 
 **大项目分批**（`total_files > 200`）：先做一个模块的**完整清单**作格式样板让用户验收（选必读最多的模块，最能暴露分级是否合理），认可后再铺全量——一次写 300 行发现格式不对要重做，代价远高于一次样板确认。
 
-**与 ZHIDAO 第 5 章的分工**：ZHIDAO 第 5 章给"10 步路线 + 必读 N 个"（速览用，给 AI 注释时定位优先级，允许跳过薄文件）；STUDY_CHECKLIST 给"全量 4 层 + 每文件打勾"（精读用，给学习者逐个推进，**不允许遗漏**）。并存时两者互补——ZHIDAO 是地图，STUDY_CHECKLIST 是逐页书签；独立模式下清单同时承担两者职责。
+### Step 2b：README 生成（可选，用户要求时做）
+- 基于 skeleton.json + STUDY_CHECKLIST.md（若已生成），按 `readme-guide.md`（黄金门面模板：居中头部+徽章、mermaid 架构图、emoji 章节头、编号快速开始、折叠收纳长内容，篇幅不设硬限制）生成或更新 `README.md`，输出到**目标项目根目录**；风格把握不准时对照 `samples/README/README1.md`（产品型）与 `samples/README/README2.md`（学习型）。
+- **已有 README 时绝不覆盖**（除非用户明确要求重写）；"更新/补全"模式保留原文，只补缺失章节，新增内容用 `<!-- CC: 新增 -->` 标记。
+- 用户没提 README 就不动——README 是用户的地盘，不请自来就是越权。
+
+### Step 2c：Description 生成（可选，用户要求时做）
+- 基于 skeleton.json + STUDY_CHECKLIST.md（若已生成），按 `description-guide.md` 生成 `Description.md`（中英双版：中文版 ≤ 350 字符——GitHub About 硬约束，不设下限；英文版不设字数限制），输出到**目标项目根目录**。
+- **含金量段必填**：生成前先列 **5-8 个候选机制**（逐一注明每个机制解决了什么问题），再挑最值得写的写入——跳过"先列后挑"直接写，是标签堆砌与编造机制的源头。机制必须可追溯到 STUDY_CHECKLIST.md 第 0 步或源码（不编造），每个机制附带它解决的问题或增效，不可只写"是 X 系统，能做 Y"。
+- **已有 Description.md 时绝不覆盖**（除非用户明确要求重写）。
+- 用户没提 Description 就不动。
 
 ### Step 3：精准注释（核心循环，v4.1 逐行密度）
 - 用 skeleton.json（`.work/<task-id>/skeleton.json`）作全局上下文决策优先级 → `scripts/fetch_sources.py --root <项目根> --task-id <task-id> --files <逗号分隔路径>` 按优先级分批捞取完整源码。**自动落盘到 `.work/<task-id>/batch.txt`**，LLM 用 Read 工具读取 → 逐文件生成注释并写回。
@@ -124,28 +122,27 @@ python scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md \
 
 ## Decision Tree
 - **模式选择**（先分类再行动）：
-  - 全量填充（场景 A）→ Step 0→1→2→（2b 可选）→3 全跑，按模块分批（每轮 1-2 文件）
-  - 定向攻坚（场景 B）→ `extract_skeleton.py --root <项目根> --task-id <task-id> --path <目标目录>`，跳过全仓导航，直接 Step 3
+  - 全量填充（场景 A）→ Step 0→1→2→（2b/2c 可选）→3 全跑，按模块分批（每轮 1-2 文件）
+  - 定向攻坚（场景 B）→ `extract_skeleton.py --root <项目根> --task-id <task-id> --path <目标目录>`，跳过全仓清单，直接 Step 3
   - 链路追踪（场景 C）→ 先 `extract_skeleton.py`，从 skeleton.json 的 `dependency_links` 沿调用链追踪，仅注释链路节点文件
   - README 生成（场景 D）→ 先 `extract_skeleton.py`，基于 skeleton.json 按 `readme-guide.md` 生成/更新 README.md（黄金门面模板：徽章+mermaid+emoji 章节+折叠，篇幅不设硬限制；已有 README 绝不覆盖，除非用户要求重写）
-  - Description 生成（场景 E）→ 先 `extract_skeleton.py`，基于 skeleton.json + ZHIDAO.md（若已生成）按 `description-guide.md` 生成 Description.md（中文版 ≤ 350 字符不设下限、英文版不设限 + **含金量段必填**：先列 5-8 个候选机制再挑选，每个机制附带解决的问题或增效，已有绝不覆盖）
-  - 逐文件精读清单生成（场景 F）→ 先 `extract_skeleton.py`，基于 skeleton.json 的 `files[]`/`dependency_links`/`quick_start_files` + ZHIDAO.md（仅并存模式）按 **Step 2d** 生成 `STUDY_CHECKLIST.md`：先读 `references/study-checklist-guide.md`，七板块结构 + 全量文件 4 层分级 ⭐⭐/⭐/·/○/T + 每文件 checkbox + 一句功能说明 + 拓扑排序 + 三条精读路径 + 每步自检题；写完**必须**跑 `scripts/verify_checklist.py`（10 项机器验收，FAIL 清零才交付）。大项目 >200 文件先做单模块样板验收再铺全量
-  - 只要清单、不要导航文档（场景 F'，独立模式）→ 同上但**跳过 Step 2 的 ZHIDAO 生成**，改由清单第 0 步的**自足版全局认知**（项目一句话 + 核心概念表 + 主链路编号链 + 项目字典表，四节缺一不可）承担导航职责，交付时说明"本清单已内联全局认知，无需另生成 ZHIDAO"
+  - Description 生成（场景 E）→ 先 `extract_skeleton.py`，基于 skeleton.json + STUDY_CHECKLIST.md（若已生成）按 `description-guide.md` 生成 Description.md（中文版 ≤ 350 字符不设下限、英文版不设限 + **含金量段必填**：先列 5-8 个候选机制再挑选，每个机制附带解决的问题或增效，已有绝不覆盖）
+  - 逐文件精读清单生成（场景 F）→ 先 `extract_skeleton.py`，基于 skeleton.json 的 `files[]`/`dependency_links`/`quick_start_files` 按 **Step 2** 生成 `STUDY_CHECKLIST.md`：先读 `references/study-checklist-guide.md`，七板块结构 + 第 0 步自足版全局认知（项目一句话/核心概念表/主链路/项目字典表）+ 全量文件 4 层分级 ⭐⭐/⭐/·/○/T + 每文件 checkbox + 一句功能说明 + 拓扑排序 + 三条精读路径 + 每步自检题；写完**必须**跑 `scripts/verify_checklist.py`（14 项机器验收，FAIL 清零才交付）。大项目 >200 文件先做单模块样板验收再铺全量
 - **优先级决策**（用 skeleton.json 字段）：
   - 出度高的文件（Controller/入口）→ 先注释，读者先看到入口
   - 入度高的文件（Service/Domain）→ 核心业务，优先
   - `existing_Explain_ratio < 0.1` 的文件 → 注释真空区，优先
   - 跳过：配置文件、文档、静态资源、测试（脚本已过滤）
 - **语言分支**：Java / Python / JS / TS / Go → 读 `language-adaptation.md` 对应章节
-- **导航文档**：生成 ZHIDAO.md 前读 `navigation-guide.md`（唯一权威：10 章黄金模板 + 风格特征 + 快速上手 3 文件 + 验收清单）；第 5 章"阅读顺序建议"与第 9 章学习路线起点**直接引用 skeleton.json 的 `quick_start_files` 字段**（入口→中间→核心，数据驱动，不凭感觉）
+- **精读清单**：生成 STUDY_CHECKLIST.md 前读 `study-checklist-guide.md`（唯一权威：第 0 步自足版全局认知 + 七板块模板 + 四层判据 + 机器验收）；第 0 步主链路速览与路线骨架索引**直接引用 skeleton.json 的 `quick_start_files` 字段**（入口→中间→核心，数据驱动，不凭感觉）
 - **README**：生成 README.md 前读 `readme-guide.md`（黄金门面模板 + 两类场景 + 三产物定位区别 + 已有 README 绝不覆盖策略），风格对照 `samples/README/`
 - **Description**：生成 Description.md 前读 `description-guide.md`（中文版 ≤ 350 字符不设下限、英文版不设限 + **含金量段必填**：先列 5-8 个候选机制再挑选，每个机制附带解决的问题或增效 + 3-4 句灵活结构 + 描述正文纯文本无 markdown），风格按项目类型对照四套样例 `samples/Description/`：`Description1.md`（12306：高并发业务型，含金量在机制清单密度）、`Description2.md`（格物：Agent 编排型，含金量在编排与稳定性）、`Description3.md`（Code Explain Expert：工程约束型，含金量在工程承诺）、`Description4.md`（Code-Probe：小而美工具型，含金量在机制自带效果尾巴）
-- **注释风格**：生成注释前读 `comment-style-guide.md`（唯一权威：v4.1 逐行密度 + 逻辑单元全覆盖判据 + 豁免清单 + 正反例速查 + 防编造规则）；密度标杆对照 `samples/Mall-Order/service/impl/OrderServiceImpl.java`（Java 业务型，三门槛全过的示范），风格对照 `samples/Gewu-Deep-Research/`（Agent 编排型）、`samples/Code-Probe/`（Python 业务型）与 `samples/Mall-Order/` 其余文件（接口与实现注释分工），导航文档对照 `samples/ZHIDAO.md`
+- **注释风格**：生成注释前读 `comment-style-guide.md`（唯一权威：v4.1 逐行密度 + 逻辑单元全覆盖判据 + 豁免清单 + 正反例速查 + 防编造规则）；密度标杆对照 `samples/Mall-Order/service/impl/OrderServiceImpl.java`（Java 业务型，三门槛全过的示范），风格对照 `samples/Gewu-Deep-Research/`（Agent 编排型）、`samples/Code-Probe/`（Python 业务型）与 `samples/Mall-Order/` 其余文件（接口与实现注释分工）；精读清单对照 `samples/STUDY_CHECKLIST.md`
 - **超大项目**（skeleton.json `total_files > 50` 或源码总量 > 1MB）→ 读 `orchestration-guide.md` 的批处理策略，分阶段执行，每轮只处理 1-2 个文件
 - **大文件**（单文件 > 500 行）→ 跑 `scripts/bigfile_split.py --task-id <task-id>` 切块，逐块一遍到位注释（类/方法/行级同遍写全）
 - **流水线失败** → 查 `orchestration-guide.md` 末尾"失败排查表"
 - **注释自检**（每个文件写完立即跑，Step 3 必经关卡）：`scripts/verify_annotations.py --git-root <项目根>`（git 仓库）或 `--original <原文件> --annotated <注释后文件>`（非 git 仓库）或 `--density <文件>`（仅密度）——验证①只加注释未改逻辑，②密度三门槛（函数级 100%、关键逻辑行 ≥90%、注释/代码比 ≥0.8，单文件判定）。逻辑改动 FAIL 立即停止并提示用户回滚（只提示 `git checkout -- <files>` / `git restore <files>`，skill 绝不执行 git 写命令）；密度 FAIL 按未覆盖行号补注复检，PASS 才进入下一个文件
-- **精读清单自检**（Step 2d 交付前必经关卡）：`scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md --skeleton .work/<task-id>/skeleton.json --project-root <项目根>`——11 项检查（C1 行格式 / C2 全量覆盖 / C3 重复条目 / C4 步标题文件数 / C5 时间表逐行 / C6 合计与总数 / C7 耗时 / C8 附录 B 编号与对应 / C9 自检题 / C10 三条路径 / C11 范围守卫）。**FAIL 必须清零才交付**（全量覆盖与数字自洽是本产物的核心承诺，不达标等于交了一份错地图）；WARN（W1 覆盖外条目 / W2 死链 / W3 结构异常）需在交付报告中逐条说明理由
+- **精读清单自检**（Step 2 交付前必经关卡）：`scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md --skeleton .work/<task-id>/skeleton.json --project-root <项目根>`——14 项检查（C1 行格式 / C2 全量覆盖 / C3 重复条目 / C4 步标题文件数 / C5 时间表逐行 / C6 合计与总数 / C7 耗时 / C8 附录 B 编号与对应 / C9 自检题 / C10 三条路径 / C11 范围守卫 / C12 第 0 步四节 / C13 头部三行声明 / C14 附录 A）。**FAIL 必须清零才交付**（全量覆盖与数字自洽是本产物的核心承诺，不达标等于交了一份错地图）；WARN（W1 覆盖外条目 / W2 死链 / W3 结构异常）需在交付报告中逐条说明理由
 
 ## Constraints
 红线规则（不可违反）：
@@ -158,11 +155,11 @@ python scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md \
 
 **注释质量红线**：
 - **批量写回前向用户确认**：告知将修改的文件清单与风险；用户未确认不得批量写。本 skill 默认直接写入源文件，因此确认环节不可省。
-- **只加注释，永不修改业务逻辑代码**；发现疑似 bug 只写注释标注（如 `// [注意] 潜在NPE：...`），禁止顺手修复。
+- **只加注释，永不修改业务逻辑代码**；字符串字面量内容也属于被校验范围（Python docstring 除外），发现疑似 bug 只写注释标注（如 `// [注意] 潜在NPE：...`），禁止顺手修复。
 - **不覆盖已有有效注释**：原文件已存在的注释（含 TODO、说明性注释、英文 docstring）一律保留；`extract_skeleton.py` 输出的 `existing_Explain_ratio` 用于判断是否需要补充。已有注释质量差时保留原文，下方追加意图级注释并用 `[补充]` 前缀标注。
 - **不编造**：遇到读不懂的代码，注释写 `// 待确认：此处逻辑疑似 X，但未找到对应业务文档，需与负责人核实`，而非臆测业务意图。
 - **业务意图优先 + 逻辑单元全覆盖（v4.1 逐行密度）**：每个 if/循环分支、每次外部调用（RPC/HTTP/DB/MQ）、每个有业务含义的赋值、每个字段必须有注释；行级注释解释"为什么存在、扮演什么角色、隐藏约束或后果"，允许"复述+意图"混合，**禁止纯复述**（如 `// 调用 pay`）。豁免清单（不注不算偷工）：getter/setter 与 Lombok 生成物、纯转发赋值/return、日志行、纯语法行（import/单独右括号/链式中间行）；DTO 字段用一行短注。
-- **先宏观后微观**：必须先生成/确认 ZHIDAO.md，再开始逐文件注释；未生成导航文档不得直接进入注释环节（定向攻坚模式除外，但需先说明目标模块在项目中的位置）。
+- **先宏观后微观**：全量模式必须先完成 Step 2 的 STUDY_CHECKLIST.md（至少第 0 步自足版全局认知），再开始逐文件注释；定向攻坚模式除外，但需先说明目标模块在项目中的位置。不再单独生成其他导航文档。
 - **跳过非源码文件**：配置文件、文档、静态资源、测试代码、构建产物一律不加注释（识别逻辑内置在 `extract_skeleton.py`）。
 - **上下文预算**：每轮注释最多 1-2 个文件（大文件单文件单轮），防止信息过载导致注释质量与密度双降；超大项目分阶段执行并报告进度。
 - **密度不达标不算完成**：`verify_annotations.py` 密度三门槛（函数级 100%、关键逻辑行 ≥90%、注释/代码比 ≥0.8）单文件判定，FAIL 必须补注复检；豁免清单内的误报由 LLM 复核放行并说明理由。
@@ -171,20 +168,19 @@ python scripts/verify_checklist.py --checklist <项目根>/STUDY_CHECKLIST.md \
 ## Validation
 - **Step 0 后**：已向用户告知待写入文件清单与"请自行备份"提醒，用户已确认（**不验证任何备份产物**——备份是用户的事，skill 不创建也不依赖）
 - **Step 1 后**：`extract_skeleton.py` 退出码 0，skeleton.json 可解析，`total_files > 0`，`files[]` 不含测试/构建产物路径
-- **Step 2 后**：ZHIDAO.md 含核心章节（第 1/3/4/5/9 章不可省），且按 `navigation-guide.md` 的 10 章黄金模板与风格特征生成；第 5 章"阅读顺序建议"引用了 skeleton.json 的 `quick_start_files` 字段（入口→中间→核心顺序，对照 `navigation-guide.md` §1.3）
-- **Step 2b 后**（若执行）：README.md 居中头部齐备（emoji 项目名 + 一句话定位 + 徽章行），至少 1 张可渲染的 mermaid 架构图，快速开始命令可复制即用，长内容已用 `<details>` 折叠，项目结构章节指向 ZHIDAO.md，已有 README 未被覆盖（对照 `readme-guide.md` §8 验收清单）
+- **Step 2 后**（若执行）：STUDY_CHECKLIST.md ①全量文件覆盖——文件总数与 skeleton.json `files[]` 一致，**无遗漏**（这是本产物的核心承诺，区别于只标必读、允许跳过薄文件的速览地图）；②第 0 步四节自足版全局认知齐备（项目一句话/核心概念表/主链路编号链/项目字典表）；③4 层分级标注齐全（⭐⭐/⭐/·/○/T，判据见 Step 2 表）；④阅读顺序按拓扑排序（被依赖者先读，模块顺序按路线骨架）；⑤每文件一行 `- [ ] <标记> [路径](路径) — <一句功能说明>`，源文件条目为**可点击链接**、分隔符为 `—`；⑥含头部三行声明（覆盖范围/分工定位/说明来源）+ 时间估算总表 + 路线骨架索引 + 附录 A 配置与数据文件 + 附录 B 全量核对表 + 附录 C 三条精读路径 + 每步自检题；⑦已有 STUDY_CHECKLIST.md 未被覆盖（除非用户要求重写）；⑧大项目（>200 文件）走了"先单模块样板验收再铺全量"流程；⑨**`verify_checklist.py` 退出码 0（14 项 FAIL 清零，WARN 已逐条说明理由）**；⑩全文不引用已取消的导航文档，导航职责由第 0 步自足承担；⑪**限定了范围时（只写后端等）头部已声明范围、C11 PASS、骨架 scope 与清单一致**
+- **Step 2b 后**（若执行）：README.md 居中头部齐备（emoji 项目名 + 一句话定位 + 徽章行），至少 1 张可渲染的 mermaid 架构图，快速开始命令可复制即用，长内容已用 `<details>` 折叠，项目结构章节指向 STUDY_CHECKLIST.md（若已生成），已有 README 未被覆盖（对照 `readme-guide.md` §8 验收清单）
 - **Step 2c 后**（若执行）：Description.md 含中英双版，中文版 ≤ 350 字符（不设下限）、英文版不设限但保持名片定位，**含金量段存在**（具体技术机制非标签，每个机制附带它解决的问题或增效），机制经过"先列 5-8 个候选再挑选"的提取流程，4 个维度齐备（是什么 / 含金量 / 技术栈+工程构成 / 目标场景，可融合到 3-4 句），描述正文纯文本无 markdown 语法（对照 `description-guide.md` §9 验收清单）
-- **Step 2d 后**（若执行）：STUDY_CHECKLIST.md ①全量文件覆盖——文件总数与 skeleton.json `files[]` 一致，**无遗漏**（这是本产物的核心承诺，区别于 ZHIDAO 第 5 章的"跳过"策略）；②4 层分级标注齐全（⭐⭐/⭐/·/○/T，判据见 Step 2d 表）；③阅读顺序按拓扑排序（被依赖者先读，模块顺序按路线骨架）；④每文件一行 `- [ ] <标记> [路径](路径) — <一句功能说明>`，源文件条目为**可点击链接**、分隔符为 `—`；⑤含头部三行声明（覆盖范围/分工定位/说明来源）+ 时间估算总表 + 路线骨架索引 + 附录 B 全量核对表 + 附录 C 三条精读路径 + 每步自检题；⑥已有 STUDY_CHECKLIST.md 未被覆盖（除非用户要求重写）；⑦大项目（>200 文件）走了"先单模块样板验收再铺全量"流程；⑧**`verify_checklist.py` 退出码 0（11 项 FAIL 清零，WARN 已逐条说明理由）**；⑨独立模式下全文无 ZHIDAO 引用且第 0 步四节（项目一句话/核心概念表/主链路编号链/项目字典表）齐备；⑩**限定了范围时（只写后端等）头部已声明范围、C11 PASS、骨架 scope 与清单一致**
 - **Step 3 后**：逐文件密度自检通过 + 抽查 2-3 个已注释文件，确认
   ①注释为逐行密度（逻辑单元全覆盖，对照 `comment-style-guide.md` §5.4 示范段与密度标杆），无纯复述
-  ②原逻辑代码零改动（**跑 `scripts/verify_annotations.py --git-root <项目根>` 自动检测**：PASS = 只加注释；FAIL = 有逻辑改动，立即停止并提示用户回滚。非 git 仓库用 `--original <原文件> --annotated <注释后文件>` 单文件比对；该脚本只调 git 只读命令，不修改 git 状态）
+  ②原逻辑代码零改动（**跑 `scripts/verify_annotations.py --git-root <项目根>` 自动检测**：PASS = 只加注释；FAIL = 有逻辑改动（含字符串字面量内容改动，Python docstring 除外），立即停止并提示用户回滚。非 git 仓库用 `--original <原文件> --annotated <注释后文件>` 单文件比对；该脚本只调 git 只读命令，不修改 git 状态）
   ③**密度三门槛全过（单文件判定）**：函数级注释 100%、关键逻辑行覆盖率 ≥90%、注释/代码比 ≥0.8；豁免清单内的未覆盖行已由 LLM 复核放行并在进度报告说明理由
   ④已有注释（含英文 docstring）未被覆盖
   ⑤无 `// 待确认` 之外的臆测性业务描述（防编造自检）
   ⑥注释里的实现机制描述能追溯到 skeleton.json 的行号/类名/方法（证据可追溯，对照 `comment-style-guide.md` §3.5；行级短注豁免行号标注）
-- **完成标准**：所有目标文件注释完成且**逐文件密度自检 PASS**（最终报告附密度汇总表），ZHIDAO.md（与 README.md / Description.md，如用户需要）已生成，本任务的 `.work/<task-id>/` 目录已清理，向用户报告修改文件清单与遗留风险（含 `// 待确认` 标记的待核实点）
+- **完成标准**：所有目标文件注释完成且**逐文件密度自检 PASS**（最终报告附密度汇总表），按场景所需的产物（全量模式的 STUDY_CHECKLIST.md；README.md / Description.md 如用户需要）已生成，本任务的 `.work/<task-id>/` 目录已清理，向用户报告修改文件清单与遗留风险（含 `// 待确认` 标记的待核实点）
 
 ## Resources
-- **scripts/**：`extract_skeleton.py`（Step 1）/ `fetch_sources.py`（Step 3）/ `bigfile_split.py`（大文件）/ `verify_annotations.py`（Step 3 自检：验证只加注释未改逻辑 + 密度三门槛验收，支持 `--git-root` 批量、`--original/--annotated` 单文件与 `--density` 仅密度三种模式）/ `verify_checklist.py`（Step 2d 自检：STUDY_CHECKLIST.md 的 10 项机器验收——全量覆盖 + 步标题/时间表/附录 B/头部总数四处数字自洽 + 行格式 + 自检题 + 三条路径，支持 `--skeleton` 骨架基准与 `--project-root` 源码扫描基准）。前三个脚本均要求 `--task-id`（必填），默认自动落盘到 skill `.work/<task-id>/` 目录（任务级隔离 + 原子写，并行会话互不覆盖），不污染客户项目；`verify_annotations.py` 与 `verify_checklist.py` 不落盘，只读比对/校验；完成后只清理本任务的 `.work/<task-id>/`。
-- **references/**：`navigation-guide.md`（Step 2 必读）、`readme-guide.md`（Step 2b 必读）、`description-guide.md`（Step 2c 必读）、`study-checklist-guide.md`（Step 2d 必读，唯一权威：两种模式 + 七板块骨架 + 4 层判据 + 排序算法 + 自检题设计 + 数字口径 + 10 项机器验收 + 大项目分批 + 反例清单）、`comment-style-guide.md`（Step 3 必读）、`language-adaptation.md`（语言分支）、`orchestration-guide.md`（流水线细节 + 密度验收循环 + 失败排查）、`limitations.md`（已知限制，含密度启发式统计与清单验收口径）
-- **samples/**：用户认可的黄金样例——**逐行密度标杆**：`references/samples/Mall-Order/service/impl/OrderServiceImpl.java`（v4.1 逻辑单元全覆盖示范，密度把握不准时对齐它）；**精读清单标杆**：`references/samples/STUDY_CHECKLIST.md`（75 文件 Java 秒杀项目，330 行；四层分级口径、机制链写法、坑的标注、自检题设计、三条路径的唯一样板，`verify_checklist.py` 实测 10/10 PASS）；**风格参考（非密度标杆）**：`references/samples/Gewu-Deep-Research/`（Agent 编排型）、`references/samples/Code-Probe/`（Python 业务型）、`references/samples/Mall-Order/` 其余文件（Java 分层与接口/实现注释分工）；README 两套：`references/samples/README/README1.md`（产品型）与 `README2.md`（学习型）；Description 四套（按项目类型对号入座）：`references/samples/Description/Description1.md`（12306：高并发业务型）、`Description2.md`（格物：Agent 编排型）、`Description3.md`（Code Explain Expert：工程约束型）与 `Description4.md`（Code-Probe：小而美工具型）；导航：`references/samples/ZHIDAO.md`
+- **scripts/**：`extract_skeleton.py`（Step 1）/ `fetch_sources.py`（Step 3）/ `bigfile_split.py`（大文件）/ `verify_annotations.py`（Step 3 自检：验证只加注释未改逻辑 + 密度三门槛验收，支持 `--git-root` 批量、`--original/--annotated` 单文件与 `--density` 仅密度三种模式）/ `verify_checklist.py`（Step 2 自检：STUDY_CHECKLIST.md 的 14 项机器验收——全量覆盖 + 步标题/时间表/附录 B/头部总数四处数字自洽 + 行格式 + 自检题 + 三条路径 + 范围守卫 + 第 0 步四节 + 头部三行声明 + 附录 A，支持 `--skeleton` 骨架基准与 `--project-root` 源码扫描基准）。前三个脚本均要求 `--task-id`（必填），默认自动落盘到 skill `.work/<task-id>/` 目录（任务级隔离 + 原子写，并行会话互不覆盖），不污染客户项目；`verify_annotations.py` 与 `verify_checklist.py` 不落盘，只读比对/校验；完成后只清理本任务的 `.work/<task-id>/`。
+- **references/**：`study-checklist-guide.md`（Step 2 必读，唯一权威：第 0 步自足版全局认知 + 七板块骨架 + 4 层判据 + 排序算法 + 自检题设计 + 数字口径 + 14 项机器验收 + 大项目分批 + 反例清单）、`readme-guide.md`（Step 2b 必读）、`description-guide.md`（Step 2c 必读）、`comment-style-guide.md`（Step 3 必读）、`language-adaptation.md`（语言分支）、`orchestration-guide.md`（流水线细节 + 密度验收循环 + 失败排查）、`limitations.md`（已知限制，含密度启发式统计与清单验收口径）
+- **samples/**：用户认可的黄金样例——**逐行密度标杆**：`references/samples/Mall-Order/service/impl/OrderServiceImpl.java`（v4.1 逻辑单元全覆盖示范，密度把握不准时对齐它）；**精读清单标杆（机器验收版）**：`references/samples/STUDY_CHECKLIST.md`（修订版，75 文件 Java 秒杀项目，`verify_checklist.py` 实测 14/14 PASS）；**原始黄金案例参考**：`references/samples/STUDY_CHECKLIST.original.md`（用户认可的原始版，原样保留；笔法/结构参考，不要照抄其中的历史 ZHIDAO 引用与 3 个旧校验点）；**风格参考（非密度标杆）**：`references/samples/Gewu-Deep-Research/`（Agent 编排型）、`references/samples/Code-Probe/`（Python 业务型）、`references/samples/Mall-Order/` 其余文件（Java 分层与接口/实现注释分工）；README 两套：`references/samples/README/README1.md`（产品型）与 `README2.md`（学习型）；Description 四套（按项目类型对号入座）：`references/samples/Description/Description1.md`（12306：高并发业务型）、`Description2.md`（格物：Agent 编排型）、`Description3.md`（Code Explain Expert：工程约束型）与 `Description4.md`（Code-Probe：小而美工具型）
