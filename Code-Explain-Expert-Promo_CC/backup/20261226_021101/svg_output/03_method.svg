@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#0B1220" />
+  <g id="title-block" data-pptx-bounds="72 50 975.2 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#22C55E" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#22C55E">THE METHOD · 它怎么工作</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">先宏观，后微观：两步把陌生仓库变成一本书</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">第 1 步只扫骨架不给实现，拿到全局视野后再逐文件下注释。</text>
+  </g>
+  <g id="stage-0" data-pptx-bounds="71.5 190.3 547 345">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 190.8 546 344" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 248.13 A 57.33 57.33 0 0 1 129.33 190.8 L 560.67 190.8 A 57.33 57.33 0 0 1 618 248.13 L 618 477.47 A 57.33 57.33 0 0 1 560.67 534.8 L 129.33 534.8 A 57.33 57.33 0 0 1 72 477.47 Z" />
+    </g>
+    <rect x="72" y="190.8" width="546" height="5" fill="#38BDF8" stroke="none" />
+    <text x="100" y="226.7" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#38BDF8">STEP 1</text>
+    <text x="100" y="250.4" font-size="16" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">宏观 · 全局视野</text>
+    <text x="100" y="292" font-size="32" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">只扫骨架</text>
+    <text x="100" y="331.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">类/方法签名、import、跨文件依赖图——<tspan x="100" dy="25.5" data-paragraph-soft-break="0" data-paragraph-line-break="1">不含实现代码。Python 用 ast 解析。</tspan></text>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="100 464.8 490 38" fill="#0B1220" stroke="#3D4F70" stroke-width="1">
+      <path d="M 100 471.13 A 6.33 6.33 0 0 1 106.33 464.8 L 583.67 464.8 A 6.33 6.33 0 0 1 590 471.13 L 590 496.47 A 6.33 6.33 0 0 1 583.67 502.8 L 106.33 502.8 A 6.33 6.33 0 0 1 100 496.47 Z" />
+    </g>
+    <text x="114" y="489.8" font-size="16" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#38BDF8">extract_skeleton.py</text>
+    <use data-icon="tabler-outline/map" x="560" y="470.8" size="26" fill="#38BDF8" stroke-width="1.8" />
+  </g>
+  <g id="stage-1" data-pptx-bounds="661.5 190.3 547 345">
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="662 190.8 546 344" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 662 248.13 A 57.33 57.33 0 0 1 719.33 190.8 L 1150.67 190.8 A 57.33 57.33 0 0 1 1208 248.13 L 1208 477.47 A 57.33 57.33 0 0 1 1150.67 534.8 L 719.33 534.8 A 57.33 57.33 0 0 1 662 477.47 Z" />
+    </g>
+    <rect x="662" y="190.8" width="546" height="5" fill="#22C55E" stroke="none" />
+    <text x="690" y="226.7" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#22C55E">STEP 2</text>
+    <text x="690" y="250.4" font-size="16" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">微观 · 逐文件攻坚</text>
+    <text x="690" y="292" font-size="32" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">带着地图下注释</text>
+    <text x="690" y="331.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">按优先级分批捞全文，每轮 1–2 个文件，<tspan x="690" dy="25.5" data-paragraph-soft-break="0" data-paragraph-line-break="1">逐行为逻辑单元写下意图级注释。</tspan></text>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="690 464.8 490 38" fill="#0B1220" stroke="#3D4F70" stroke-width="1">
+      <path d="M 690 471.13 A 6.33 6.33 0 0 1 696.33 464.8 L 1173.67 464.8 A 6.33 6.33 0 0 1 1180 471.13 L 1180 496.47 A 6.33 6.33 0 0 1 1173.67 502.8 L 696.33 502.8 A 6.33 6.33 0 0 1 690 496.47 Z" />
+    </g>
+    <text x="704" y="489.8" font-size="16" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#22C55E">fetch_sources.py → 逐文件写回</text>
+    <use data-icon="tabler-outline/pencil" x="1150" y="470.8" size="26" fill="#22C55E" stroke-width="1.8" />
+  </g>
+  <g id="stage-arrow" data-pptx-role="decoration" data-pptx-bounds="617.25 328.05 45.5 45.5" stroke="#22C55E">
+    <circle cx="640" cy="350.8" r="22" fill="#0B1220" stroke-width="1.5" />
+    <path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M633.0 350.79999999999995 H646.0 M641.0 345.79999999999995 L647.0 350.79999999999995 L641.0 355.79999999999995" />
+  </g>
+  <g id="loop-band" data-pptx-bounds="71.5 552.29 1137 73.01">
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 552.8 1136 72" fill="#18233A" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 564.8 A 12 12 0 0 1 84 552.8 L 1196 552.8 A 12 12 0 0 1 1208 564.8 L 1208 612.8 A 12 12 0 0 1 1196 624.8 L 84 624.8 A 12 12 0 0 1 72 612.8 Z" />
+    </g>
+    <use data-icon="tabler-outline/refresh" x="94" y="571.8" size="34" fill="#38BDF8" stroke-width="1.8" />
+    <text x="144" y="583.8" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">每个文件写完立即验收</text>
+    <text x="392" y="582.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2" data-pptx-reflow-width="776">verify_annotations.py：零逻辑改动 + 密度三门槛（函数 100% / 关键行 ≥90% / 注释代码比 ≥0.8）—<tspan x="392" dy="23.2" data-paragraph-join-space="0">—PASS 才进入下一个文件。</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#2C3A55" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#8A97AC">03 / 14</text>
+  </g>
+</svg>

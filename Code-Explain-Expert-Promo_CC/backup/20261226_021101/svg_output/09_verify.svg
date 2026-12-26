@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#0B1220" />
+  <g id="title-block" data-pptx-bounds="72 50 928.44 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#22C55E" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#22C55E">THE VERIFY · 清单机器验收</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">14 项检查：把「全量不遗漏」变成可验证</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">四个数字分布在 4 个板块，删一个文件要同步改 4 处——人做不到不漂移，脚本能。</text>
+  </g>
+  <g id="chk-C1" data-pptx-bounds="71.5 186.3 563 53.01">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 186.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 195.47 A 8.67 8.67 0 0 1 80.67 186.8 L 625.33 186.8 A 8.67 8.67 0 0 1 634 195.47 L 634 230.13 A 8.67 8.67 0 0 1 625.33 238.8 L 80.67 238.8 A 8.67 8.67 0 0 1 72 230.13 Z" />
+    </g>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="82 198.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 82 203.47 A 4.67 4.67 0 0 1 86.67 198.8 L 121.33 198.8 A 4.67 4.67 0 0 1 126 203.47 L 126 222.13 A 4.67 4.67 0 0 1 121.33 226.8 L 86.67 226.8 A 4.67 4.67 0 0 1 82 222.13 Z" />
+    </g>
+    <text x="82" y="217.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C1</text>
+    <text x="136" y="207.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">行格式</text>
+    <text x="136" y="228.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">层标记 / 说明 / 链接合规</text>
+  </g>
+  <g id="chk-C2" data-pptx-bounds="645.5 186.3 563 53.01">
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="646 186.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 646 195.47 A 8.67 8.67 0 0 1 654.67 186.8 L 1199.33 186.8 A 8.67 8.67 0 0 1 1208 195.47 L 1208 230.13 A 8.67 8.67 0 0 1 1199.33 238.8 L 654.67 238.8 A 8.67 8.67 0 0 1 646 230.13 Z" />
+    </g>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 198.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 656 203.47 A 4.67 4.67 0 0 1 660.67 198.8 L 695.33 198.8 A 4.67 4.67 0 0 1 700 203.47 L 700 222.13 A 4.67 4.67 0 0 1 695.33 226.8 L 660.67 226.8 A 4.67 4.67 0 0 1 656 222.13 Z" />
+    </g>
+    <text x="656" y="217.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C2</text>
+    <text x="710" y="207.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">全量覆盖</text>
+    <text x="710" y="228.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">有文件没列进清单（核心承诺）</text>
+  </g>
+  <g id="chk-C3" data-pptx-bounds="71.5 246.3 563 53">
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 246.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 255.47 A 8.67 8.67 0 0 1 80.67 246.8 L 625.33 246.8 A 8.67 8.67 0 0 1 634 255.47 L 634 290.13 A 8.67 8.67 0 0 1 625.33 298.8 L 80.67 298.8 A 8.67 8.67 0 0 1 72 290.13 Z" />
+    </g>
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="82 258.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 82 263.47 A 4.67 4.67 0 0 1 86.67 258.8 L 121.33 258.8 A 4.67 4.67 0 0 1 126 263.47 L 126 282.13 A 4.67 4.67 0 0 1 121.33 286.8 L 86.67 286.8 A 4.67 4.67 0 0 1 82 282.13 Z" />
+    </g>
+    <text x="82" y="277.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C3</text>
+    <text x="136" y="267.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">重复条目</text>
+    <text x="136" y="288.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">同一文件列了两次</text>
+  </g>
+  <g id="chk-C4" data-pptx-bounds="645.5 246.3 563 53">
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="646 246.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 646 255.47 A 8.67 8.67 0 0 1 654.67 246.8 L 1199.33 246.8 A 8.67 8.67 0 0 1 1208 255.47 L 1208 290.13 A 8.67 8.67 0 0 1 1199.33 298.8 L 654.67 298.8 A 8.67 8.67 0 0 1 646 290.13 Z" />
+    </g>
+    <g id="preset-8" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 258.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 656 263.47 A 4.67 4.67 0 0 1 660.67 258.8 L 695.33 258.8 A 4.67 4.67 0 0 1 700 263.47 L 700 282.13 A 4.67 4.67 0 0 1 695.33 286.8 L 660.67 286.8 A 4.67 4.67 0 0 1 656 282.13 Z" />
+    </g>
+    <text x="656" y="277.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C4</text>
+    <text x="710" y="267.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">步标题文件数</text>
+    <text x="710" y="288.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">标题写 N 文件、实际 N 条</text>
+  </g>
+  <g id="chk-C5" data-pptx-bounds="71.5 306.29 563 53.01">
+    <g id="preset-9" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 306.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 315.47 A 8.67 8.67 0 0 1 80.67 306.8 L 625.33 306.8 A 8.67 8.67 0 0 1 634 315.47 L 634 350.13 A 8.67 8.67 0 0 1 625.33 358.8 L 80.67 358.8 A 8.67 8.67 0 0 1 72 350.13 Z" />
+    </g>
+    <g id="preset-10" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="82 318.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 82 323.47 A 4.67 4.67 0 0 1 86.67 318.8 L 121.33 318.8 A 4.67 4.67 0 0 1 126 323.47 L 126 342.13 A 4.67 4.67 0 0 1 121.33 346.8 L 86.67 346.8 A 4.67 4.67 0 0 1 82 342.13 Z" />
+    </g>
+    <text x="82" y="337.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C5</text>
+    <text x="136" y="327.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">时间表逐行</text>
+    <text x="136" y="348.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">文件数 / 分层四列对账</text>
+  </g>
+  <g id="chk-C6" data-pptx-bounds="645.5 306.29 563 53.01">
+    <g id="preset-11" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="646 306.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 646 315.47 A 8.67 8.67 0 0 1 654.67 306.8 L 1199.33 306.8 A 8.67 8.67 0 0 1 1208 315.47 L 1208 350.13 A 8.67 8.67 0 0 1 1199.33 358.8 L 654.67 358.8 A 8.67 8.67 0 0 1 646 350.13 Z" />
+    </g>
+    <g id="preset-12" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 318.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 656 323.47 A 4.67 4.67 0 0 1 660.67 318.8 L 695.33 318.8 A 4.67 4.67 0 0 1 700 323.47 L 700 342.13 A 4.67 4.67 0 0 1 695.33 346.8 L 660.67 346.8 A 4.67 4.67 0 0 1 656 342.13 Z" />
+    </g>
+    <text x="656" y="337.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C6</text>
+    <text x="710" y="327.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">合计与总数</text>
+    <text x="710" y="348.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">合计 = 各行之和 = 条目数</text>
+  </g>
+  <g id="chk-C7" data-pptx-bounds="71.5 366.29 563 53.01">
+    <g id="preset-13" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 366.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 375.47 A 8.67 8.67 0 0 1 80.67 366.8 L 625.33 366.8 A 8.67 8.67 0 0 1 634 375.47 L 634 410.13 A 8.67 8.67 0 0 1 625.33 418.8 L 80.67 418.8 A 8.67 8.67 0 0 1 72 410.13 Z" />
+    </g>
+    <g id="preset-14" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="82 378.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 82 383.47 A 4.67 4.67 0 0 1 86.67 378.8 L 121.33 378.8 A 4.67 4.67 0 0 1 126 383.47 L 126 402.13 A 4.67 4.67 0 0 1 121.33 406.8 L 86.67 406.8 A 4.67 4.67 0 0 1 82 402.13 Z" />
+    </g>
+    <text x="82" y="397.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C7</text>
+    <text x="136" y="387.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">耗时合计</text>
+    <text x="136" y="408.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">耗时没重算</text>
+  </g>
+  <g id="chk-C8" data-pptx-bounds="645.5 366.29 563 53.01">
+    <g id="preset-15" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="646 366.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 646 375.47 A 8.67 8.67 0 0 1 654.67 366.8 L 1199.33 366.8 A 8.67 8.67 0 0 1 1208 375.47 L 1208 410.13 A 8.67 8.67 0 0 1 1199.33 418.8 L 654.67 418.8 A 8.67 8.67 0 0 1 646 410.13 Z" />
+    </g>
+    <g id="preset-16" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 378.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 656 383.47 A 4.67 4.67 0 0 1 660.67 378.8 L 695.33 378.8 A 4.67 4.67 0 0 1 700 383.47 L 700 402.13 A 4.67 4.67 0 0 1 695.33 406.8 L 660.67 406.8 A 4.67 4.67 0 0 1 656 402.13 Z" />
+    </g>
+    <text x="656" y="397.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C8</text>
+    <text x="710" y="387.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">附录 B 对账</text>
+    <text x="710" y="408.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">编号跳号 / 与主体对应</text>
+  </g>
+  <g id="chk-C9" data-pptx-bounds="71.5 426.29 563 53.01">
+    <g id="preset-17" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 426.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 435.47 A 8.67 8.67 0 0 1 80.67 426.8 L 625.33 426.8 A 8.67 8.67 0 0 1 634 435.47 L 634 470.13 A 8.67 8.67 0 0 1 625.33 478.8 L 80.67 478.8 A 8.67 8.67 0 0 1 72 470.13 Z" />
+    </g>
+    <g id="preset-18" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="82 438.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 82 443.47 A 4.67 4.67 0 0 1 86.67 438.8 L 121.33 438.8 A 4.67 4.67 0 0 1 126 443.47 L 126 462.13 A 4.67 4.67 0 0 1 121.33 466.8 L 86.67 466.8 A 4.67 4.67 0 0 1 82 462.13 Z" />
+    </g>
+    <text x="82" y="457.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C9</text>
+    <text x="136" y="447.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">自检题</text>
+    <text x="136" y="468.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">每步必须有自检题块</text>
+  </g>
+  <g id="chk-C10" data-pptx-bounds="643.92 426.29 564.58 53.01">
+    <g id="preset-19" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="646 426.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 646 435.47 A 8.67 8.67 0 0 1 654.67 426.8 L 1199.33 426.8 A 8.67 8.67 0 0 1 1208 435.47 L 1208 470.13 A 8.67 8.67 0 0 1 1199.33 478.8 L 654.67 478.8 A 8.67 8.67 0 0 1 646 470.13 Z" />
+    </g>
+    <g id="preset-20" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 438.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 656 443.47 A 4.67 4.67 0 0 1 660.67 438.8 L 695.33 438.8 A 4.67 4.67 0 0 1 700 443.47 L 700 462.13 A 4.67 4.67 0 0 1 695.33 466.8 L 660.67 466.8 A 4.67 4.67 0 0 1 656 462.13 Z" />
+    </g>
+    <text x="656" y="457.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C10</text>
+    <text x="710" y="447.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">三条路径</text>
+    <text x="710" y="468.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">速览 / 主线 / 全量齐备</text>
+  </g>
+  <g id="chk-C11" data-pptx-bounds="69.92 486.29 564.58 53.01">
+    <g id="preset-21" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 486.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 495.47 A 8.67 8.67 0 0 1 80.67 486.8 L 625.33 486.8 A 8.67 8.67 0 0 1 634 495.47 L 634 530.13 A 8.67 8.67 0 0 1 625.33 538.8 L 80.67 538.8 A 8.67 8.67 0 0 1 72 530.13 Z" />
+    </g>
+    <g id="preset-22" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="82 498.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 82 503.47 A 4.67 4.67 0 0 1 86.67 498.8 L 121.33 498.8 A 4.67 4.67 0 0 1 126 503.47 L 126 522.13 A 4.67 4.67 0 0 1 121.33 526.8 L 86.67 526.8 A 4.67 4.67 0 0 1 82 522.13 Z" />
+    </g>
+    <text x="82" y="517.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C11</text>
+    <text x="136" y="507.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">范围守卫</text>
+    <text x="136" y="528.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">声明只写后端却混入前端</text>
+  </g>
+  <g id="chk-C12" data-pptx-bounds="643.92 486.29 564.58 53.01">
+    <g id="preset-23" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="646 486.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 646 495.47 A 8.67 8.67 0 0 1 654.67 486.8 L 1199.33 486.8 A 8.67 8.67 0 0 1 1208 495.47 L 1208 530.13 A 8.67 8.67 0 0 1 1199.33 538.8 L 654.67 538.8 A 8.67 8.67 0 0 1 646 530.13 Z" />
+    </g>
+    <g id="preset-24" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 498.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 656 503.47 A 4.67 4.67 0 0 1 660.67 498.8 L 695.33 498.8 A 4.67 4.67 0 0 1 700 503.47 L 700 522.13 A 4.67 4.67 0 0 1 695.33 526.8 L 660.67 526.8 A 4.67 4.67 0 0 1 656 522.13 Z" />
+    </g>
+    <text x="656" y="517.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C12</text>
+    <text x="710" y="507.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">第 0 步四节</text>
+    <text x="710" y="528.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">一句话 / 概念表 / 主链路 / 字典</text>
+  </g>
+  <g id="chk-C13" data-pptx-bounds="69.92 546.29 564.58 53.01">
+    <g id="preset-25" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 546.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 555.47 A 8.67 8.67 0 0 1 80.67 546.8 L 625.33 546.8 A 8.67 8.67 0 0 1 634 555.47 L 634 590.13 A 8.67 8.67 0 0 1 625.33 598.8 L 80.67 598.8 A 8.67 8.67 0 0 1 72 590.13 Z" />
+    </g>
+    <g id="preset-26" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="82 558.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 82 563.47 A 4.67 4.67 0 0 1 86.67 558.8 L 121.33 558.8 A 4.67 4.67 0 0 1 126 563.47 L 126 582.13 A 4.67 4.67 0 0 1 121.33 586.8 L 86.67 586.8 A 4.67 4.67 0 0 1 82 582.13 Z" />
+    </g>
+    <text x="82" y="577.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C13</text>
+    <text x="136" y="567.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">头部声明</text>
+    <text x="136" y="588.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">覆盖范围 / 分工 / 来源</text>
+  </g>
+  <g id="chk-C14" data-pptx-bounds="643.92 546.29 564.58 53.01">
+    <g id="preset-27" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="646 546.8 562 52" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 646 555.47 A 8.67 8.67 0 0 1 654.67 546.8 L 1199.33 546.8 A 8.67 8.67 0 0 1 1208 555.47 L 1208 590.13 A 8.67 8.67 0 0 1 1199.33 598.8 L 654.67 598.8 A 8.67 8.67 0 0 1 646 590.13 Z" />
+    </g>
+    <g id="preset-28" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="656 558.8 44 28" fill="#14321F" stroke="#22C55E" stroke-width="1">
+      <path d="M 656 563.47 A 4.67 4.67 0 0 1 660.67 558.8 L 695.33 558.8 A 4.67 4.67 0 0 1 700 563.47 L 700 582.13 A 4.67 4.67 0 0 1 695.33 586.8 L 660.67 586.8 A 4.67 4.67 0 0 1 656 582.13 Z" />
+    </g>
+    <text x="656" y="577.675" font-size="13" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22C55E">C14</text>
+    <text x="710" y="567.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">附录 A</text>
+    <text x="710" y="588.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">『配置与数据文件』存在</text>
+  </g>
+  <g id="verify-verdict" data-pptx-bounds="71.5 612.29 1137 51.01">
+    <g id="preset-29" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 612.8 1136 50" fill="#14321F" stroke="#1E5A38" stroke-width="1">
+      <path d="M 72 621.13 A 8.33 8.33 0 0 1 80.33 612.8 L 1199.67 612.8 A 8.33 8.33 0 0 1 1208 621.13 L 1208 654.47 A 8.33 8.33 0 0 1 1199.67 662.8 L 80.33 662.8 A 8.33 8.33 0 0 1 72 654.47 Z" />
+    </g>
+    <use data-icon="tabler-outline/check" x="90" y="623.8" size="28" fill="#22C55E" stroke-width="2" />
+    <text x="130" y="640.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#86EFAC">FAIL 必须清零才交付；WARN 需逐条说明理由（W4 路径大小写不一致为 FAIL 级）。</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#2C3A55" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#8A97AC">09 / 14</text>
+  </g>
+</svg>

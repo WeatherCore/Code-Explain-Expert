@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="ending" font-family="Segoe UI, Microsoft YaHei">
+  <defs>
+    <radialGradient cx="0.22" cy="0.78" r="0.8" id="gradient-1">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0" />
+    </radialGradient>
+    <filter id="shadow-1">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#22C55E" flood-opacity="0.85" />
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#0B1220" />
+  <g id="ambient" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#gradient-1)" stroke="none" />
+    <circle cx="1010" cy="560" r="230" fill="none" stroke="#25604A" stroke-width="1.2" stroke-opacity="0.5" />
+    <circle cx="1010" cy="560" r="330" fill="none" stroke="#25604A" stroke-width="1.2" stroke-opacity="0.38" />
+    <circle cx="1010" cy="560" r="430" fill="none" stroke="#1E3A52" stroke-width="1.2" stroke-opacity="0.26" />
+    <circle cx="1311" cy="254.7" r="5" fill="#22C55E" stroke="none" filter="url(#shadow-1)" />
+  </g>
+  <g id="closing-claim" data-pptx-bounds="72 112 881.14 210.8">
+    <rect x="72" y="118" width="4" height="20" fill="#22C55E" stroke="none" />
+    <text x="88" y="123.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="2.4" font-weight="bold" font-style="normal" fill="#22C55E">THE END · BUT YOUR REPO IS WAITING</text>
+    <text x="72" y="189.4" font-size="44" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">如果这个 Skill 帮你读懂了一个陌生仓库，</text>
+    <text x="72" y="251.4" font-size="44" text-anchor="start" font-weight="bold" font-style="normal" fill="#86EFAC">欢迎点一个</text>
+    <use data-icon="tabler-outline/star" x="320" y="224" size="44" fill="#22C55E" stroke-width="2" />
+    <text x="372" y="251.4" font-size="44" text-anchor="start" font-weight="bold" font-style="normal" fill="#86EFAC">Star</text>
+    <text x="72" y="314.4" font-size="24" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">让下一个接手遗留项目的人，少踩一天坑。</text>
+  </g>
+  <g id="closing-install" data-pptx-bounds="71.5 371.5 1137 97">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 372 620 96" fill="#111A2B" stroke="#3D4F70" stroke-width="1">
+      <path d="M 72 388 A 16 16 0 0 1 88 372 L 676 372 A 16 16 0 0 1 692 388 L 692 452 A 16 16 0 0 1 676 468 L 88 468 A 16 16 0 0 1 72 452 Z" />
+    </g>
+    <text x="94" y="395.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#22C55E">安装</text>
+    <text x="94" y="422.15" font-size="19" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#F1F5F9">npx skills add WeatherCore/Code-Explain-Expert</text>
+    <text x="94" y="447.9" font-size="14" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">github.com/WeatherCore/Code-Explain-Expert · MIT License</text>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="716 372 492 96" fill="#14321F" stroke="#1E5A38" stroke-width="1">
+      <path d="M 716 388 A 16 16 0 0 1 732 372 L 1192 372 A 16 16 0 0 1 1208 388 L 1208 452 A 16 16 0 0 1 1192 468 L 732 468 A 16 16 0 0 1 716 452 Z" />
+    </g>
+    <text x="738" y="397.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#22C55E">Fork → Branch → PR</text>
+    <text x="738" y="424.45" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#86EFAC">欢迎提交新语言支持、新黄金样例与规范改进</text>
+    <text x="738" y="447.9" font-size="14" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">MIT License © 2026 Weather-Report</text>
+  </g>
+  <g id="closing-pillars" data-pptx-bounds="71.5 501.5 1137 52.5">
+    <line x1="72" y1="502" x2="1208" y2="502" fill="none" stroke="#2C3A55" stroke-width="1" stroke-opacity="1" />
+    <use data-icon="tabler-outline/map" x="72" y="524" size="30" fill="#22C55E" stroke-width="1.8" />
+    <text x="116" y="541" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">先画地图，再写批注</text>
+    <use data-icon="tabler-outline/code" x="460" y="524" size="30" fill="#38BDF8" stroke-width="1.8" />
+    <text x="504" y="541" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">只加注释，不改逻辑</text>
+    <use data-icon="tabler-outline/shield" x="848" y="524" size="30" fill="#FBBF24" stroke-width="1.8" />
+    <text x="892" y="541" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">不碰 git，不上传远端</text>
+  </g>
+  <g id="cover-foot" data-pptx-role="footer" data-pptx-bounds="71.5 649.5 1137 27.3">
+    <line x1="72" y1="650" x2="1208" y2="650" fill="none" stroke="#2C3A55" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="671.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">Code-Explain-Expert v4.0</text>
+    <text x="888" y="671.9" font-size="14" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#8A97AC">14 / 14</text>
+  </g>
+</svg>

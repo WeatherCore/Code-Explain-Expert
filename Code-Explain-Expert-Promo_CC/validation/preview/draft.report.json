@@ -1,0 +1,320 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed-with-warnings",
+  "output": {
+    "path": "D:\\1\\Code-Explain-Expert\\Code-Explain-Expert-Promo_20261226\\validation\\preview\\draft.pptx",
+    "bytes": 110629
+  },
+  "source": {
+    "svg_slide_count": 14,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "a7dd00311d2d8b107226aaa066bdb91291302581c6a50894094ee4055c1f1752",
+      "file_count": 14,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "446a3e1ac13c7bc9de4d86987fb51241c285dad4465a7df2d90e6ab3e1f0745c"
+        },
+        {
+          "file": "02_problem.svg",
+          "sha256": "aa1198e3ff1588d9c3f27edcf08a7d472c64e003cbe80ceb0acadeb8e53aca91"
+        },
+        {
+          "file": "03_method.svg",
+          "sha256": "68d4b8358ecea4375898f3b06860be73081716bfdaf5cec31d2e04a9b24822af"
+        },
+        {
+          "file": "04_checklist.svg",
+          "sha256": "08e3c31cbc5f00f93f43ce0f912aa32b5d82ffe6ef6051e93046e9cc588244d9"
+        },
+        {
+          "file": "05_tiers.svg",
+          "sha256": "8298a43e8bd61ead9905efe2bc8ce8c3284ab9a3e08d9fe154cc3c42e806891b"
+        },
+        {
+          "file": "06_annotation.svg",
+          "sha256": "da9814cf1113e73fac1cb5d1fe394cebcce211d777fa1a463dd5addc32d93a49"
+        },
+        {
+          "file": "07_density.svg",
+          "sha256": "a8783fa0a0a7a66f1e53998815042ef8a5460421516faad110ec1475ae80a962"
+        },
+        {
+          "file": "08_redlines.svg",
+          "sha256": "b67cf6fe6eb22c5c69a111bb176e1c32b958170fb11e2eb1ac22000b854b0ddc"
+        },
+        {
+          "file": "09_verify.svg",
+          "sha256": "1bb0619bf95c13703000081f11f197878d07765241e50a2c84c9596875b2b806"
+        },
+        {
+          "file": "10_numbers.svg",
+          "sha256": "8bbd29eddfd732e26e35a83078abdb81b041ce1ff3ebbfff09935c7ec8fdb685"
+        },
+        {
+          "file": "11_start.svg",
+          "sha256": "afb514aecd515b7f8f59cf7a52126331904640b789c58942b7068d23b5af2cb8"
+        },
+        {
+          "file": "12_evolution.svg",
+          "sha256": "33674a11f17efddaede46f4f6f38fef9906af705dc8fe5994594050d78c66cec"
+        },
+        {
+          "file": "13_fit.svg",
+          "sha256": "6d6f20e52b374c5b0c9b0164d2293566d0a6ede4d150d530ad30bcb98600ac58"
+        },
+        {
+          "file": "14_closing.svg",
+          "sha256": "59a7c72d0d1ca1a916b4533e2a70812f92a2ef8bcde1d4a6cb8d946ec3b58496"
+        }
+      ]
+    },
+    "authoring_roundtrip": null
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 14,
+    "notes": 14,
+    "masters": 1,
+    "layouts": 1,
+    "charts": 0,
+    "tables": 0,
+    "workbooks": 0
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "not-applicable",
+    "quality_gate": "passed",
+    "quality_warnings": "warning",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "passed"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "D:\\1\\Code-Explain-Expert\\Code-Explain-Expert-Promo_20261226\\validation\\svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "canonical_authoring": true,
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "a7dd00311d2d8b107226aaa066bdb91291302581c6a50894094ee4055c1f1752",
+      "file_count": 14,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "446a3e1ac13c7bc9de4d86987fb51241c285dad4465a7df2d90e6ab3e1f0745c"
+        },
+        {
+          "file": "02_problem.svg",
+          "sha256": "aa1198e3ff1588d9c3f27edcf08a7d472c64e003cbe80ceb0acadeb8e53aca91"
+        },
+        {
+          "file": "03_method.svg",
+          "sha256": "68d4b8358ecea4375898f3b06860be73081716bfdaf5cec31d2e04a9b24822af"
+        },
+        {
+          "file": "04_checklist.svg",
+          "sha256": "08e3c31cbc5f00f93f43ce0f912aa32b5d82ffe6ef6051e93046e9cc588244d9"
+        },
+        {
+          "file": "05_tiers.svg",
+          "sha256": "8298a43e8bd61ead9905efe2bc8ce8c3284ab9a3e08d9fe154cc3c42e806891b"
+        },
+        {
+          "file": "06_annotation.svg",
+          "sha256": "da9814cf1113e73fac1cb5d1fe394cebcce211d777fa1a463dd5addc32d93a49"
+        },
+        {
+          "file": "07_density.svg",
+          "sha256": "a8783fa0a0a7a66f1e53998815042ef8a5460421516faad110ec1475ae80a962"
+        },
+        {
+          "file": "08_redlines.svg",
+          "sha256": "b67cf6fe6eb22c5c69a111bb176e1c32b958170fb11e2eb1ac22000b854b0ddc"
+        },
+        {
+          "file": "09_verify.svg",
+          "sha256": "1bb0619bf95c13703000081f11f197878d07765241e50a2c84c9596875b2b806"
+        },
+        {
+          "file": "10_numbers.svg",
+          "sha256": "8bbd29eddfd732e26e35a83078abdb81b041ce1ff3ebbfff09935c7ec8fdb685"
+        },
+        {
+          "file": "11_start.svg",
+          "sha256": "afb514aecd515b7f8f59cf7a52126331904640b789c58942b7068d23b5af2cb8"
+        },
+        {
+          "file": "12_evolution.svg",
+          "sha256": "33674a11f17efddaede46f4f6f38fef9906af705dc8fe5994594050d78c66cec"
+        },
+        {
+          "file": "13_fit.svg",
+          "sha256": "6d6f20e52b374c5b0c9b0164d2293566d0a6ede4d150d530ad30bcb98600ac58"
+        },
+        {
+          "file": "14_closing.svg",
+          "sha256": "59a7c72d0d1ca1a916b4533e2a70812f92a2ef8bcde1d4a6cb8d946ec3b58496"
+        }
+      ]
+    },
+    "summary": {
+      "total": 14,
+      "passed": 1,
+      "warnings": 13,
+      "errors": 0,
+      "file_errors": 0,
+      "file_warnings": 13,
+      "project_errors": 0,
+      "project_warnings": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 15,
+        "issues": [
+          {
+            "file": "01_cover.svg",
+            "message": "Body font median 16.125 pt (balanced, target 13.5 pt), 37.18% of 156 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "01_cover.svg",
+            "message": "40.72% of visible characters are below 11 pt (balanced, advisory limit 40%)."
+          },
+          {
+            "file": "02_problem.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 52.78% of 216 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "03_method.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 51.84% of 299 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "04_checklist.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 63.39% of 336 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "05_tiers.svg",
+            "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 20.25% of 316 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "06_annotation.svg",
+            "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 22.11% of 398 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "08_redlines.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 71.96% of 378 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "09_verify.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 55.27% of 351 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "10_numbers.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 58.39% of 274 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "11_start.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 60.52% of 347 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "12_evolution.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 68.01% of 322 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "13_fit.svg",
+            "message": "Body font median 12 pt (balanced, target 13.5 pt), 75.31% of 405 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "14_closing.svg",
+            "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 46.99% of 266 body characters below 12.75 pt (30% limit)."
+          },
+          {
+            "file": "14_closing.svg",
+            "message": "52.04% of visible characters are below 11 pt (balanced, advisory limit 40%)."
+          }
+        ]
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Consolas",
+        "Segoe UI, Microsoft YaHei"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": []
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 0,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "kiosk": false,
+    "transition": {
+      "effect": "fade",
+      "effect_options": {},
+      "duration": 0.4,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.5,
+      "stagger": 0.2,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": null,
+  "conversion_trace_path": null,
+  "warning_summaries": [
+    "quality_introduced_warnings=15"
+  ]
+}

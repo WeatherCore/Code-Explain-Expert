@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="title-block" data-pptx-bounds="72 50 828.92 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#15803D" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#15803D">THE EVOLUTION · 版本演进</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">四个版本，从「能注释」到「可验收」</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">每个版本留下的都是真实教训：丢了什么、找回什么、修掉什么。</text>
+  </g>
+  <g id="ver-0" data-pptx-bounds="71.5 194.3 273 283">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 194.8 272 282" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 240.13 A 45.33 45.33 0 0 1 117.33 194.8 L 298.67 194.8 A 45.33 45.33 0 0 1 344 240.13 L 344 431.47 A 45.33 45.33 0 0 1 298.67 476.8 L 117.33 476.8 A 45.33 45.33 0 0 1 72 431.47 Z" />
+    </g>
+    <rect x="72" y="194.8" width="272" height="4" fill="#475569" stroke="none" />
+    <text x="90" y="238.3" font-size="30" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">v1.0</text>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="262 218.8 59.32 24" fill="#FFFFFF" stroke="#475569" stroke-width="1">
+      <path d="M 262 222.8 A 4 4 0 0 1 266 218.8 L 317.32 218.8 A 4 4 0 0 1 321.32 222.8 L 321.32 238.8 A 4 4 0 0 1 317.32 242.8 L 266 242.8 A 4 4 0 0 1 262 238.8 Z" />
+    </g>
+    <text x="266" y="234.925" font-size="11" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#475569">归档</text>
+    <text x="90" y="272.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">双语言注释</text>
+    <text x="90" y="304.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569" data-pptx-reflow-width="236">Java / Python · 备份护栏 +<tspan x="90" dy="22.4" data-paragraph-join-space="1">hash 兜底</tspan></text>
+    <line x1="90" y1="416.8" x2="326" y2="416.8" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="90" y="441.55" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">缺决策树 / 验证，无黄金样例</text>
+  </g>
+  <g id="ver-1" data-pptx-bounds="359.5 194.3 273 283">
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="360 194.8 272 282" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 360 240.13 A 45.33 45.33 0 0 1 405.33 194.8 L 586.67 194.8 A 45.33 45.33 0 0 1 632 240.13 L 632 431.47 A 45.33 45.33 0 0 1 586.67 476.8 L 405.33 476.8 A 45.33 45.33 0 0 1 360 431.47 Z" />
+    </g>
+    <rect x="360" y="194.8" width="272" height="4" fill="#475569" stroke="none" />
+    <text x="378" y="238.3" font-size="30" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">v2.0</text>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="550 218.8 59.32 24" fill="#FFFFFF" stroke="#475569" stroke-width="1">
+      <path d="M 550 222.8 A 4 4 0 0 1 554 218.8 L 605.32 218.8 A 4 4 0 0 1 609.32 222.8 L 609.32 238.8 A 4 4 0 0 1 605.32 242.8 L 554 242.8 A 4 4 0 0 1 550 238.8 Z" />
+    </g>
+    <text x="554" y="234.925" font-size="11" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#475569">归档</text>
+    <text x="378" y="272.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">14 语言骨架</text>
+    <text x="378" y="304.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">依赖图 + 黄金风格样例</text>
+    <line x1="378" y1="416.8" x2="614" y2="416.8" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="378" y="441.55" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569" data-pptx-reflow-width="236">丢失 v1 备份护栏，Python 退化<tspan x="378" dy="21" data-paragraph-join-space="0">为正则</tspan></text>
+  </g>
+  <g id="ver-2" data-pptx-bounds="647.5 194.3 273 283">
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="648 194.8 272 282" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 648 240.13 A 45.33 45.33 0 0 1 693.33 194.8 L 874.67 194.8 A 45.33 45.33 0 0 1 920 240.13 L 920 431.47 A 45.33 45.33 0 0 1 874.67 476.8 L 693.33 476.8 A 45.33 45.33 0 0 1 648 431.47 Z" />
+    </g>
+    <rect x="648" y="194.8" width="272" height="4" fill="#0369A1" stroke="none" />
+    <text x="666" y="238.3" font-size="30" text-anchor="start" font-weight="bold" font-style="normal" fill="#0369A1">v3.0</text>
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="838 218.8 59.32 24" fill="#FFFFFF" stroke="#475569" stroke-width="1">
+      <path d="M 838 222.8 A 4 4 0 0 1 842 218.8 L 893.32 218.8 A 4 4 0 0 1 897.32 222.8 L 897.32 238.8 A 4 4 0 0 1 893.32 242.8 L 842 242.8 A 4 4 0 0 1 838 238.8 Z" />
+    </g>
+    <text x="842" y="234.925" font-size="11" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#475569">归档</text>
+    <text x="666" y="272.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">工程补强</text>
+    <text x="666" y="304.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569" data-pptx-reflow-width="236">找回 v1 全部 5 处补强 · 修复<tspan x="666" dy="22.4" data-paragraph-join-space="1">9 个 bug</tspan></text>
+    <line x1="666" y1="416.8" x2="902" y2="416.8" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="666" y="441.55" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">新增 limitations.md 已知限制</text>
+  </g>
+  <g id="ver-3" data-pptx-bounds="935.5 194.3 273 283">
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="936 194.8 272 282" fill="#DCFCE7" stroke="#86C79A" stroke-width="1">
+      <path d="M 936 240.13 A 45.33 45.33 0 0 1 981.33 194.8 L 1162.67 194.8 A 45.33 45.33 0 0 1 1208 240.13 L 1208 431.47 A 45.33 45.33 0 0 1 1162.67 476.8 L 981.33 476.8 A 45.33 45.33 0 0 1 936 431.47 Z" />
+    </g>
+    <rect x="936" y="194.8" width="272" height="4" fill="#15803D" stroke="none" />
+    <text x="954" y="238.3" font-size="30" text-anchor="start" font-weight="bold" font-style="normal" fill="#15803D">v4.1</text>
+    <g id="preset-8" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="1126 218.8 70.98 24" fill="#DCFCE7" stroke="#15803D" stroke-width="1">
+      <path d="M 1126 222.8 A 4 4 0 0 1 1130 218.8 L 1192.98 218.8 A 4 4 0 0 1 1196.98 222.8 L 1196.98 238.8 A 4 4 0 0 1 1192.98 242.8 L 1130 242.8 A 4 4 0 0 1 1126 238.8 Z" />
+    </g>
+    <text x="1130" y="234.925" font-size="11" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#15803D">正式版</text>
+    <text x="954" y="272.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">逐文件精读清单</text>
+    <text x="954" y="304.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#166534" data-pptx-reflow-width="236">第 0 步自足认知 + 14 项机<tspan x="954" dy="22.4" data-paragraph-join-space="0">器验收</tspan></text>
+    <line x1="954" y1="416.8" x2="1190" y2="416.8" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="954" y="441.55" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">352 项测试全部通过 · Lua 支持</text>
+  </g>
+  <g id="v41-additions" data-pptx-bounds="71.5 498.29 1137 103.01">
+    <g id="preset-9" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 498.8 270.5 102" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 515.8 A 17 17 0 0 1 89 498.8 L 325.5 498.8 A 17 17 0 0 1 342.5 515.8 L 342.5 583.8 A 17 17 0 0 1 325.5 600.8 L 89 600.8 A 17 17 0 0 1 72 583.8 Z" />
+    </g>
+    <use data-icon="tabler-outline/map" x="88" y="512.8" size="26" fill="#15803D" stroke-width="1.8" />
+    <text x="122" y="530.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">精读清单</text>
+    <text x="88" y="568.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">导航与进度统一由清单承担</text>
+    <g id="preset-10" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="360.5 498.8 270.5 102" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 360.5 515.8 A 17 17 0 0 1 377.5 498.8 L 614 498.8 A 17 17 0 0 1 631 515.8 L 631 583.8 A 17 17 0 0 1 614 600.8 L 377.5 600.8 A 17 17 0 0 1 360.5 583.8 Z" />
+    </g>
+    <use data-icon="tabler-outline/check" x="376.5" y="512.8" size="26" fill="#15803D" stroke-width="1.8" />
+    <text x="410.5" y="530.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">14 项验收</text>
+    <text x="376.5" y="568.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">C1–C14，FAIL 清零才交付</text>
+    <g id="preset-11" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="649 498.8 270.5 102" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 649 515.8 A 17 17 0 0 1 666 498.8 L 902.5 498.8 A 17 17 0 0 1 919.5 515.8 L 919.5 583.8 A 17 17 0 0 1 902.5 600.8 L 666 600.8 A 17 17 0 0 1 649 583.8 Z" />
+    </g>
+    <use data-icon="tabler-outline/code" x="665" y="512.8" size="26" fill="#15803D" stroke-width="1.8" />
+    <text x="699" y="530.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">Lua 支持</text>
+    <text x="665" y="568.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">extract_skeleton 新增 .lua</text>
+    <g id="preset-12" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="937.5 498.8 270.5 102" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 937.5 515.8 A 17 17 0 0 1 954.5 498.8 L 1191 498.8 A 17 17 0 0 1 1208 515.8 L 1208 583.8 A 17 17 0 0 1 1191 600.8 L 954.5 600.8 A 17 17 0 0 1 937.5 583.8 Z" />
+    </g>
+    <use data-icon="tabler-outline/star" x="953.5" y="512.8" size="26" fill="#15803D" stroke-width="1.8" />
+    <text x="987.5" y="530.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">352 测试</text>
+    <text x="953.5" y="568.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">7 套测试全部通过</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#64748B">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#64748B">12 / 14</text>
+  </g>
+</svg>

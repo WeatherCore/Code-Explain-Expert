@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "hashes": {
+    "svg_output/01_cover.svg": "446a3e1ac13c7bc9de4d86987fb51241c285dad4465a7df2d90e6ab3e1f0745c",
+    "svg_output/02_problem.svg": "aa1198e3ff1588d9c3f27edcf08a7d472c64e003cbe80ceb0acadeb8e53aca91",
+    "svg_output/03_method.svg": "68d4b8358ecea4375898f3b06860be73081716bfdaf5cec31d2e04a9b24822af",
+    "svg_output/04_checklist.svg": "08e3c31cbc5f00f93f43ce0f912aa32b5d82ffe6ef6051e93046e9cc588244d9",
+    "svg_output/05_tiers.svg": "8298a43e8bd61ead9905efe2bc8ce8c3284ab9a3e08d9fe154cc3c42e806891b",
+    "svg_output/06_annotation.svg": "da9814cf1113e73fac1cb5d1fe394cebcce211d777fa1a463dd5addc32d93a49",
+    "svg_output/07_density.svg": "a8783fa0a0a7a66f1e53998815042ef8a5460421516faad110ec1475ae80a962",
+    "svg_output/08_redlines.svg": "b67cf6fe6eb22c5c69a111bb176e1c32b958170fb11e2eb1ac22000b854b0ddc",
+    "svg_output/09_verify.svg": "1bb0619bf95c13703000081f11f197878d07765241e50a2c84c9596875b2b806",
+    "svg_output/10_numbers.svg": "8bbd29eddfd732e26e35a83078abdb81b041ce1ff3ebbfff09935c7ec8fdb685",
+    "svg_output/11_start.svg": "afb514aecd515b7f8f59cf7a52126331904640b789c58942b7068d23b5af2cb8",
+    "svg_output/12_evolution.svg": "33674a11f17efddaede46f4f6f38fef9906af705dc8fe5994594050d78c66cec",
+    "svg_output/13_fit.svg": "6d6f20e52b374c5b0c9b0164d2293566d0a6ede4d150d530ad30bcb98600ac58",
+    "svg_output/14_closing.svg": "59a7c72d0d1ca1a916b4533e2a70812f92a2ef8bcde1d4a6cb8d946ec3b58496"
+  }
+}

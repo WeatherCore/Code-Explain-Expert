@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#0B1220" />
+  <g id="title-block" data-pptx-bounds="72 50 1049.9 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#F87171" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#F87171">THE RED LINE · 客户项目保护</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">六条红线：违反即事故</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">v3 曾发生「客户项目被误传远端」事故，v4.0 因此全面加固——每一条都写进验证清单可自查。</text>
+  </g>
+  <g id="rule-01" data-pptx-bounds="71.5 190.3 366.33 147">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 190.8 365.33333333 146" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 215.13 A 24.33 24.33 0 0 1 96.33 190.8 L 413 190.8 A 24.33 24.33 0 0 1 437.33 215.13 L 437.33 312.47 A 24.33 24.33 0 0 1 413 336.8 L 96.33 336.8 A 24.33 24.33 0 0 1 72 312.47 Z" />
+    </g>
+    <rect x="72" y="190.8" width="365.33333333" height="3" fill="#F87171" stroke="none" />
+    <text x="90" y="221.85" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#F87171">01</text>
+    <use data-icon="tabler-outline/git-branch" x="391.33333333" y="206.8" size="28" fill="#F87171" stroke-width="1.8" />
+    <text x="90" y="250.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">不执行任何 git 写操作</text>
+    <text x="90" y="282.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2" data-pptx-reflow-width="329.33333333">commit / push / stash / branch / checkout /<tspan x="90" dy="23.2" data-paragraph-join-space="1">reset… 一律禁止，只允许只读查询</tspan></text>
+  </g>
+  <g id="rule-02" data-pptx-bounds="456.82 190.3 366.35 147">
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="457.33333333 190.8 365.33333333 146" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 457.33 215.13 A 24.33 24.33 0 0 1 481.67 190.8 L 798.33 190.8 A 24.33 24.33 0 0 1 822.67 215.13 L 822.67 312.47 A 24.33 24.33 0 0 1 798.33 336.8 L 481.67 336.8 A 24.33 24.33 0 0 1 457.33 312.47 Z" />
+    </g>
+    <rect x="457.33333333" y="190.8" width="365.33333333" height="3" fill="#F87171" stroke="none" />
+    <text x="475.33333333" y="221.85" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#F87171">02</text>
+    <use data-icon="tabler-outline/hash" x="776.66666667" y="206.8" size="28" fill="#F87171" stroke-width="1.8" />
+    <text x="475.33333333" y="250.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">不污染客户项目目录</text>
+    <text x="475.33333333" y="282.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2" data-pptx-reflow-width="329.33333333">.bak / skeleton.json / chunks.json 全部落<tspan x="475.33333333" dy="23.2" data-paragraph-join-space="1">skill 目录 .work/，完成后清理</tspan></text>
+  </g>
+  <g id="rule-03" data-pptx-bounds="842.16 190.3 366.34 147">
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="842.66666667 190.8 365.33333333 146" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 842.67 215.13 A 24.33 24.33 0 0 1 867 190.8 L 1183.67 190.8 A 24.33 24.33 0 0 1 1208 215.13 L 1208 312.47 A 24.33 24.33 0 0 1 1183.67 336.8 L 867 336.8 A 24.33 24.33 0 0 1 842.67 312.47 Z" />
+    </g>
+    <rect x="842.66666667" y="190.8" width="365.33333333" height="3" fill="#F87171" stroke="none" />
+    <text x="860.66666667" y="221.85" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#F87171">03</text>
+    <use data-icon="tabler-outline/cloud-off" x="1162" y="206.8" size="28" fill="#F87171" stroke-width="1.8" />
+    <text x="860.66666667" y="250.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">不上传任何远端</text>
+    <text x="860.66666667" y="282.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2" data-pptx-reflow-width="329.33333333">GitHub / GitLab / Gitee / 内部 Git / 网盘 /<tspan x="860.66666667" dy="23.2" data-paragraph-join-space="1">对象存储，一个都不碰</tspan></text>
+  </g>
+  <g id="rule-04" data-pptx-bounds="71.5 356.29 366.33 147.01">
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 356.8 365.33333333 146" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 381.13 A 24.33 24.33 0 0 1 96.33 356.8 L 413 356.8 A 24.33 24.33 0 0 1 437.33 381.13 L 437.33 478.47 A 24.33 24.33 0 0 1 413 502.8 L 96.33 502.8 A 24.33 24.33 0 0 1 72 478.47 Z" />
+    </g>
+    <rect x="72" y="356.8" width="365.33333333" height="3" fill="#F87171" stroke="none" />
+    <text x="90" y="387.85" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#F87171">04</text>
+    <use data-icon="tabler-outline/shield" x="391.33333333" y="372.8" size="28" fill="#F87171" stroke-width="1.8" />
+    <text x="90" y="416.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">不替用户做备份决策</text>
+    <text x="90" y="448.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2" data-pptx-reflow-width="329.33333333">备份与版本控制由用户负责，skill 只告知待<tspan x="90" dy="23.2" data-paragraph-join-space="0">改清单 + 提醒自行备份</tspan></text>
+  </g>
+  <g id="rule-05" data-pptx-bounds="456.82 356.29 366.35 147.01">
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="457.33333333 356.8 365.33333333 146" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 457.33 381.13 A 24.33 24.33 0 0 1 481.67 356.8 L 798.33 356.8 A 24.33 24.33 0 0 1 822.67 381.13 L 822.67 478.47 A 24.33 24.33 0 0 1 798.33 502.8 L 481.67 502.8 A 24.33 24.33 0 0 1 457.33 478.47 Z" />
+    </g>
+    <rect x="457.33333333" y="356.8" width="365.33333333" height="3" fill="#F87171" stroke="none" />
+    <text x="475.33333333" y="387.85" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#F87171">05</text>
+    <use data-icon="tabler-outline/refresh" x="776.66666667" y="372.8" size="28" fill="#F87171" stroke-width="1.8" />
+    <text x="475.33333333" y="416.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">回滚由用户主导</text>
+    <text x="475.33333333" y="448.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2" data-pptx-reflow-width="329.33333333">只提示命令（git checkout -- &lt;files&gt;），<tspan x="475.33333333" dy="23.2" data-paragraph-join-space="0">绝不代为执行</tspan></text>
+  </g>
+  <g id="rule-06" data-pptx-bounds="842.16 356.29 366.34 147.01">
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="842.66666667 356.8 365.33333333 146" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 842.67 381.13 A 24.33 24.33 0 0 1 867 356.8 L 1183.67 356.8 A 24.33 24.33 0 0 1 1208 381.13 L 1208 478.47 A 24.33 24.33 0 0 1 1183.67 502.8 L 867 502.8 A 24.33 24.33 0 0 1 842.67 478.47 Z" />
+    </g>
+    <rect x="842.66666667" y="356.8" width="365.33333333" height="3" fill="#F87171" stroke="none" />
+    <text x="860.66666667" y="387.85" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#F87171">06</text>
+    <use data-icon="tabler-outline/file-text" x="1162" y="372.8" size="28" fill="#F87171" stroke-width="1.8" />
+    <text x="860.66666667" y="416.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">已有文档绝不覆盖</text>
+    <text x="860.66666667" y="448.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2" data-pptx-reflow-width="329.33333333">已有 README / Description 等保持原样；<tspan x="860.66666667" dy="23.2" data-paragraph-join-space="0">更新只补缺失章节</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#2C3A55" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#8A97AC">08 / 14</text>
+  </g>
+</svg>

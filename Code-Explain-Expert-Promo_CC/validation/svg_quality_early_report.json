@@ -1,0 +1,806 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "early",
+  "canonical_authoring": true,
+  "target": "D:\\1\\Code-Explain-Expert\\Code-Explain-Expert-Promo_20261226",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "064e9fb54912acc10299af44218a6799be06b013d09c38c2e05bb44ff1496e1b",
+    "file_count": 5,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "a57f02354e2ff4fcaccc4f907c0c6aee58866a6dc551dc8acaf58052822c07e6"
+      },
+      {
+        "file": "02_problem.svg",
+        "sha256": "a4907a43fda885728554c4cd17ce192938e6823cc7cd4ab39e4df5be3e8549c6"
+      },
+      {
+        "file": "03_method.svg",
+        "sha256": "907c1ad5ea8b100dc069af980fdc27d62d200279a538ab5481354b52cf89bf90"
+      },
+      {
+        "file": "04_checklist.svg",
+        "sha256": "7e66573b1d64d6aea49e20ea7cb8a7268085e4a22ff5455dacd00af68f357732"
+      },
+      {
+        "file": "05_tiers.svg",
+        "sha256": "29505e0140020ad66ff484acb96f66c5a14229d6c69b5e5eb79a31d686212a9e"
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "passed": 0,
+    "warnings": 5,
+    "errors": 0,
+    "file_errors": 0,
+    "file_warnings": 5,
+    "project_errors": 0,
+    "project_warnings": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 10,
+      "issues": [
+        {
+          "file": "01_cover.svg",
+          "message": "Body font median 15 pt (balanced, target 13.5 pt), 41.67% of 168 body characters below 12.75 pt (30% limit)."
+        },
+        {
+          "file": "02_problem.svg",
+          "message": "Body font median 12 pt (balanced, target 13.5 pt), 53.21% of 218 body characters below 12.75 pt (30% limit)."
+        },
+        {
+          "file": "03_method.svg",
+          "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 49.68% of 312 body characters below 12.75 pt (30% limit)."
+        },
+        {
+          "file": "04_checklist.svg",
+          "message": "Top-heavy 464 × 96px box at (744, 273.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack."
+        },
+        {
+          "file": "04_checklist.svg",
+          "message": "Top-heavy 464 × 96px box at (744, 379.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack."
+        },
+        {
+          "file": "04_checklist.svg",
+          "message": "Top-heavy 464 × 96px box at (744, 485.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack."
+        },
+        {
+          "file": "04_checklist.svg",
+          "message": "Top-heavy 464 × 96px box at (744, 591.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack."
+        },
+        {
+          "file": "04_checklist.svg",
+          "message": "Body font median 12 pt (balanced, target 13.5 pt), 63.39% of 336 body characters below 12.75 pt (30% limit)."
+        },
+        {
+          "file": "05_tiers.svg",
+          "message": "Low contrast on solid background for text \"Code-Explain-Expert v4.0…\" (12px): fg #8A97AC on bg #A2AEC2 (1.32:1 < 4.5:1)"
+        },
+        {
+          "file": "05_tiers.svg",
+          "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 17.38% of 305 body characters below 12.75 pt (30% limit)."
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 5,
+    "totals": {
+      "text_elements": 115,
+      "image_placements": 0,
+      "shaped_clips": 0,
+      "nested_crops": 0,
+      "icons": 11,
+      "svg_geometry_elements": 345,
+      "preset_shapes": 37,
+      "expressive_preset_shapes": 0,
+      "page_frame_elements": 9,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 1,
+      "filter_uses": 2,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "shaped_clips": 0,
+      "icons": 4,
+      "presets": 5,
+      "expressive_presets": 0,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 1,
+      "filter_uses": 1,
+      "text_effects": 0
+    },
+    "relationship_pages": null,
+    "relationship_none_pages": null,
+    "relationship_unparsed_pages": null,
+    "geometry_elements": {
+      "circle": 10,
+      "ellipse": 0,
+      "line": 8,
+      "path": 1,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 326
+    },
+    "preset_names": {
+      "roundRect": 37
+    },
+    "expressive_preset_names": {},
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_fit_modes": {
+      "meet": 0,
+      "slice": 0,
+      "none": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "typography": {
+    "total_visible_chars": 1615,
+    "p10_pt": 9.0,
+    "p50_pt": 12.0,
+    "p90_pt": 17.2,
+    "pct_below_11pt": 22.5,
+    "pct_below_12pt": 30.3,
+    "smallest_slides": [
+      {
+        "slide": "01_cover.svg",
+        "visible_chars": 233,
+        "p50_pt": 12.0,
+        "pct_below_11pt": 38.6
+      },
+      {
+        "slide": "02_problem.svg",
+        "visible_chars": 264,
+        "p50_pt": 12.0,
+        "pct_below_11pt": 23.9
+      },
+      {
+        "slide": "03_method.svg",
+        "visible_chars": 358,
+        "p50_pt": 12.0,
+        "pct_below_11pt": 19.8
+      }
+    ],
+    "densest_slides": [
+      {
+        "slide": "04_checklist.svg",
+        "visible_chars": 398,
+        "p50_pt": 12.0
+      },
+      {
+        "slide": "05_tiers.svg",
+        "visible_chars": 362,
+        "p50_pt": 12.8
+      },
+      {
+        "slide": "03_method.svg",
+        "visible_chars": 358,
+        "p50_pt": 12.0
+      }
+    ],
+    "by_category": {
+      "body": {
+        "pct_chars": 82.9,
+        "p50_pt": 12.8
+      },
+      "footer_source": {
+        "pct_chars": 17.1,
+        "p50_pt": 9.0
+      }
+    }
+  },
+  "font_usage": [
+    {
+      "family": "Consolas",
+      "language": "zh-CN",
+      "slots": [
+        "latin",
+        "ea"
+      ],
+      "digits": true
+    },
+    {
+      "family": "Segoe UI, Microsoft YaHei",
+      "language": "zh-CN",
+      "slots": [
+        "latin",
+        "ea"
+      ],
+      "digits": true
+    }
+  ],
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": [],
+    "visual_craft": []
+  },
+  "diagnostics": [
+    {
+      "page": "01_cover.svg",
+      "severity": "warning",
+      "message": "Body font median 15 pt (balanced, target 13.5 pt), 41.67% of 168 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 168,
+        "body_median_pt": 15.0,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 41.67,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "02_problem.svg",
+      "severity": "warning",
+      "message": "Body font median 12 pt (balanced, target 13.5 pt), 53.21% of 218 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 218,
+        "body_median_pt": 12.0,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 53.21,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "03_method.svg",
+      "severity": "warning",
+      "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 49.68% of 312 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 312,
+        "body_median_pt": 12.75,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 49.68,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "04_checklist.svg",
+      "severity": "warning",
+      "message": "Top-heavy 464 × 96px box at (744, 273.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+      "rule": "top_heavy_box_content",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Use s.measure_text() to shrink the box or vertically center the stack.",
+      "metrics": {
+        "box_bounds": [
+          744.0,
+          273.24,
+          464.0,
+          96.0
+        ],
+        "top_pad": 12.0,
+        "bottom_pad": 32.80000000000001,
+        "line_count": 2
+      },
+      "element_id": "preset-8",
+      "group_id": "checklist-promises"
+    },
+    {
+      "page": "04_checklist.svg",
+      "severity": "warning",
+      "message": "Top-heavy 464 × 96px box at (744, 379.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+      "rule": "top_heavy_box_content",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Use s.measure_text() to shrink the box or vertically center the stack.",
+      "metrics": {
+        "box_bounds": [
+          744.0,
+          379.24,
+          464.0,
+          96.0
+        ],
+        "top_pad": 12.0,
+        "bottom_pad": 32.80000000000001,
+        "line_count": 2
+      },
+      "element_id": "preset-9",
+      "group_id": "checklist-promises"
+    },
+    {
+      "page": "04_checklist.svg",
+      "severity": "warning",
+      "message": "Top-heavy 464 × 96px box at (744, 485.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+      "rule": "top_heavy_box_content",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Use s.measure_text() to shrink the box or vertically center the stack.",
+      "metrics": {
+        "box_bounds": [
+          744.0,
+          485.24,
+          464.0,
+          96.0
+        ],
+        "top_pad": 12.0,
+        "bottom_pad": 32.799999999999955,
+        "line_count": 2
+      },
+      "element_id": "preset-10",
+      "group_id": "checklist-promises"
+    },
+    {
+      "page": "04_checklist.svg",
+      "severity": "warning",
+      "message": "Top-heavy 464 × 96px box at (744, 591.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+      "rule": "top_heavy_box_content",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Use s.measure_text() to shrink the box or vertically center the stack.",
+      "metrics": {
+        "box_bounds": [
+          744.0,
+          591.24,
+          464.0,
+          96.0
+        ],
+        "top_pad": 12.0,
+        "bottom_pad": 32.799999999999955,
+        "line_count": 2
+      },
+      "element_id": "preset-11",
+      "group_id": "checklist-promises"
+    },
+    {
+      "page": "04_checklist.svg",
+      "severity": "warning",
+      "message": "Body font median 12 pt (balanced, target 13.5 pt), 63.39% of 336 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 336,
+        "body_median_pt": 12.0,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 63.39,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "05_tiers.svg",
+      "severity": "warning",
+      "message": "Low contrast on solid background for text \"Code-Explain-Expert v4.0…\" (12px): fg #8A97AC on bg #A2AEC2 (1.32:1 < 4.5:1)",
+      "rule": "svg_contract",
+      "repair_kind": "semantic_decision",
+      "fix_hint": "Correct the reported SVG declaration in the named file and rerun the same gate.",
+      "metrics": {},
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "05_tiers.svg",
+      "severity": "warning",
+      "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 17.38% of 305 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 305,
+        "body_median_pt": 12.75,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 17.38,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    }
+  ],
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\Code-Explain-Expert-Promo_20261226\\svg_output\\01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Body font median 15 pt (balanced, target 13.5 pt), 41.67% of 168 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 1,
+            "filter_uses": 2,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 23,
+              "circle": 9,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 7,
+            "preset_names": {
+              "roundRect": 7
+            },
+            "page_frame_elements": 7,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 2
+      },
+      "passed": true,
+      "source_sha256": "a57f02354e2ff4fcaccc4f907c0c6aee58866a6dc551dc8acaf58052822c07e6"
+    },
+    {
+      "file": "02_problem.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\Code-Explain-Expert-Promo_20261226\\svg_output\\02_problem.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Body font median 12 pt (balanced, target 13.5 pt), 53.21% of 218 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 1,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 290,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 4,
+            "preset_names": {
+              "roundRect": 4
+            },
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "a4907a43fda885728554c4cd17ce192938e6823cc7cd4ab39e4df5be3e8549c6"
+    },
+    {
+      "file": "03_method.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\Code-Explain-Expert-Promo_20261226\\svg_output\\03_method.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Body font median 12.75 pt (balanced, target 13.5 pt), 49.68% of 312 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 1,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 1
+            },
+            "preset_shapes": 5,
+            "preset_names": {
+              "roundRect": 5
+            },
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "907c1ad5ea8b100dc069af980fdc27d62d200279a538ab5481354b52cf89bf90"
+    },
+    {
+      "file": "04_checklist.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\Code-Explain-Expert-Promo_20261226\\svg_output\\04_checklist.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Top-heavy 464 × 96px box at (744, 273.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+        "Top-heavy 464 × 96px box at (744, 379.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+        "Top-heavy 464 × 96px box at (744, 485.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+        "Top-heavy 464 × 96px box at (744, 591.24) has 12.0px top padding and 32.8px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+        "Body font median 12 pt (balanced, target 13.5 pt), 63.39% of 336 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 36,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 4,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 11,
+            "preset_names": {
+              "roundRect": 11
+            },
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 36,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "7e66573b1d64d6aea49e20ea7cb8a7268085e4a22ff5455dacd00af68f357732"
+    },
+    {
+      "file": "05_tiers.svg",
+      "path": "D:\\1\\Code-Explain-Expert\\Code-Explain-Expert-Promo_20261226\\svg_output\\05_tiers.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Low contrast on solid background for text \"Code-Explain-Expert v4.0…\" (12px): fg #8A97AC on bg #A2AEC2 (1.32:1 < 4.5:1)",
+        "Body font median 12.75 pt (balanced, target 13.5 pt), 17.38% of 305 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 30,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 7,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 10,
+            "preset_names": {
+              "roundRect": 10
+            },
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI, Microsoft YaHei"
+        ],
+        "text_elements": 30,
+        "tspan_elements": 5
+      },
+      "passed": true,
+      "source_sha256": "29505e0140020ad66ff484acb96f66c5a14229d6c69b5e5eb79a31d686212a9e"
+    }
+  ]
+}

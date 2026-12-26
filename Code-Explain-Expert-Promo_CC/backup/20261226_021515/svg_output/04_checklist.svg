@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="title-block" data-pptx-bounds="72 50 1038.57 169.24">
+    <rect x="72" y="54" width="4" height="16" fill="#15803D" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#15803D">THE MAP · 逐文件精读清单</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B" data-pptx-reflow-width="1136">STUDY_CHECKLIST.md：一份自带全局认知的<tspan x="72" dy="52.44" data-paragraph-join-space="0">路线表</tspan></text>
+    <text x="72" y="211.19" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">第 0 步讲清“这项目是什么”，第 1–N 步回答“从哪读、读到哪、还有多少没读”。</text>
+  </g>
+  <g id="checklist-anatomy" data-pptx-bounds="71.5 243.24 621 398.5">
+    <text x="72" y="256.84" font-size="16" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#64748B">清单长这样 · 七板块结构</text>
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 273.24 620 44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 280.57 A 7.33 7.33 0 0 1 79.33 273.24 L 684.67 273.24 A 7.33 7.33 0 0 1 692 280.57 L 692 309.91 A 7.33 7.33 0 0 1 684.67 317.24 L 79.33 317.24 A 7.33 7.33 0 0 1 72 309.91 Z" />
+    </g>
+    <text x="86" y="300.865" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">01</text>
+    <text x="130" y="301.99" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">头部三行声明</text>
+    <text x="320" y="301.24" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">覆盖范围 / 分工定位 / 说明来源</text>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 327.24 620 44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 334.57 A 7.33 7.33 0 0 1 79.33 327.24 L 684.67 327.24 A 7.33 7.33 0 0 1 692 334.57 L 692 363.91 A 7.33 7.33 0 0 1 684.67 371.24 L 79.33 371.24 A 7.33 7.33 0 0 1 72 363.91 Z" />
+    </g>
+    <text x="86" y="354.865" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">02</text>
+    <text x="130" y="355.99" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">一、使用说明</text>
+    <text x="320" y="355.24" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">4 层分级表 + 勾选规则 + 时间估算总表</text>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 381.24 620 44" fill="#DCFCE7" stroke="#86C79A" stroke-width="1">
+      <path d="M 72 388.57 A 7.33 7.33 0 0 1 79.33 381.24 L 684.67 381.24 A 7.33 7.33 0 0 1 692 388.57 L 692 417.91 A 7.33 7.33 0 0 1 684.67 425.24 L 79.33 425.24 A 7.33 7.33 0 0 1 72 417.91 Z" />
+    </g>
+    <text x="86" y="408.865" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#15803D">03</text>
+    <text x="130" y="409.99" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">第 0 步 全局认知</text>
+    <text x="320" y="409.24" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#15803D">项目一句话 + 核心概念表 + 主链路 + 字典表</text>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 435.24 620 44" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 442.57 A 7.33 7.33 0 0 1 79.33 435.24 L 684.67 435.24 A 7.33 7.33 0 0 1 692 442.57 L 692 471.91 A 7.33 7.33 0 0 1 684.67 479.24 L 79.33 479.24 A 7.33 7.33 0 0 1 72 471.91 Z" />
+    </g>
+    <text x="86" y="462.865" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">04</text>
+    <text x="130" y="463.99" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">第 1…N 步 模块清单</text>
+    <text x="320" y="463.24" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1E293B">每文件一行：标记 → 链接 → 说明</text>
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 489.24 620 44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 496.57 A 7.33 7.33 0 0 1 79.33 489.24 L 684.67 489.24 A 7.33 7.33 0 0 1 692 496.57 L 692 525.91 A 7.33 7.33 0 0 1 684.67 533.24 L 79.33 533.24 A 7.33 7.33 0 0 1 72 525.91 Z" />
+    </g>
+    <text x="86" y="516.865" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">05</text>
+    <text x="130" y="517.99" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">附录 A</text>
+    <text x="320" y="517.24" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">配置与数据文件</text>
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 543.24 620 44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 550.57 A 7.33 7.33 0 0 1 79.33 543.24 L 684.67 543.24 A 7.33 7.33 0 0 1 692 550.57 L 692 579.91 A 7.33 7.33 0 0 1 684.67 587.24 L 79.33 587.24 A 7.33 7.33 0 0 1 72 579.91 Z" />
+    </g>
+    <text x="86" y="570.865" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">06</text>
+    <text x="130" y="571.99" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">附录 B</text>
+    <text x="320" y="571.24" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">全量核对表（折叠，编号 1..N）</text>
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 597.24 620 44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 72 604.57 A 7.33 7.33 0 0 1 79.33 597.24 L 684.67 597.24 A 7.33 7.33 0 0 1 692 604.57 L 692 633.91 A 7.33 7.33 0 0 1 684.67 641.24 L 79.33 641.24 A 7.33 7.33 0 0 1 72 633.91 Z" />
+    </g>
+    <text x="86" y="624.865" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">07</text>
+    <text x="130" y="625.99" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#475569">附录 C</text>
+    <text x="320" y="625.24" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#0369A1">三条精读路径：速览 / 主线 / 全量</text>
+  </g>
+  <g id="checklist-promises" data-pptx-bounds="743.5 243.24 465 444.5">
+    <text x="744" y="256.84" font-size="16" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#64748B">四条不可让渡的承诺</text>
+    <g id="preset-8" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="744 273.24 464 96" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 744 289.24 A 16 16 0 0 1 760 273.24 L 1192 273.24 A 16 16 0 0 1 1208 289.24 L 1208 353.24 A 16 16 0 0 1 1192 369.24 L 760 369.24 A 16 16 0 0 1 744 353.24 Z" />
+    </g>
+    <use data-icon="tabler-outline/stack-2" x="760" y="303.24" size="30" fill="#0369A1" stroke-width="1.8" />
+    <text x="804" y="308.24" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">全量覆盖</text>
+    <text x="804" y="340.84" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">骨架里的文件一个不漏，能回答“还有多少没读”。</text>
+    <g id="preset-9" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="744 379.24 464 96" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 744 395.24 A 16 16 0 0 1 760 379.24 L 1192 379.24 A 16 16 0 0 1 1208 395.24 L 1208 459.24 A 16 16 0 0 1 1192 475.24 L 760 475.24 A 16 16 0 0 1 744 459.24 Z" />
+    </g>
+    <use data-icon="tabler-outline/numbers" x="760" y="409.24" size="30" fill="#0369A1" stroke-width="1.8" />
+    <text x="804" y="414.24" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">数字自洽</text>
+    <text x="804" y="446.84" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">步标题、时间表、附录 B、头部总数四处吻合。</text>
+    <g id="preset-10" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="744 485.24 464 96" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 744 501.24 A 16 16 0 0 1 760 485.24 L 1192 485.24 A 16 16 0 0 1 1208 501.24 L 1208 565.24 A 16 16 0 0 1 1192 581.24 L 760 581.24 A 16 16 0 0 1 744 565.24 Z" />
+    </g>
+    <use data-icon="tabler-outline/target" x="760" y="515.24" size="30" fill="#0369A1" stroke-width="1.8" />
+    <text x="804" y="520.24" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">每题可判分</text>
+    <text x="804" y="552.84" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">每步 2–5 道自检题，答不出就回炉重读。</text>
+    <g id="preset-11" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="744 591.24 464 96" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1">
+      <path d="M 744 607.24 A 16 16 0 0 1 760 591.24 L 1192 591.24 A 16 16 0 0 1 1208 607.24 L 1208 671.24 A 16 16 0 0 1 1192 687.24 L 760 687.24 A 16 16 0 0 1 744 671.24 Z" />
+    </g>
+    <use data-icon="tabler-outline/compass" x="760" y="621.24" size="30" fill="#0369A1" stroke-width="1.8" />
+    <text x="804" y="626.24" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#1E293B">导航自足</text>
+    <text x="804" y="658.84" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#475569">只读这一份清单就能建立全局心智。</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#64748B">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#64748B">04 / 14</text>
+  </g>
+</svg>

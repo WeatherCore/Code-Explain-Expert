@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#0B1220" />
+  <g id="title-block" data-pptx-bounds="72 50 1005.29 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#22C55E" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#22C55E">THE PROBLEM · 为什么需要它</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">面对 770 个文件，真正的问题不是看不懂代码</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">而是不知道从哪读起、读完没有、哪里藏着坑。</text>
+  </g>
+  <g id="problem-wall" data-pptx-bounds="72 190.8 412 241">
+    <text x="72" y="204.4" font-size="16" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">一个 770 文件的后端仓库</text>
+    <rect x="72" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="220.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="236.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="252.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="268.8" width="12" height="12" fill="#FBBF24" stroke="none" fill-opacity="0.9" />
+    <rect x="232" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="268.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="284.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="300.8" width="12" height="12" fill="#FBBF24" stroke="none" fill-opacity="0.9" />
+    <rect x="424" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="300.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="316.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="332.8" width="12" height="12" fill="#FBBF24" stroke="none" fill-opacity="0.9" />
+    <rect x="152" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="332.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="348.8" width="12" height="12" fill="#FBBF24" stroke="none" fill-opacity="0.9" />
+    <rect x="328" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="348.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="200" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="364.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="88" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="104" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="120" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="136" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="152" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="168" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="184" y="380.8" width="12" height="12" fill="#FBBF24" stroke="none" fill-opacity="0.9" />
+    <rect x="200" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="216" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="232" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="248" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="264" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="280" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="296" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="312" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="328" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="344" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="360" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="376" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="392" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="408" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="424" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="440" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="456" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="472" y="380.8" width="12" height="12" fill="#233350" stroke="none" />
+    <rect x="72" y="417.8" width="12" height="12" fill="#233350" stroke="none" />
+    <text x="92" y="426.55" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">看起来一样的文件</text>
+    <rect x="262" y="417.8" width="12" height="12" fill="#FBBF24" stroke="none" fill-opacity="0.9" />
+    <text x="282" y="426.55" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">真正关键、藏着坑的 5 个</text>
+  </g>
+  <g id="pain-0" data-pptx-bounds="719.5 190.3 489 91">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="720 190.8 488 90" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 720 205.8 A 15 15 0 0 1 735 190.8 L 1193 190.8 A 15 15 0 0 1 1208 205.8 L 1208 265.8 A 15 15 0 0 1 1193 280.8 L 735 280.8 A 15 15 0 0 1 720 265.8 Z" />
+    </g>
+    <text x="738" y="235.2" font-size="24" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#FBBF24">01</text>
+    <text x="786" y="223.8" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">不知道从哪读起</text>
+    <text x="786" y="250.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">目录树复制不出阅读顺序，入口与核心被埋在一起。</text>
+  </g>
+  <g id="pain-1" data-pptx-bounds="719.5 294.29 489 91.01">
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="720 294.8 488 90" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 720 309.8 A 15 15 0 0 1 735 294.8 L 1193 294.8 A 15 15 0 0 1 1208 309.8 L 1208 369.8 A 15 15 0 0 1 1193 384.8 L 735 384.8 A 15 15 0 0 1 720 369.8 Z" />
+    </g>
+    <text x="738" y="339.2" font-size="24" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#FBBF24">02</text>
+    <text x="786" y="327.8" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">读完不知有没有漏</text>
+    <text x="786" y="354.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">没有勾选、没有总数，永远怀疑自己漏了什么。</text>
+  </g>
+  <g id="pain-2" data-pptx-bounds="719.5 398.29 489 91.01">
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="720 398.8 488 90" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 720 413.8 A 15 15 0 0 1 735 398.8 L 1193 398.8 A 15 15 0 0 1 1208 413.8 L 1208 473.8 A 15 15 0 0 1 1193 488.8 L 735 488.8 A 15 15 0 0 1 720 473.8 Z" />
+    </g>
+    <text x="738" y="443.2" font-size="24" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#FBBF24">03</text>
+    <text x="786" y="431.8" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">看懂了却读不懂为什么</text>
+    <text x="786" y="458.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">代码写着“怎么做”，没人说“为什么这样写”。</text>
+  </g>
+  <g id="problem-takeaway" data-pptx-bounds="71.5 599.5 1137 65">
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 600 1136 64" fill="#14321F" stroke="#1E5A38" stroke-width="1">
+      <path d="M 72 610.67 A 10.67 10.67 0 0 1 82.67 600 L 1197.33 600 A 10.67 10.67 0 0 1 1208 610.67 L 1208 653.33 A 10.67 10.67 0 0 1 1197.33 664 L 82.67 664 A 10.67 10.67 0 0 1 72 653.33 Z" />
+    </g>
+    <use data-icon="tabler-outline/target" x="92" y="616" size="32" fill="#22C55E" stroke-width="1.8" />
+    <text x="142" y="638.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#86EFAC">它不重构你的代码，它让代码开口说话——先画地图，再写批注。</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#2C3A55" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#8A97AC">02 / 14</text>
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#0B1220" />
+  <g id="title-block" data-pptx-bounds="72 50 780.16 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#22C55E" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#22C55E">THE FACTS · 数字说话</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">零依赖、零外传、可验证的工程实现</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">纯 Python 标准库 / 5 个确定性脚本 / 352 项自动化测试实测通过。</text>
+  </g>
+  <g id="kpi-0" data-pptx-bounds="71.5 190.3 367.68 113">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 190.8 366.66666667 112" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 209.47 A 18.67 18.67 0 0 1 90.67 190.8 L 420 190.8 A 18.67 18.67 0 0 1 438.67 209.47 L 438.67 284.13 A 18.67 18.67 0 0 1 420 302.8 L 90.67 302.8 A 18.67 18.67 0 0 1 72 284.13 Z" />
+    </g>
+    <rect x="72" y="190.8" width="3" height="112" fill="#22C55E" stroke="none" />
+    <text x="94" y="236.5" font-size="42" text-anchor="start" font-weight="bold" font-style="normal" fill="#22C55E">352</text>
+    <text x="94" y="266.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">自动化测试</text>
+    <text x="94" y="288.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">7 套测试 352 passed / 0 failed</text>
+  </g>
+  <g id="kpi-1" data-pptx-bounds="456.17 190.3 367.67 113">
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="456.66666667 190.8 366.66666667 112" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 456.67 209.47 A 18.67 18.67 0 0 1 475.33 190.8 L 804.67 190.8 A 18.67 18.67 0 0 1 823.33 209.47 L 823.33 284.13 A 18.67 18.67 0 0 1 804.67 302.8 L 475.33 302.8 A 18.67 18.67 0 0 1 456.67 284.13 Z" />
+    </g>
+    <rect x="456.66666667" y="190.8" width="3" height="112" fill="#38BDF8" stroke="none" />
+    <text x="478.66666667" y="236.5" font-size="42" text-anchor="start" font-weight="bold" font-style="normal" fill="#38BDF8">14</text>
+    <text x="478.66666667" y="266.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">覆盖语言</text>
+    <text x="478.66666667" y="288.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">Java / Python / JS / TS / Go / Lua…</text>
+  </g>
+  <g id="kpi-2" data-pptx-bounds="840.83 190.3 367.67 113">
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="841.33333333 190.8 366.66666667 112" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 841.33 209.47 A 18.67 18.67 0 0 1 860 190.8 L 1189.33 190.8 A 18.67 18.67 0 0 1 1208 209.47 L 1208 284.13 A 18.67 18.67 0 0 1 1189.33 302.8 L 860 302.8 A 18.67 18.67 0 0 1 841.33 284.13 Z" />
+    </g>
+    <rect x="841.33333333" y="190.8" width="3" height="112" fill="#A78BFA" stroke="none" />
+    <text x="863.33333333" y="236.5" font-size="42" text-anchor="start" font-weight="bold" font-style="normal" fill="#A78BFA">5</text>
+    <text x="863.33333333" y="266.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">确定性脚本</text>
+    <text x="863.33333333" y="288.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">纯标准库，零 pip 依赖</text>
+  </g>
+  <g id="kpi-3" data-pptx-bounds="71.5 320.29 367.68 113.01">
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 320.8 366.66666667 112" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 339.47 A 18.67 18.67 0 0 1 90.67 320.8 L 420 320.8 A 18.67 18.67 0 0 1 438.67 339.47 L 438.67 414.13 A 18.67 18.67 0 0 1 420 432.8 L 90.67 432.8 A 18.67 18.67 0 0 1 72 414.13 Z" />
+    </g>
+    <rect x="72" y="320.8" width="3" height="112" fill="#22C55E" stroke="none" />
+    <text x="94" y="366.5" font-size="42" text-anchor="start" font-weight="bold" font-style="normal" fill="#22C55E">0/0/0</text>
+    <text x="94" y="396.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">结构性校验</text>
+    <text x="94" y="418.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">review_skill.py 实测零风险</text>
+  </g>
+  <g id="kpi-4" data-pptx-bounds="456.17 320.29 367.67 113.01">
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="456.66666667 320.8 366.66666667 112" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 456.67 339.47 A 18.67 18.67 0 0 1 475.33 320.8 L 804.67 320.8 A 18.67 18.67 0 0 1 823.33 339.47 L 823.33 414.13 A 18.67 18.67 0 0 1 804.67 432.8 L 475.33 432.8 A 18.67 18.67 0 0 1 456.67 414.13 Z" />
+    </g>
+    <rect x="456.66666667" y="320.8" width="3" height="112" fill="#FBBF24" stroke="none" />
+    <text x="478.66666667" y="366.5" font-size="42" text-anchor="start" font-weight="bold" font-style="normal" fill="#FBBF24">14/14</text>
+    <text x="478.66666667" y="396.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">清单验收</text>
+    <text x="478.66666667" y="418.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">黄金样例机器验收全项 PASS</text>
+  </g>
+  <g id="kpi-5" data-pptx-bounds="840.83 320.29 367.67 113.01">
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="841.33333333 320.8 366.66666667 112" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 841.33 339.47 A 18.67 18.67 0 0 1 860 320.8 L 1189.33 320.8 A 18.67 18.67 0 0 1 1208 339.47 L 1208 414.13 A 18.67 18.67 0 0 1 1189.33 432.8 L 860 432.8 A 18.67 18.67 0 0 1 841.33 414.13 Z" />
+    </g>
+    <rect x="841.33333333" y="320.8" width="3" height="112" fill="#38BDF8" stroke="none" />
+    <text x="863.33333333" y="366.5" font-size="42" text-anchor="start" font-weight="bold" font-style="normal" fill="#38BDF8">55+</text>
+    <text x="863.33333333" y="396.95" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">Agent 运行时</text>
+    <text x="863.33333333" y="418.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">Claude Code / Codex / Cursor…</text>
+  </g>
+  <g id="test-breakdown" data-pptx-bounds="72 452.8 1076 199.2">
+    <text x="72" y="467.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">352 项测试分布 — 全部 PASS</text>
+    <text x="72" y="502.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">清单验收</text>
+    <rect x="176" y="491.8" width="916" height="12" rx="3" fill="#1A2438" stroke="none" />
+    <rect x="176" y="491.8" width="916" height="12" rx="3" fill="#22C55E" stroke="none" fill-opacity="0.9" />
+    <text x="1148" y="502.4" font-size="16" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#22C55E">91</text>
+    <text x="72" y="526.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">注释验收</text>
+    <rect x="176" y="515.8" width="916" height="12" rx="3" fill="#1A2438" stroke="none" />
+    <rect x="176" y="515.8" width="734.81318681" height="12" rx="3" fill="#38BDF8" stroke="none" fill-opacity="0.9" />
+    <text x="1148" y="526.4" font-size="16" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#38BDF8">73</text>
+    <text x="72" y="550.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">骨架提取</text>
+    <rect x="176" y="539.8" width="916" height="12" rx="3" fill="#1A2438" stroke="none" />
+    <rect x="176" y="539.8" width="573.75824176" height="12" rx="3" fill="#A78BFA" stroke="none" fill-opacity="0.9" />
+    <text x="1148" y="550.4" font-size="16" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#A78BFA">57</text>
+    <text x="72" y="574.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">冒烟</text>
+    <rect x="176" y="563.8" width="916" height="12" rx="3" fill="#1A2438" stroke="none" />
+    <rect x="176" y="563.8" width="442.9010989" height="12" rx="3" fill="#FBBF24" stroke="none" fill-opacity="0.9" />
+    <text x="1148" y="574.4" font-size="16" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#FBBF24">44</text>
+    <text x="72" y="598.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">并发隔离</text>
+    <rect x="176" y="587.8" width="916" height="12" rx="3" fill="#1A2438" stroke="none" />
+    <rect x="176" y="587.8" width="432.83516484" height="12" rx="3" fill="#22C55E" stroke="none" fill-opacity="0.9" />
+    <text x="1148" y="598.4" font-size="16" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#22C55E">43</text>
+    <text x="72" y="622.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">取源</text>
+    <rect x="176" y="611.8" width="916" height="12" rx="3" fill="#1A2438" stroke="none" />
+    <rect x="176" y="611.8" width="221.45054945" height="12" rx="3" fill="#38BDF8" stroke="none" fill-opacity="0.9" />
+    <text x="1148" y="622.4" font-size="16" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#38BDF8">22</text>
+    <text x="72" y="646.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">切块</text>
+    <rect x="176" y="635.8" width="916" height="12" rx="3" fill="#1A2438" stroke="none" />
+    <rect x="176" y="635.8" width="221.45054945" height="12" rx="3" fill="#A78BFA" stroke="none" fill-opacity="0.9" />
+    <text x="1148" y="646.4" font-size="16" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#A78BFA">22</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#2C3A55" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#8A97AC">10 / 14</text>
+  </g>
+</svg>

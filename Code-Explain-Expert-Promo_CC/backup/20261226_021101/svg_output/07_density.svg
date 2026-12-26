@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#0B1220" />
+  <g id="title-block" data-pptx-bounds="72 50 1111.03 116.8">
+    <rect x="72" y="54" width="4" height="16" fill="#22C55E" stroke="none" />
+    <text x="86" y="61.05" font-size="13" font-family="Consolas" text-anchor="start" letter-spacing="2" font-weight="bold" font-style="normal" fill="#22C55E">THE GUARD · 机器验收</text>
+    <text x="72" y="115.1" font-size="46" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">注释质量不靠自觉：三道门槛，单文件判定</text>
+    <text x="72" y="158.75" font-size="23" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">verify_annotations.py 每个文件写完立即跑——零逻辑改动 + 密度三门槛，PASS 才进入下一个文件。</text>
+  </g>
+  <g id="zero-change" data-pptx-bounds="71.5 190.3 561 251">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 190.8 560 250" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 72 232.47 A 41.67 41.67 0 0 1 113.67 190.8 L 590.33 190.8 A 41.67 41.67 0 0 1 632 232.47 L 632 399.13 A 41.67 41.67 0 0 1 590.33 440.8 L 113.67 440.8 A 41.67 41.67 0 0 1 72 399.13 Z" />
+    </g>
+    <use data-icon="tabler-outline/git-branch" x="96" y="214.8" size="34" fill="#22C55E" stroke-width="1.8" />
+    <text x="142" y="238.9" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">逻辑零改动</text>
+    <text x="100" y="287.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">把注释摘掉后逐字比对原文件：只允许新增注释行。<tspan x="100" dy="27.2" data-paragraph-soft-break="0" data-paragraph-line-break="1">字符串字面量也参与比对（Python docstring 除外），</tspan><tspan x="100" dy="27.2" data-paragraph-soft-break="0" data-paragraph-line-break="1">同长度字符串被改也能检出。</tspan></text>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="100 374.8 504 40" fill="#0B1220" stroke="#3D4F70" stroke-width="1">
+      <path d="M 100 381.47 A 6.67 6.67 0 0 1 106.67 374.8 L 597.33 374.8 A 6.67 6.67 0 0 1 604 381.47 L 604 408.13 A 6.67 6.67 0 0 1 597.33 414.8 L 106.67 414.8 A 6.67 6.67 0 0 1 100 408.13 Z" />
+    </g>
+    <text x="116" y="400.8" font-size="16" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#86EFAC">+ // 只加注释 − 逻辑零改动</text>
+  </g>
+  <g id="density-gates" data-pptx-bounds="671.5 190.8 537 314.5">
+    <text x="672" y="205.25" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">密度三门槛 · 单文件判定</text>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="672 224.8 536 88" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 672 239.47 A 14.67 14.67 0 0 1 686.67 224.8 L 1193.33 224.8 A 14.67 14.67 0 0 1 1208 239.47 L 1208 298.13 A 14.67 14.67 0 0 1 1193.33 312.8 L 686.67 312.8 A 14.67 14.67 0 0 1 672 298.13 Z" />
+    </g>
+    <text x="692" y="252.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">函数级注释</text>
+    <text x="1098" y="251.5" font-size="22" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#22C55E">100%</text>
+    <text x="692" y="280.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">每个函数都要有说明</text>
+    <rect x="692" y="294.8" width="496" height="6" rx="3" fill="#22304A" stroke="none" />
+    <rect x="692" y="294.8" width="496" height="6" rx="3" fill="#22C55E" stroke="none" />
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="672 320.8 536 88" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 672 335.47 A 14.67 14.67 0 0 1 686.67 320.8 L 1193.33 320.8 A 14.67 14.67 0 0 1 1208 335.47 L 1208 394.13 A 14.67 14.67 0 0 1 1193.33 408.8 L 686.67 408.8 A 14.67 14.67 0 0 1 672 394.13 Z" />
+    </g>
+    <text x="692" y="348.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">关键逻辑行覆盖</text>
+    <text x="1098" y="347.5" font-size="22" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#38BDF8">≥ 90%</text>
+    <text x="692" y="376.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">分支 / 外部调用 / 关键赋值 / 字段</text>
+    <rect x="692" y="390.8" width="496" height="6" rx="3" fill="#22304A" stroke="none" />
+    <rect x="692" y="390.8" width="446.4" height="6" rx="3" fill="#38BDF8" stroke="none" />
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="672 416.8 536 88" fill="#111A2B" stroke="#2C3A55" stroke-width="1">
+      <path d="M 672 431.47 A 14.67 14.67 0 0 1 686.67 416.8 L 1193.33 416.8 A 14.67 14.67 0 0 1 1208 431.47 L 1208 490.13 A 14.67 14.67 0 0 1 1193.33 504.8 L 686.67 504.8 A 14.67 14.67 0 0 1 672 490.13 Z" />
+    </g>
+    <text x="692" y="444.1" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#F1F5F9">注释-代码比</text>
+    <text x="1098" y="443.5" font-size="22" font-family="Consolas" text-anchor="end" font-weight="bold" font-style="normal" fill="#FBBF24">≥ 0.8</text>
+    <text x="692" y="472.4" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A2AEC2">注释行数 ÷ 代码行数</text>
+    <rect x="692" y="486.8" width="496" height="6" rx="3" fill="#22304A" stroke="none" />
+    <rect x="692" y="486.8" width="396.8" height="6" rx="3" fill="#FBBF24" stroke="none" />
+  </g>
+  <g id="density-note" data-pptx-bounds="71.5 530.29 1137 55.01">
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 530.8 1136 54" fill="#14321F" stroke="#1E5A38" stroke-width="1">
+      <path d="M 72 539.8 A 9 9 0 0 1 81 530.8 L 1199 530.8 A 9 9 0 0 1 1208 539.8 L 1208 575.8 A 9 9 0 0 1 1199 584.8 L 81 584.8 A 9 9 0 0 1 72 575.8 Z" />
+    </g>
+    <use data-icon="tabler-outline/alert-circle" x="90" y="542.8" size="28" fill="#22C55E" stroke-width="1.8" />
+    <text x="130" y="561.8" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#86EFAC">FAIL 按未覆盖行号补注复检；不达标不算完成，绝不“差不多就行”。</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="71.5 673.5 1137 22.9">
+    <line x1="72" y1="674" x2="1208" y2="674" fill="none" stroke="#2C3A55" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="692.2" font-size="12" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="normal" font-style="normal" fill="#8A97AC">Code-Explain-Expert v4.0 · WeatherReport · MIT</text>
+    <text x="1068" y="692.2" font-size="12" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#8A97AC">07 / 14</text>
+  </g>
+</svg>
