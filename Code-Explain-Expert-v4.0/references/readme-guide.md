@@ -1,18 +1,18 @@
 # README 写作规范——唯一权威
 
 > 生成或更新项目 README 时**只读本文件**，风格把握不准时对照 `samples/README/README1.md`（产品型黄金案例：透明 AI Agent 系统）与 `samples/README/README2.md`（学习型黄金案例：12306 高并发购票）。
-> README 与 ZHIDAO.md 是配套产物但定位不同：README 是"项目门面"（给访客看，30 秒决定要不要深入了解），ZHIDAO.md 是"项目地图"（给开发者看，通读代码用）。
+> README 与 STUDY_CHECKLIST.md 是配套产物但定位不同：README 是"项目门面"（给访客看，30 秒决定要不要深入了解），STUDY_CHECKLIST.md 是"项目地图 + 逐文件进度表"（给开发者看，通读代码用）。
 
 ## 1. 定位区别（必须分清）
 
-| 维度 | README.md | ZHIDAO.md | Description.md |
+| 维度 | README.md | STUDY_CHECKLIST.md | Description.md |
 |---|---|---|---|
-| 读者 | 项目访客 / GitHub 浏览者 / 接手评估者 | 要通读源码的开发者 | 列表浏览者 / 搜索者 |
-| 篇幅 | 不设硬限制（长内容用折叠收纳） | 300-800 行（详尽） | 中文版 ≤ 350 字符（GitHub About 硬约束），英文版不设限 |
-| 深度 | 是什么 / 怎么用 / 亮点在哪 | 为什么 / 机制 / 逐文件导读 | 是什么 + 含金量机制 + 技术栈 + 场景（3-4 句） |
+| 读者 | 项目访客 / GitHub 浏览者 / 接手评估者 | 要逐文件精读源码的开发者 | 列表浏览者 / 搜索者 |
+| 篇幅 | 不设硬限制（长内容用折叠收纳） | 全量文件 + 第 0 步全局认知（篇幅随文件数） | 中文版 ≤ 350 字符（GitHub About 硬约束），英文版不设限 |
+| 深度 | 是什么 / 怎么用 / 亮点在哪 | 为什么 / 机制 / 逐文件导读与进度 | 是什么 + 含金量机制 + 技术栈 + 场景（3-4 句） |
 | 场景 | GitHub 首页 / 项目门面 | 开发者通读代码 | GitHub About / 卡片 / 简历 / 搜索摘要 |
 | 格式 | Markdown（徽章 + mermaid + emoji 章节） | Markdown | 纯文本（无 markdown 语法） |
-| 位置 | 项目根目录（覆盖或追加） | 项目根目录（新建） | 项目根目录（新建） |
+| 位置 | 项目根目录（覆盖或追加） | 项目根目录（新建；已有绝不覆盖） | 项目根目录（新建；已有绝不覆盖） |
 
 > Description.md 的详细规范见 `description-guide.md`。
 
@@ -77,8 +77,8 @@
 5. **表格是信息密度担当**：对比、环境、变量、API、技术栈一律表格化，不用大段 prose
 6. **长内容一律 `<details>`**：`<details><summary><b>📁 完整目录结构</b>（点击展开）</summary>…</details>`
 7. **emoji 章节头**：`## ✨ 功能全景`、`## 🏗️ 架构总览`、`## 🚀 快速开始`——全文统一，导航锚点与章节标题严格对应
-8. **中文为主，术语中英对照**：与 ZHIDAO.md 风格一致，`Agent（智能体）`
-9. **项目结构章末指向 ZHIDAO.md**：必须有"逐文件深度导读见 [ZHIDAO.md](ZHIDAO.md)"
+8. **中文为主，术语中英对照**：与 STUDY_CHECKLIST.md 风格一致，`Agent（智能体）`
+9. **项目结构章末指向逐文件导读**：已生成 `STUDY_CHECKLIST.md` 时必须有"逐文件深度导读见 [STUDY_CHECKLIST.md](STUDY_CHECKLIST.md)"；未生成时不强求
 10. **篇幅不设硬限制**：信息密度才是目标——该展开的展开、该折叠的折叠，不为凑篇幅注水，也不为控制篇幅砍掉有价值的章节
 
 ## 6. 已有 README 的处理策略（重要）
@@ -89,7 +89,7 @@
 |---|---|
 | 用户明确要"重写 README" | 先告知将覆盖的内容，用户确认后按本指南整体重写 |
 | 用户要"更新 README" / "补全 README" | 保留原有内容，只补缺失板块、更新过时信息；新增内容用 `<!-- CC: 新增 -->` 标记；原 README 风格与本指南冲突时**尊重原文风格**，仅在其风格内补充 |
-| 已有 README 且用户没提 README | 不动，只生成 ZHIDAO.md |
+| 已有 README 且用户没提 README | 不动，只做本次要的其他产物（如 STUDY_CHECKLIST.md） |
 
 **红线**：绝不在用户没要求的情况下擅自改 README.md。
 
@@ -97,10 +97,10 @@
 
 | README 板块 | skeleton.json 来源 |
 |---|---|
-| 项目名 / 一句话定位 | `project_root` + 已有 README + ZHIDAO.md（若已生成）综合判断 |
+| 项目名 / 一句话定位 | `project_root` + 已有 README + STUDY_CHECKLIST.md（若已生成）综合判断 |
 | 徽章行 / 技术栈表 | `language_hint` + 构建标志文件（pom.xml / package.json / requirements.txt / go.mod）中的依赖与版本 |
 | 架构 mermaid 图 | `modules` 分层 + `dependency_links` 出入度（高频被依赖 → 中间层；高出度 → 入口层） |
-| 功能全景 / 核心亮点 | 入度最高的文件（核心业务）+ ZHIDAO.md 的架构章节 |
+| 功能全景 / 核心亮点 | 入度最高的文件（核心业务）+ skeleton 的 `modules` / `dependency_links`（+ STUDY_CHECKLIST.md 第 0 步若已生成） |
 | 项目结构目录树 | `modules`（二级深度 + emoji 分区注释） |
 | 快速开始 | 构建标志文件推断安装/编译/启动命令；`entry_points` 推断启动类与端口 |
 | 配置说明表 | 配置文件（application.yaml / .env.example / config.py）中的配置项 |
@@ -114,6 +114,6 @@
 - [ ] 技术栈、配置、环境要求均已表格化
 - [ ] 快速开始命令 100% 可复制，编号步骤完整（环境 → 初始化 → 配置 → 编译 → 启动 → 体验链路）
 - [ ] 长内容（完整目录 / API 一览 / 各模块明细）用 `<details>` 折叠
-- [ ] 目录树带 emoji 分区注释；项目结构章末指向 ZHIDAO.md
+- [ ] 目录树带 emoji 分区注释；项目结构章末指向 STUDY_CHECKLIST.md（若已生成）
 - [ ] Roadmap（如有）用 checkbox；尾部居中含贡献 + License + Star 号召
 - [ ] 已有 README 时未被覆盖（除非用户明确要求重写）
