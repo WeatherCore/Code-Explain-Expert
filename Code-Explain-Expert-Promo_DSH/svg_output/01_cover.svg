@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="cover" font-family="Segoe UI, Microsoft YaHei">
+  <defs>
+    <radialGradient cx="0.78" cy="0.18" r="0.78" id="gradient-1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAF7" />
+    </radialGradient>
+    <pattern id="pattern-1" data-pptx-pattern="smGrid" patternUnits="userSpaceOnUse" width="12" height="12">
+      <rect width="12" height="12" fill="#FFFFFF" fill-opacity="0" />
+      <path fill="none" stroke="#E3E0D6" stroke-width="0.5" stroke-opacity="0.7" d="M3 0V12 M9 0V12 M0 3H12 M0 9H12" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#gradient-1)" />
+  <g id="bg-grid" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#pattern-1)" fill-opacity="0.7" stroke="none" />
+  </g>
+  <g id="top-rail" data-pptx-bounds="72 56 1136 19.2">
+    <rect x="72" y="61" width="8" height="8" fill="#A16207" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#A16207">OPEN SOURCE SKILL / v4.1</text>
+    <text x="1208" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="end" letter-spacing="1.2" font-weight="normal" font-style="normal" fill="#4B5563">CEE / 2026</text>
+  </g>
+  <g id="cover-copy" data-pptx-bounds="71.5 116 569 529.2">
+    <text x="72" y="197.6" font-size="96" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">让代码<tspan x="72" dy="97.92" data-paragraph-soft-break="0" data-paragraph-line-break="1">开口说话</tspan></text>
+    <text x="72" y="395.5" font-size="30" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.2" font-weight="bold" font-style="normal" fill="#A16207">Code-Explain-Expert</text>
+    <text x="72" y="434.7" font-size="22" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">大型项目的精读清单与意图级注释 Skill</text>
+    <text x="72" y="475" font-size="20" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">把陌生仓库，读成一本带地图和批注的书。</text>
+    <line x1="72" y1="512" x2="640" y2="512" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="543.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">01</text>
+    <text x="112" y="541.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">先宏观后微观</text>
+    <text x="292" y="543.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">02</text>
+    <text x="332" y="541.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">意图级注释</text>
+    <text x="494" y="543.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">03</text>
+    <text x="534" y="541.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">逻辑零改动</text>
+    <a href="https://github.com/WeatherCore/Code-Explain-Expert">
+      <g id="cover-repo-link">
+        <use data-icon="tabler-outline/star" x="72" y="592" size="22" fill="#A16207" stroke-width="1.8" />
+        <text x="104" y="603.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">github.com/WeatherCore/Code-Explain-Expert</text>
+      </g>
+    </a>
+    <text x="72" y="639.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.4" font-weight="normal" font-style="normal" fill="#5F6B7A">v4.0 正式目录 · 现行 v4.1 内容 · MIT</text>
+  </g>
+  <g id="cover-book" data-pptx-bounds="677.45 113.28 533.68 502.44">
+    <g id="cover-book-inner" transform="rotate(-2.5 950 360)">
+      <rect x="688" y="166" width="512" height="438" fill="#E9E7DF" stroke="#DCD9CF" stroke-width="1" />
+      <rect x="700" y="152" width="240" height="432" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+      <rect x="950" y="152" width="250" height="432" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+      <rect x="938" y="150" width="14" height="436" fill="#FAFAF7" stroke="#DCD9CF" stroke-width="1" />
+      <line x1="945" y1="154" x2="945" y2="582" fill="none" stroke="#A16207" stroke-width="1" stroke-opacity="1" />
+      <polygon fill="#F2C14E" stroke="none" points="916,124 936,124 936,258 926,247 916,258" />
+      <text x="720" y="189.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">STUDY_CHECKLIST.md</text>
+      <rect x="720" y="226" width="12" height="12" fill="none" stroke="#4B5563" stroke-width="1.2" />
+      <text x="742" y="236.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">第 0 步 全局认知</text>
+      <rect x="720" y="268" width="12" height="12" fill="none" stroke="#4B5563" stroke-width="1.2" />
+      <text x="742" y="278.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">四层分级</text>
+      <rect x="720" y="310" width="12" height="12" fill="none" stroke="#4B5563" stroke-width="1.2" />
+      <text x="742" y="320.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">每步自检题</text>
+      <rect x="720" y="352" width="12" height="12" fill="none" stroke="#4B5563" stroke-width="1.2" />
+      <text x="742" y="362.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">三条精读路径</text>
+      <rect x="720" y="394" width="12" height="12" fill="none" stroke="#4B5563" stroke-width="1.2" />
+      <text x="742" y="404.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">14 项机器验收</text>
+      <rect x="748" y="474" width="150" height="58" fill="none" stroke="#A16207" stroke-width="1.4" />
+      <text x="758" y="506.1" font-size="26" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">14 / 14</text>
+      <text x="758" y="527.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.4" font-weight="normal" font-style="normal" fill="#A16207">PASS</text>
+      <text x="972" y="189.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#6D28D9">OrderServiceImpl.java</text>
+      <text x="972" y="237.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#A16207">// 幂等闸门</text>
+      <text x="972" y="261.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">PaymentRecord record =</text>
+      <text x="972" y="285.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">  paymentMapper</text>
+      <text x="972" y="309.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">    .findByOrderNo(</text>
+      <text x="972" y="333.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">      ...);</text>
+      <text x="972" y="357.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">if (record != null) {</text>
+      <text x="972" y="381.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#A16207">  // 已支付，不重复扣款</text>
+      <text x="972" y="405.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">return alreadyPaid();</text>
+      <text x="972" y="429.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#4B5563">}</text>
+      <use data-icon="tabler-outline/star" x="1116" y="502" size="42" fill="#A16207" stroke-width="1.8" />
+    </g>
+  </g>
+  <g id="cover-chrome" data-pptx-bounds="675.5 115.5 1 525">
+    <line x1="676" y1="116" x2="676" y2="640" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+  </g>
+</svg>

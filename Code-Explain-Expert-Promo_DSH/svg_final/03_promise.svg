@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#FAFAF7" />
+  <g id="promise-head" data-pptx-bounds="72 56 578.76 140.8">
+    <rect x="72" y="61" width="8" height="8" fill="#A16207" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#A16207">THE PROMISE / 02</text>
+    <text x="72" y="131.7" font-size="42" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">不是重构，不是文档搬运。<tspan x="72" dy="50.4" data-paragraph-soft-break="0" data-paragraph-line-break="1">是让代码第一次被真正读懂。</tspan></text>
+  </g>
+  <g id="promise-cols" data-pptx-bounds="72 245.5 780.5 387">
+    <line x1="432" y1="246" x2="432" y2="632" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <line x1="852" y1="246" x2="852" y2="632" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="352" font-size="120" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">01</text>
+    <text x="72" y="439.5" font-size="30" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">先给地图</text>
+    <text x="72" y="480.15" font-size="19" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563" data-pptx-reflow-width="330">先扫全仓骨架，生成自带全局认知的<tspan x="72" dy="28.5" data-paragraph-join-space="0">精读清单。先看地图，再进城。</tspan></text>
+    <!-- icon: tabler-outline/map-2 -->
+  <g transform="translate(72, 576) scale(1.75)" fill="none" stroke="#A16207" stroke-width="1.8">
+    <path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 4v13"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 7v5.5"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 18v.01"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="452" y="361" font-size="100" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#6D28D9">02</text>
+    <text x="452" y="439.5" font-size="30" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">再写批注</text>
+    <text x="452" y="480.15" font-size="19" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563" data-pptx-reflow-width="370">每条注释解释：为什么存在、解决什么、<tspan x="452" dy="28.5" data-paragraph-join-space="0">哪里有坑。读不懂就标「待确认」。</tspan></text>
+    <!-- icon: tabler-outline/code -->
+  <g transform="translate(452, 576) scale(1.75)" fill="none" stroke="#6D28D9" stroke-width="1.8">
+    <path d="M7 8l-4 4l4 4"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 8l4 4l-4 4"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 4l-4 16"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+  <g id="promise-zero" data-pptx-bounds="872 236 336 396">
+    <rect x="872" y="236" width="336" height="396" fill="#F2C14E" stroke="none" />
+    <text x="896" y="341" font-size="100" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">03</text>
+    <text x="896" y="425.2" font-size="32" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">不动逻辑</text>
+    <text x="896" y="465" font-size="20" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111" data-pptx-reflow-width="282">只加注释；写入前确认；<tspan x="896" dy="29" data-paragraph-join-space="0">零改动校验。</tspan></text>
+    <!-- icon: tabler-outline/shield-check -->
+  <g transform="translate(896, 540) scale(2)" fill="none" stroke="#111111" stroke-width="2">
+    <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 19l2 2l4 -4"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="956" y="561.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#111111">ZERO LOGIC CHANGE</text>
+  </g>
+  <g id="promise-foot" data-pptx-bounds="72 654 348.73 21.6">
+    <text x="72" y="669.3" font-size="18" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.3" font-weight="normal" font-style="normal" fill="#A16207">先宏观，后微观；只加注释，不改逻辑。</text>
+  </g>
+  <line x1="72" y1="686" x2="1208" y2="686" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" id="rule-1" data-pptx-role="decoration" />
+  <g id="footer" data-pptx-bounds="72 694 1136 15" font-family="Consolas, Microsoft YaHei" font-size="12.5" font-weight="normal" font-style="normal">
+    <text x="72" y="704.625" text-anchor="start" letter-spacing="1.1" fill="#5F6B7A">CEE / CODE-EXPLAIN-EXPERT</text>
+    <text x="1208" y="704.625" text-anchor="end" fill="#4B5563">03 / 12</text>
+  </g>
+</svg>

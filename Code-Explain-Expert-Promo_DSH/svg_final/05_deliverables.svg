@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#FAFAF7" />
+  <g id="deliver-head" data-pptx-bounds="72 56 683.09 113.6">
+    <rect x="72" y="61" width="8" height="8" fill="#A16207" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#A16207">WHAT YOU GET / 03</text>
+    <text x="72" y="130" font-size="40" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">三件交付物，先给地图，再给门面。</text>
+    <text x="72" y="163.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">STUDY_CHECKLIST 是主产物；README 与 Description 只在你要的时候出现。</text>
+  </g>
+  <g id="deliver-checklist" data-pptx-bounds="71.3 176 601.4 428.7">
+    <rect x="72" y="176" width="260" height="30" fill="#F2C14E" stroke="none" />
+    <text x="84" y="196.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">STUDY_CHECKLIST.md</text>
+    <rect x="72" y="206" width="600" height="398" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+    <text x="96" y="235.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#A16207">01 / THE MAP</text>
+    <text x="96" y="270.1" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">自带全局认知的精读清单</text>
+    <!-- icon: tabler-outline/circle-check -->
+  <g transform="translate(96, 298) scale(0.833333333333)" fill="none" stroke="#A16207" stroke-width="2">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 12l2 2l4 -4"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="126" y="311.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">项目一句话 + 核心概念表</text>
+    <!-- icon: tabler-outline/circle-check -->
+  <g transform="translate(96, 336) scale(0.833333333333)" fill="none" stroke="#A16207" stroke-width="2">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 12l2 2l4 -4"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="126" y="349.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">主链路编号链（≤ 8 站）</text>
+    <!-- icon: tabler-outline/circle-check -->
+  <g transform="translate(96, 374) scale(0.833333333333)" fill="none" stroke="#A16207" stroke-width="2">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 12l2 2l4 -4"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="126" y="387.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">项目字典表（Redis key / 错误码 / 枚举）</text>
+    <!-- icon: tabler-outline/circle-check -->
+  <g transform="translate(96, 412) scale(0.833333333333)" fill="none" stroke="#A16207" stroke-width="2">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 12l2 2l4 -4"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="126" y="425.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">四层分级 + 每步自检题</text>
+    <line x1="96" y1="456" x2="648" y2="456" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="96" y="487.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#6D28D9">02 / THE PROOF</text>
+    <text x="96" y="518.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">14 项机器验收</text>
+    <text x="96" y="547.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">全量覆盖 / 数字自洽 / 范围守卫 / 结构完整</text>
+    <rect x="492" y="476" width="154" height="60" fill="none" stroke="#A16207" stroke-width="1.5" />
+    <text x="504" y="508.1" font-size="26" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">14 / 14</text>
+    <text x="504" y="529.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.4" font-weight="normal" font-style="normal" fill="#A16207">PASS</text>
+    <text x="96" y="587.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" fill="#5F6B7A">七板块 · 四层分级 · 三条精读路径</text>
+  </g>
+  <g id="deliver-readme" data-pptx-bounds="703.5 176 505 220.5">
+    <rect x="704" y="176" width="160" height="30" fill="#C4B5FD" stroke="none" />
+    <text x="716" y="196.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">README.md</text>
+    <rect x="704" y="206" width="504" height="190" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1" />
+    <text x="728" y="255.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#6D28D9">OPTIONAL / 2b</text>
+    <text x="728" y="288.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">README 黄金门面</text>
+    <text x="728" y="321.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563" data-pptx-reflow-width="440">徽章 + mermaid 架构图 + 折叠收纳；已有 README 绝<tspan x="728" dy="23.2" data-paragraph-join-space="0">不覆盖。</tspan></text>
+    <!-- icon: tabler-outline/file-text -->
+  <g transform="translate(1128, 248) scale(1.41666666667)" fill="none" stroke="#6D28D9" stroke-width="1.8">
+    <path d="M14 3v4a1 1 0 0 0 1 1h4"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 9l1 0"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 13l6 0"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 17l6 0"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+  <g id="deliver-description" data-pptx-bounds="703.5 386 505 220.5">
+    <rect x="704" y="386" width="180" height="30" fill="#BAE6FD" stroke="none" />
+    <text x="716" y="406.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Description.md</text>
+    <rect x="704" y="416" width="504" height="190" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1" />
+    <text x="728" y="465.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#0369A1">OPTIONAL / 2c</text>
+    <text x="728" y="498.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Description 中英名片</text>
+    <text x="728" y="531.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563" data-pptx-reflow-width="440">中文 ≤ 350 字符 / 英文不设限；含金量段写清机制与解决<tspan x="728" dy="23.2" data-paragraph-join-space="0">的问题。</tspan></text>
+    <!-- icon: tabler-outline/file-certificate -->
+  <g transform="translate(1128, 458) scale(1.41666666667)" fill="none" stroke="#0369A1" stroke-width="1.8">
+    <path d="M14 3v4a1 1 0 0 0 1 1h4"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 8v-3a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3 14a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4.5 17l-1.5 5l3 -1.5l3 1.5l-1.5 -5"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+  <g id="deliver-note" data-pptx-bounds="72 636 548.5 19.2">
+    <text x="72" y="649.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#A16207">不请自来就是越权：README / Description / 清单，已有文档保持原样。</text>
+  </g>
+  <line x1="72" y1="686" x2="1208" y2="686" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" id="rule-1" data-pptx-role="decoration" />
+  <g id="footer" data-pptx-bounds="72 694 1136 15" font-family="Consolas, Microsoft YaHei" font-size="12.5" font-weight="normal" font-style="normal">
+    <text x="72" y="704.625" text-anchor="start" letter-spacing="1.1" fill="#5F6B7A">CEE / CODE-EXPLAIN-EXPERT</text>
+    <text x="1208" y="704.625" text-anchor="end" fill="#4B5563">05 / 12</text>
+  </g>
+</svg>

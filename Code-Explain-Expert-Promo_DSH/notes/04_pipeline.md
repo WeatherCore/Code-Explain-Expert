@@ -1,0 +1,1 @@
+流程分五步。第 0 步先列出待改文件清单并提醒你自行备份，确认后才动笔；第 1 步用 extract_skeleton.py 提取全仓骨架和依赖图；第 2 步生成 STUDY_CHECKLIST.md，并用 verify_checklist.py 跑 14 项机器验收；第 2b/2c 步按需生成 README 和 Description；第 3 步用 fetch_sources.py 分批取全文，逐文件写注释，再用 verify_annotations.py 检查零改动和密度三门槛。五个脚本都只依赖 Python 标准库，中间产物统一落在 .work/<task-id>/ 里。超过 500 行先切块，超过 200 个文件先做单模块样板。

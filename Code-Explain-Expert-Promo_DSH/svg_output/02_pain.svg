@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#FAFAF7" />
+  <g id="pain-bg" data-pptx-bounds="71.5 99.5 1137 1">
+    <line x1="72" y1="100" x2="1208" y2="100" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+  </g>
+  <g id="pain-number" data-pptx-bounds="71 120 466 539.2">
+    <text x="72" y="341" font-size="260" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">770</text>
+    <text x="72" y="477.5" font-size="30" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">个文件</text>
+    <text x="72" y="517.3" font-size="18" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.5" font-weight="normal" font-style="normal" fill="#4B5563">15 万行 · 0 张地图</text>
+    <line x1="72" y1="552" x2="536" y2="552" fill="none" stroke="#B91C1C" stroke-width="2" stroke-opacity="1" />
+    <text x="72" y="592.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#B91C1C">不是能力问题，是导航问题。</text>
+    <text x="72" y="653.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.8" font-weight="normal" font-style="normal" fill="#5F6B7A">README 场景示例</text>
+  </g>
+  <g id="pain-copy" data-pptx-bounds="619.5 120 589 454.4">
+    <rect x="620" y="125" width="8" height="8" fill="#B91C1C" stroke="none" />
+    <text x="638" y="133.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#B91C1C">THE PROBLEM / 01</text>
+    <text x="620" y="197.4" font-size="44" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">你不是读不懂代码。<tspan x="620" dy="51.92" data-paragraph-soft-break="0" data-paragraph-line-break="1">你只是不知道从哪开始。</tspan></text>
+    <text x="620" y="309" font-size="20" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563" data-pptx-reflow-width="580">接手一个几十万行的遗留仓库：入口不明、文件成海、注释只<tspan x="620" dy="30" data-paragraph-join-space="0">复述语法，还不敢让 AI 碰客户项目。</tspan></text>
+    <use data-icon="tabler-outline/x" x="620" y="407" size="20" fill="#B91C1C" stroke-width="2.2" />
+    <text x="650" y="420.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">没有地图，不知道先读哪</text>
+    <use data-icon="tabler-outline/x" x="920" y="407" size="20" fill="#B91C1C" stroke-width="2.2" />
+    <text x="950" y="420.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">注释是流水账，读完零收获</text>
+    <use data-icon="tabler-outline/x" x="620" y="465" size="20" fill="#B91C1C" stroke-width="2.2" />
+    <text x="650" y="478.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">怕 AI 改坏逻辑，不敢用</text>
+    <use data-icon="tabler-outline/x" x="920" y="465" size="20" fill="#B91C1C" stroke-width="2.2" />
+    <text x="950" y="478.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">客户源码，不能出本机</text>
+    <line x1="620" y1="530" x2="1208" y2="530" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" />
+    <text x="620" y="566.7" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">结果：越读越慢，越不敢动。</text>
+  </g>
+  <line x1="72" y1="686" x2="1208" y2="686" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" id="rule-1" data-pptx-role="decoration" />
+  <g id="footer" data-pptx-bounds="72 694 1136 15" font-family="Consolas, Microsoft YaHei" font-size="12.5" font-weight="normal" font-style="normal">
+    <text x="72" y="704.625" text-anchor="start" letter-spacing="1.1" fill="#5F6B7A">CEE / CODE-EXPLAIN-EXPERT</text>
+    <text x="1208" y="704.625" text-anchor="end" fill="#4B5563">02 / 12</text>
+  </g>
+</svg>

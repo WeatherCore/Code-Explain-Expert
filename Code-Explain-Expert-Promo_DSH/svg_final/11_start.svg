@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect width="1280" height="720" fill="#FAFAF7" />
+  <g id="start-head" data-pptx-bounds="72 56 720.8 113.6">
+    <rect x="72" y="61" width="8" height="8" fill="#A16207" stroke="none" />
+    <text x="90" y="69.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#A16207">GET STARTED / 3 STEPS</text>
+    <text x="72" y="130" font-size="40" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">现在就能用：一句话，或者一条命令。</text>
+    <text x="72" y="163.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">Skill 本体是 Markdown；5 个脚本负责确定性校验。</text>
+  </g>
+  <g id="start-terminal" data-pptx-bounds="71.4 195.4 651.2 321.2">
+    <rect x="72" y="196" width="650" height="320" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
+    <rect x="72" y="196" width="650" height="34" fill="#E9E7DF" stroke="none" />
+    <circle cx="94" cy="213" r="5" fill="#B91C1C" stroke="none" />
+    <circle cx="112" cy="213" r="5" fill="#A16207" stroke="none" />
+    <circle cx="130" cy="213" r="5" fill="#047857" stroke="none" />
+    <text x="152" y="216.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">code-explain-expert — bash</text>
+    <text x="96" y="258.45" font-size="17" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#047857"># 1 / 让 Agent 安装</text>
+    <text x="96" y="283.95" font-size="17" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">帮我安装这个 skill：</text>
+    <text x="96" y="309.45" font-size="17" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">https://github.com/WeatherCore/Code-Explain-Expert</text>
+    <text x="96" y="360.45" font-size="17" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#047857"># 2 / 或通用 CLI（55+ runtime）</text>
+    <text x="96" y="385.95" font-size="17" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#111111">npx skills add WeatherCore/Code-Explain-Expert</text>
+    <text x="96" y="436.95" font-size="17" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#047857"># 3 / 然后，直接开口</text>
+    <text x="96" y="462.45" font-size="17" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="normal" font-style="normal" xml:space="preserve" fill="#A16207">&gt; 通读这个项目，给核心业务模块加上中文业务注释</text>
+  </g>
+  <a href="https://github.com/WeatherCore/Code-Explain-Expert">
+    <g id="start-cta" data-pptx-bounds="72 540 650 80">
+      <rect x="72" y="540" width="650" height="80" fill="#F2C14E" stroke="none" />
+      <!-- icon: tabler-outline/star -->
+  <g transform="translate(96, 560) scale(1.33333333333)" fill="none" stroke="#111111" stroke-width="2">
+    <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+      <text x="144" y="567" font-size="20" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">GitHub → WeatherCore/Code-Explain-Expert</text>
+      <text x="144" y="597.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">点一个 Star，让下一个接手的人少踩一天坑</text>
+    </g>
+  </a>
+  <g id="start-requirements" data-pptx-bounds="759.4 195.4 449.2 211.2">
+    <rect x="760" y="196" width="448" height="210" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1.2" />
+    <text x="784" y="225.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#A16207">REQUIREMENTS</text>
+    <!-- icon: tabler-outline/device-laptop -->
+  <g transform="translate(784, 246)" fill="none" stroke="#A16207" stroke-width="1.8">
+    <path d="M3 19l18 0"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="818" y="257.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Python 3.8+ / 零 pip 依赖</text>
+    <!-- icon: tabler-outline/puzzle -->
+  <g transform="translate(784, 288)" fill="none" stroke="#A16207" stroke-width="1.8">
+    <path d="M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="818" y="299.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">55+ Agent 运行时 / Claude Code · Codex</text>
+    <!-- icon: tabler-outline/terminal -->
+  <g transform="translate(784, 330)" fill="none" stroke="#A16207" stroke-width="1.8">
+    <path d="M5 7l5 5l-5 5"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 19l7 0"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="818" y="341.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">5 个脚本：骨架 / 取源 / 切块 / 验收</text>
+    <!-- icon: tabler-outline/shield-check -->
+  <g transform="translate(784, 372)" fill="none" stroke="#A16207" stroke-width="1.8">
+    <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 19l2 2l4 -4"  stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="818" y="383.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">写入前确认 / 待改清单 + 备份提醒</text>
+  </g>
+  <g id="start-modes" data-pptx-bounds="759.4 425.4 449.2 155.2">
+    <rect x="760" y="426" width="448" height="154" fill="#FFFFFF" stroke="#DCD9CF" stroke-width="1.2" />
+    <text x="784" y="455.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" letter-spacing="0.8" font-weight="bold" font-style="normal" fill="#A16207">6 个入口</text>
+    <text x="784" y="491.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">A</text>
+    <text x="812" y="491.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">全量填充</text>
+    <text x="992" y="491.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">B</text>
+    <text x="1020" y="491.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">定向攻坚</text>
+    <text x="784" y="523.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">C</text>
+    <text x="812" y="523.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">链路追踪</text>
+    <text x="992" y="523.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">D</text>
+    <text x="1020" y="523.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">README</text>
+    <text x="784" y="555.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">E</text>
+    <text x="812" y="555.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Description</text>
+    <text x="992" y="555.6" font-size="16" font-family="Consolas, Microsoft YaHei" text-anchor="start" font-weight="bold" font-style="normal" fill="#A16207">F</text>
+    <text x="1020" y="555.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">精读清单</text>
+  </g>
+  <g id="start-note" data-pptx-bounds="72 636 322.24 19.2">
+    <text x="72" y="649.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#4B5563">写入前必先给你待改清单，确认后才动笔。</text>
+  </g>
+  <line x1="72" y1="686" x2="1208" y2="686" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-opacity="1" id="rule-1" data-pptx-role="decoration" />
+  <g id="footer" data-pptx-bounds="72 694 1136 15" font-family="Consolas, Microsoft YaHei" font-size="12.5" font-weight="normal" font-style="normal">
+    <text x="72" y="704.625" text-anchor="start" letter-spacing="1.1" fill="#5F6B7A">CEE / CODE-EXPLAIN-EXPERT</text>
+    <text x="1208" y="704.625" text-anchor="end" fill="#4B5563">11 / 12</text>
+  </g>
+</svg>
