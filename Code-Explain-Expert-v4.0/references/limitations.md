@@ -44,7 +44,7 @@
 
 ## 4. 语言覆盖
 
-- **骨架提取**支持 15 种语言/脚本（Java/Kotlin/Python/JS/TS/Go/Rust/C/C++/C#/PHP/Ruby/Swift/Lua 等）
+- **骨架提取**支持 14 种语言/脚本（Java/Kotlin/Python/JS/TS/Go/Rust/C/C++/C#/PHP/Ruby/Swift/Lua 等）
 - **注释语法规范**只对 5 种语言（Java/Kotlin/Python/TS/JS/Go）给出明确示例（见 `language-adaptation.md`）
 - 其他语言用通用规则（行注释 `//` 或 `#` 或 `--`、块注释 `/** */`），不强制特定文档注释格式
 
@@ -76,6 +76,7 @@
 - **不判断说明写得好不好**：`Result.java — 统一响应壳` 与 `Result.java — 全项目入度最高的返回契约，前端只认 success 布尔值` 在脚本眼里都是"合规"。质量靠 guide §6.2 的密度梯度 + §12 人工自检
 - **不判断分层是否合理**：把 200 个文件全标 ⭐⭐ 也能 PASS（只有 W3 在"零个 ⭐⭐"时告警）。分层合理性靠人工自检与 guide §11 反例清单
 - **不校验自检题质量**：只校验"有没有 `**自检题**` 块"（C9），不校验题目是否可判分
+- **C12-C14 只查存在性**：第 0 步四节只看标题型行（`###` / `**...**`）里的关键词是否出现、头部三行声明只看关键行是否存在、附录 A 只看章节是否存在；内容对不对、写得好不好仍靠人工自检（guide §12）
 
 ### 5.4 范围过滤（`--include` / `--exclude`）的边界
 
@@ -135,13 +136,22 @@
 skeleton.json 的 `quick_start_files` 字段基于 dependency_links 自动算出"快速上手 3 文件"，有以下启发式限制：
 
 - **入口识别依赖命名特征**：算法优先选名字含 Controller/Router/Main/App/Index 等的文件作为入口。若项目用非主流命名（如入口叫 `BizFacade`、`Action`、`View`、`Routes`），可能漏选；退化为入度=0 时可能误选 Impl 等实现类（Spring 等框架里 Controller 依赖接口而非 Impl，静态分析建不出 Controller→Impl 边，Impl 入度=0 是假象）
-- **中间节点选入口直接依赖里入度最高的**：可能选到枚举/DTO 等被广泛引用的底层类，而非 Service 等业务中间层。LLM 在 ZHIDAO 里可补充语义说明
+- **中间节点选入口直接依赖里入度最高的**：可能选到枚举/DTO 等被广泛引用的底层类，而非 Service 等业务中间层。LLM 在 STUDY_CHECKLIST 第 0 步里可补充语义说明
 - **核心/补充选全局入度排序**：可能是工具类/常量类/枚举而非业务核心。LLM 应结合 `reason` 字段判断
 - **依赖 dependency_links 的准确性**：§2 列出的依赖边限制（多态/接口/wildcard import/动态分发）都会影响 quick_start_files 的质量
 
-算法是数据驱动的近似，不保证完美——但比 LLM 凭感觉写阅读路径更可靠。LLM 拿到 quick_start_files 后应结合项目语义在 ZHIDAO 里组织叙述，而非机械照搬。
+算法是数据驱动的近似，不保证完美——但比 LLM 凭感觉写阅读路径更可靠。LLM 拿到 quick_start_files 后应结合项目语义在 STUDY_CHECKLIST 第 0 步（主链路速览 / 路线骨架索引）里组织叙述，而非机械照搬。
 
-## 10. 密度统计（verify_annotations.py v4.1 启发式）
+## 10. 注释验收（verify_annotations.py v4.1 启发式）
+
+### 10.1 逻辑零改动比对（compare）
+
+- **字符串字面量保留参与比对**：`compare` 剥离注释、保留字符串内容，因此 SQL / URL / 报错文案 / 常量等字符串内容改动（包括同长度改动）会被判为逻辑改动
+- **Python docstring 例外**：模块/类/函数体首条字符串表达式按 Python 语义视为 docstring，比对时忽略其文案变化；其他语言的 docstring / Javadoc 是注释，按注释剥离
+- **注释符按语言区分**：`//` 与 `/* */` 只对 C 系/类 C 语言生效（Java/Kotlin/JS/TS/Go/Rust/C/C++/C#/PHP/Swift）；Python/Lua/Ruby 的 `//` 是整除运算符，不会被当注释
+- **已知词法边界**：Java text block、JS 正则字面量、Rust raw string、Lua `--[[ ]]` 跨行块注释未做完整词法处理；极端写法可能误判，按“宁严勿松 + 人工复核”处理
+
+### 10.2 密度统计（启发式）
 
 密度三门槛（函数级 100% / 关键逻辑行 ≥90% / 注释-代码比 ≥0.8，单文件判定）用**启发式**统计，非编译级精确：
 
