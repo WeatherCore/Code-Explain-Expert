@@ -53,9 +53,9 @@
 
 | # | 步骤 | 预期 |
 |---|---|---|
-| D1 | 单会话跑一个完整小项目任务(Step 0→3) | ZHIDAO.md 正常产出;注释密度自检照常 PASS |
+| D1 | 单会话跑一个完整小项目任务(Step 0→3) | STUDY_CHECKLIST.md 正常产出(含第 0 步自足版全局认知);注释密度自检照常 PASS |
 | D2 | 大文件(>500 行)路径 | `bigfile_split.py` 落盘 `.work/<task-id>/chunks.json`,切块注释流程正常 |
-| D3 | 自动化:`python tests/test_concurrent_isolation.py`(及其余 5 个测试) | 6 套件全 rc=0 |
+| D3 | 自动化:`python tests/test_concurrent_isolation.py`(及其余 6 个测试) | 7 套件全 rc=0 |
 
 ---
 
