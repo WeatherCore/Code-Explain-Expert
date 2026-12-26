@@ -4,7 +4,7 @@
 背景：v4.0 早期版本中间产物固定写在 skill 目录 `.work/skeleton.json` 等共享路径，
 多会话并行（哪怕分析不同项目）互相覆盖。本测试锁定修复后的隔离机制不再退化。
 
-验证目标（SKILL.md Step 1 / orchestration-guide.md "并发行为" / limitations.md §7.2）：
+验证目标（SKILL.md Step 1 / orchestration-guide.md "并发行为" / limitations.md §8.2）：
 1. 缺 --task-id 直接报错退出（exit 2），不落盘
 2. 非法 task-id（路径逃逸字符）报错退出
 3. 各任务产物落在各自 .work/<task-id>/ 内，互不覆盖（多进程并行写者模拟）
