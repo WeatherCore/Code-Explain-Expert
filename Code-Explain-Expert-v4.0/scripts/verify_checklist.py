@@ -5,7 +5,7 @@
 ------------------
 逐文件精读清单的核心承诺是"全量不遗漏"，而支撑这个承诺的数字（步标题文件数、
 时间估算总表、附录 B 核对表、头部总数）分布在 4 个板块。任何一次增删文件都要
-同步 4 处——人工维护必然漂移（黄金样例本身就漂了，见 limitations.md §10）。
+同步 4 处——人工维护必然漂移（黄金样例本身就漂了，见 study-checklist-guide.md §13）。
 本脚本把这些数字一次性对账，让"全量覆盖"从自觉变成可验证。
 
 检查项（C = FAIL 级，W = WARN 级）
@@ -20,9 +20,14 @@ C7  耗时合计 ≈ 各行之和（容差 0.1 小时）
 C8  附录 B：编号 1..N 连续、行数 == 全量条目数、与主体条目一一对应、无重复
 C9  每一步（含第 0 步）都有 `**自检题**` 块
 C10 附录 C 含三条精读路径（速览 / 主线 / 全量）
+C11 清单条目不得越出声明的范围（--include/--exclude）
+C12 第 0 步含自足版全局认知四节（项目一句话/核心概念表/主链路/项目字典表）
+C13 头部 blockquote 含三行声明（覆盖范围/分工定位/说明来源）
+C14 附录 A『配置与数据文件』章节存在
 W1  清单里有、骨架/源码扫描里没有的条目（如 .lua 不在骨架扩展名表）
 W2  路径在项目根下不存在（死链）
 W3  无 ⭐⭐ 条目 / 无第 0 步（分级或结构异常）
+W4  路径大小写与磁盘不一致（FAIL 级；需 --project-root）
 
 口径
 ----
@@ -68,7 +73,7 @@ SOURCE_EXT = {
     ".cs", ".php", ".rb", ".swift", ".lua",
 }
 
-# 扫描源码时跳过的目录（与 extract_skeleton.py 的 SKIP_DIRS 对齐，另加 CI/VCS 元数据目录）
+# 扫描源码时跳过的目录（与 extract_skeleton.py 的 SKIP_DIRS 保持一致，含 CI/VCS 元数据目录）
 SKIP_DIRS = {
     ".git", ".hg", ".svn", "node_modules", "venv", ".venv", "env",
     "dist", "build", "target", "out", "bin", "obj",
@@ -146,7 +151,7 @@ class Step:
     """一个 `## 第 N 步` 章节。"""
 
     __slots__ = ("n", "title", "line_no", "declared_files", "declared_hours",
-                 "items", "has_selfcheck")
+                 "items", "has_selfcheck", "body")
 
     def __init__(self, n: int, title: str, line_no: int) -> None:
         self.n = n
@@ -158,6 +163,7 @@ class Step:
         self.declared_hours: float | None = float(mh.group("h")) if mh else None
         self.items: list[Item] = []
         self.has_selfcheck = False
+        self.body: list[str] = []
 
     @property
     def source_items(self) -> list[Item]:
@@ -318,6 +324,9 @@ def parse_checklist(text: str) -> tuple[list[Step], list[Item], dict]:
             # 时间表在"一、使用说明"里，不因标题切换而关闭（表本身有表头判定）
             continue
 
+        if cur_step is not None:
+            cur_step.body.append(line)
+
         # --- 自检题块 ---
         if cur_step is not None and re.match(r"^\*\*自检题\*\*", line.strip()):
             cur_step.has_selfcheck = True
@@ -428,11 +437,11 @@ def scan_project_sources(root: Path, include: str | None = None,
     for p in root.rglob("*"):
         if not p.is_file():
             continue
-        if any(part in SKIP_DIRS for part in p.parts):
+        rel = p.relative_to(root).as_posix()
+        if any(part in SKIP_DIRS for part in rel.split("/")):
             continue
         if p.suffix.lower() not in SOURCE_EXT:
             continue
-        rel = p.relative_to(root).as_posix()
         if is_test_path(rel):
             continue
         if not in_scope(rel, include, exclude):
@@ -772,6 +781,64 @@ def check_appendix_c(meta: dict, report: Report) -> None:
         report.add(PASS, "C10", "附录 C 三条精读路径齐备（速览/主线/全量）")
 
 
+def check_step0_sections(steps: list[Step], report: Report) -> None:
+    """C12：第 0 步必须包含自足版全局认知四节（项目一句话/核心概念表/主链路/项目字典表）。"""
+    step0 = next((st for st in steps if st.n == 0), None)
+    if step0 is None:
+        report.add(FAIL, "C12", "缺少第 0 步，无法检查自足版全局认知四节")
+        return
+    body_lines: list[str] = []
+    for ln in step0.body:
+        if ln.strip().startswith("**自检题**"):
+            break
+        body_lines.append(ln)
+    # 只认标题型行（### / **...**），避免把正文或文档链接里的关键词当成四节
+    body = "\n".join(
+        ln.strip() for ln in body_lines
+        if ln.strip().startswith("#") or ln.strip().startswith("**")
+    )
+    markers = {
+        "项目一句话": ("项目一句话", "项目是什么", "一句话"),
+        "核心概念表": ("核心概念表", "核心概念"),
+        "主链路速览": ("主链路",),
+        "项目字典表": ("项目字典表", "项目字典", "字典表"),
+    }
+    missing = [name for name, keys in markers.items() if not any(k in body for k in keys)]
+    if missing:
+        report.add(FAIL, "C12",
+                   f"第 0 步自足版全局认知缺 {len(missing)} 节: {'、'.join(missing)}")
+    else:
+        report.add(PASS, "C12", "第 0 步四节齐备（项目一句话/核心概念表/主链路/项目字典表）")
+
+
+def check_header_declarations(text: str, report: Report) -> None:
+    """C13：头部 blockquote 必须含覆盖范围（全部 N 个源文件）/ 分工定位 / 说明来源。"""
+    header_text = text.split("\n## ", 1)[0]
+    blockquote_lines = [ln.strip() for ln in header_text.split("\n") if ln.strip().startswith(">")]
+    has_total = any(HEADER_TOTAL_RE.search(ln) for ln in blockquote_lines)
+    has_role = any("分工定位" in ln for ln in blockquote_lines)
+    has_source = any("说明来源" in ln for ln in blockquote_lines)
+    missing = []
+    if not has_total:
+        missing.append("覆盖范围（全部 N 个源文件）")
+    if not has_role:
+        missing.append("分工定位")
+    if not has_source:
+        missing.append("说明来源")
+    if missing:
+        report.add(FAIL, "C13", f"头部三行声明缺失: {'、'.join(missing)}")
+    else:
+        report.add(PASS, "C13", "头部三行声明齐备（覆盖范围/分工定位/说明来源）")
+
+
+def check_appendix_a(meta: dict, report: Report) -> None:
+    """C14：附录 A『配置与数据文件』章节必须存在。"""
+    if meta.get("has_appendix_a"):
+        report.add(PASS, "C14", "附录 A 配置与数据文件章节存在")
+    else:
+        report.add(FAIL, "C14", "缺少附录 A『配置与数据文件』章节")
+
+
 def check_warnings(items: list[Item], required: set[str], project_root: Path | None,
                    steps: list[Step], report: Report) -> None:
     """W1/W2/W3：覆盖外条目、死链、结构异常。
@@ -958,6 +1025,9 @@ def main() -> int:
     check_selfcheck(steps, report)
     check_appendix_c(meta, report)
     check_scope(items, include, exclude, report)
+    check_step0_sections(steps, report)
+    check_header_declarations(text, report)
+    check_appendix_a(meta, report)
     check_warnings(items, required, project_root, steps, report)
 
     report.print()
