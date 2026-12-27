@@ -10,7 +10,7 @@
 [![Dependencies](https://img.shields.io/badge/Dependencies-0-6DB33F?style=flat-square)]()
 [![Runtimes](https://img.shields.io/badge/Runtimes-55+-FF6A00?style=flat-square)]()
 [![Tests](https://img.shields.io/badge/Tests-352%2F352-009688?style=flat-square)]()
-[![Version](https://img.shields.io/badge/Version-v4.1-8A2BE2?style=flat-square)]()
+[![Version](https://img.shields.io/badge/Version-v4.2.0-8A2BE2?style=flat-square)]()
 [![License](https://img.shields.io/badge/License-MIT-D4AF37?style=flat-square)](./LICENSE)
 
 [快速开始](#-快速开始) · [效果对比](#-效果对比流水账-vs-意图级) · [架构总览](#️-架构总览) · [精读清单](#-逐文件精读清单当项目大到不敢打开) · [安全红线](#️-客户项目保护红线) · [版本演进](#-版本演进)
@@ -400,9 +400,9 @@ Code-Explain-Expert-v4.0/
 | `Code-Comment-Expert-v2.0`     | 🗄️ 归档（可对比） | 14 语言骨架、依赖图、黄金风格样例；但丢失 v1 备份护栏，Python 解析退化为正则                                      |
 | `Code-Explain-Expert-v3.0`     | 🗄️ 归档（可对比） | 找回 v1 全部 5 处工程补强，修复 v2 的 9 个 bug，新增 `limitations.md`                                            |
 | `Code-Explain-Expert-v4.0`     | 🗄️ 归档（可对比） | 事故后安全加固（六条红线）；三产物（导航/README/Description）；五场景；黄金案例双倍扩容（注释两套 + README 两套）；冒烟 24/24 |
-| **`Code-Explain-Expert-v4.0`（现行 v4.1 内容）** | ✅ **正式版**    | v4.1：**逐文件精读清单 STUDY_CHECKLIST**（第 0 步自足版全局认知 + 全量 4 层分级 + 自检题 + 三条路径；导航与进度统一由清单承担，不再单独出导航文档）+ 清单 14 项机器验收 + `.lua` 语言支持 + 测试 352 项 |
+| **`Code-Explain-Expert-v4.0`（现行 v4.2.0 内容）** | ✅ **正式版**    | v4.2.0：**逐文件精读清单 STUDY_CHECKLIST**（第 0 步自足版全局认知 + 全量 4 层分级 + 自检题 + 三条路径；导航与进度统一由清单承担，不再单独出导航文档）+ 清单 14 项机器验收 + `.lua` 语言支持 + 测试 352 项 |
 
-> v1.0 / v2.0 / v3.0 保留仅作版本对比与演进参考，实际使用请用 v4.0 目录（内容为 v4.1）。
+> v1.0 / v2.0 / v3.0 保留仅作版本对比与演进参考，实际使用请用 v4.0 目录（内容为 v4.2.0）。
 
 <details>
 <summary><b>🧪 验证与质量</b>（点击展开）</summary>
